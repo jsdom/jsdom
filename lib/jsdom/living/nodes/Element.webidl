@@ -59,6 +59,14 @@ partial interface Element {
 // https://drafts.csswg.org/cssom-view/#extension-to-the-element-interface
 enum ScrollBehavior { "auto", "instant", "smooth" };
 
+dictionary CheckVisibilityOptions {
+  boolean checkOpacity = false;
+  boolean checkVisibilityCSS = false;
+  boolean contentVisibilityAuto = false;
+  boolean opacityProperty = false;
+  boolean visibilityProperty = false;
+};
+
 dictionary ScrollOptions {
     ScrollBehavior behavior = "auto";
 };
@@ -71,6 +79,7 @@ dictionary ScrollIntoViewOptions : ScrollOptions {
 };
 
 partial interface Element {
+  boolean checkVisibility(optional CheckVisibilityOptions options = {});
   DOMRectList getClientRects();
   [NewObject] DOMRect getBoundingClientRect();
 //  undefined scrollIntoView(optional (boolean or ScrollIntoViewOptions) arg);

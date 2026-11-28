@@ -1207,7 +1207,11 @@ GetBoundingRect.html: [fail, Not implemented]
 HTMLBody-ScrollArea_quirksmode.html: [fail, Unknown]
 MediaQueryList**: [fail, Not implemented]
 background-change-during-smooth-scroll.html: [fail-slow, Not implemented]
-checkVisibility.html: [fail, Not implemented]
+checkVisibility.html:
+  "checkVisibility on content-visibility:auto element which is outside the viewport.":
+    [fail, Requires layout]
+  "checkVisibility on content-visibility:auto with visibility:hidden inside.":
+    [fail, Requires layout]
 client-props-input.html: [fail, Not implemented]
 client-props-root.html: [fail, Not implemented]
 client-scroll-props-input.html: [fail, Layout and hit testing are not implemented]

@@ -1,0 +1,52 @@
+<!doctype html>
+<title>checkVisibility basic rendering and options</title>
+<link rel="help" href="https://drafts.csswg.org/cssom-view/#dom-element-checkvisibility">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<div id="host"><span id="target">text</span></div>
+<script>
+"use strict";
+const host = document.querySelector("#host");
+const target = document.querySelector("#target");
+test(() => {
+  assert_true(target.checkVisibility());
+  host.style.display = "none";
+  assert_false(target.checkVisibility());
+  host.style.display = "";
+}, "An ancestor with display none suppresses the target box");
+test(() => {
+  host.style.opacity = "0";
+  assert_true(target.checkVisibility());
+  assert_false(target.checkVisibility({ opacityProperty: true }));
+  host.style.opacity = "";
+}, "Opacity is optional and considers ancestors");
+</script>
+<script>
+"use strict";
+test(() => {
+  const details = document.createElement("details");
+  details.innerHTML = "<summary><span>summary</span></summary><summary>second</summary><p>content</p>";
+  document.body.append(details);
+  assert_true(details.querySelector("span").checkVisibility());
+  assert_false(details.querySelectorAll("summary")[1].checkVisibility());
+  assert_false(details.querySelector("p").checkVisibility());
+  details.open = true;
+  assert_true(details.querySelector("p").checkVisibility());
+  details.remove();
+}, "Only the first summary is visible inside closed details");
+test(() => {
+  const host = document.createElement("div");
+  host.style.opacity = "0";
+  const shadow = host.attachShadow({ mode: "closed" });
+  shadow.innerHTML = "<slot></slot>";
+  const child = document.createElement("span");
+  host.append(child);
+  document.body.append(host);
+  assert_false(child.checkVisibility({ checkOpacity: true }));
+  assert_false(child.checkVisibility({ opacityProperty: true }));
+  child.style.visibility = "hidden";
+  assert_false(child.checkVisibility({ checkVisibilityCSS: true }));
+  assert_false(child.checkVisibility({ visibilityProperty: true }));
+  host.remove();
+}, "Options account for slotted elements and legacy aliases");
+</script>
