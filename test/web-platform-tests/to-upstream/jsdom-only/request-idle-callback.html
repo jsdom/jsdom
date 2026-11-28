@@ -36,4 +36,16 @@ test(() => {
 
   assert_equals(iframe.contentWindow.requestIdleCallback(() => {}), 0);
 }, "requestIdleCallback returns 0 once the document is destroyed");
+
+async_test((t) => {
+  // The 50 ms budget is a jsdom implementation constant (IdleDeadline in
+  // lib/jsdom/browser/Window.js), not defined by the spec, so it is asserted here
+  // rather than in the to-upstream test.
+  requestIdleCallback((deadline) => {
+    t.step(() => {
+      assert_true(deadline.timeRemaining() <= 50);
+    });
+    t.done();
+  });
+}, "timeRemaining() is bounded by the 50 ms jsdom idle budget");
 </script>

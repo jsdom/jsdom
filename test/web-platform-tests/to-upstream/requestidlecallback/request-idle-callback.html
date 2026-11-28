@@ -30,7 +30,8 @@ async_test((t) => {
       assert_false(deadline.didTimeout);
       assert_equals(typeof deadline.timeRemaining, "function");
       assert_equals(typeof deadline.timeRemaining(), "number");
-      assert_true(deadline.timeRemaining() <= 50);
+      // The 50 ms budget is a jsdom implementation constant, not defined by the spec;
+      // it is asserted in jsdom-only/request-idle-callback.html instead.
     });
     t.done();
   });
