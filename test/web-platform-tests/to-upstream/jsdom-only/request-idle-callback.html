@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>window.requestIdleCallback lifecycle behavior</title>
+<link rel="help" href="https://wicg.github.io/scheduling-apis/#the-requestidlecallback-method">
+<link rel="help" href="https://github.com/jsdom/jsdom/issues/3943">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<body>
+<script>
+"use strict";
+
+// The behaviors below have no browser equivalent to test against (a page cannot observe its own
+// window's close() or destroyed-document state), so they live in jsdom-only/.
+
+async_test((t) => {
+  const iframe = document.createElement("iframe");
+  document.body.append(iframe);
+
+  const childWindow = iframe.contentWindow;
+  let called = false;
+  childWindow.requestIdleCallback(() => {
+    called = true;
+  });
+  childWindow.close();
+
+  t.step_timeout(t.step_func_done(() => {
+    assert_false(called);
+  }), 100);
+}, "no callback runs after the window is closed");
+
+test(() => {
+  const iframe = document.createElement("iframe");
+  document.body.append(iframe);
+
+  iframe.contentWindow.close();
+
+  assert_equals(iframe.contentWindow.requestIdleCallback(() => {}), 0);
+}, "requestIdleCallback returns 0 once the document is destroyed");
+</script>

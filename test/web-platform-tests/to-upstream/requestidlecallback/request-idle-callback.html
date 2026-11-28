@@ -1,0 +1,112 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>window.requestIdleCallback and window.cancelIdleCallback</title>
+<link rel="help" href="https://wicg.github.io/scheduling-apis/#the-requestidlecallback-method">
+<link rel="help" href="https://github.com/jsdom/jsdom/issues/3943">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<body>
+<script>
+"use strict";
+
+// The last test asserts that a callback's exception is reported as an error event, so uncaught
+// exceptions are expected for this file.
+setup({ allow_uncaught_exception: true });
+
+test(() => {
+  assert_equals(typeof window.requestIdleCallback, "function");
+  assert_equals(typeof window.cancelIdleCallback, "function");
+}, "window.requestIdleCallback and window.cancelIdleCallback are defined");
+
+test(() => {
+  assert_throws_js(TypeError, () => {
+    window.requestIdleCallback("not a function");
+  });
+}, "requestIdleCallback throws a TypeError for a non-callable callback");
+
+async_test((t) => {
+  requestIdleCallback((deadline) => {
+    t.step(() => {
+      assert_false(deadline.didTimeout);
+      assert_equals(typeof deadline.timeRemaining, "function");
+      assert_equals(typeof deadline.timeRemaining(), "number");
+      assert_true(deadline.timeRemaining() <= 50);
+    });
+    t.done();
+  });
+}, "the callback receives an IdleDeadline");
+
+async_test((t) => {
+  let calls = 0;
+  requestIdleCallback(() => {
+    calls++;
+  });
+  t.step_timeout(t.step_func_done(() => {
+    assert_equals(calls, 1);
+  }), 100);
+}, "the callback is invoked exactly once");
+
+async_test((t) => {
+  let called = false;
+  const handle = requestIdleCallback(() => {
+    called = true;
+  });
+  cancelIdleCallback(handle);
+  t.step_timeout(t.step_func_done(() => {
+    assert_false(called);
+  }), 100);
+}, "cancelIdleCallback prevents the callback from running");
+
+async_test((t) => {
+  // Uses a fresh window so that no 0 ms drain timer is already pending: jsdom drains the idle
+  // queue with a 0 ms timer, and on a fresh window the timeout timer (registered first) always
+  // fires before that drain, so the callback is guaranteed to observe didTimeout.
+  const iframe = document.createElement("iframe");
+  iframe.srcdoc = "<!DOCTYPE html><title>idle timeout</title>";
+  iframe.addEventListener("load", () => {
+    iframe.contentWindow.requestIdleCallback((deadline) => {
+      t.step(() => {
+        assert_true(deadline.didTimeout);
+      });
+      t.done();
+    }, { timeout: 0 });
+  });
+  document.body.append(iframe);
+}, "options.timeout forces the callback with didTimeout set");
+
+async_test((t) => {
+  let calls = 0;
+  requestIdleCallback(() => {
+    calls++;
+  }, { timeout: 0 });
+  t.step_timeout(t.step_func_done(() => {
+    assert_equals(calls, 1);
+  }), 100);
+}, "a timed-out callback is not invoked twice");
+
+async_test((t) => {
+  const iframe = document.createElement("iframe");
+  iframe.srcdoc = "<!DOCTYPE html><title>child frame</title>";
+  iframe.addEventListener("load", () => {
+    t.step(() => {
+      assert_equals(typeof iframe.contentWindow.requestIdleCallback, "function");
+      assert_equals(typeof iframe.contentWindow.cancelIdleCallback, "function");
+    });
+    t.done();
+  });
+  document.body.append(iframe);
+}, "requestIdleCallback is exposed on child frame windows");
+
+async_test((t) => {
+  window.addEventListener("error", (event) => {
+    event.preventDefault();
+    t.step(() => {
+      assert_equals(event.error.message, "boom");
+    });
+    t.done();
+  });
+  requestIdleCallback(() => {
+    throw new Error("boom");
+  });
+}, "exceptions thrown by the callback are reported");
+</script>
