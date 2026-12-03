@@ -135,6 +135,34 @@ module.exports = () => {
     );
   }
 
+  {
+    let window, elements, version;
+    bench.add(
+      "attribute mutation and computed z-index of 64 elements with nested selectors (128 rules)",
+      () => {
+        window.document.body.setAttribute("data-version", String(version++));
+        return elements.map((element) => window.getComputedStyle(element).zIndex);
+      },
+      {
+        beforeAll() {
+          ({ window } = new JSDOM("<!doctype html><body class=group-127>"));
+          const { document } = window;
+          const style = document.createElement("style");
+          style.textContent = Array.from({ length: 128 }, (_, i) => {
+            return `.group-${i} { .item { z-index: ${i}; } }`;
+          }).join("\n");
+          document.head.append(style);
+          document.body.innerHTML = '<div class="item"></div>'.repeat(64);
+          elements = [...document.body.children];
+          version = 0;
+        },
+        afterAll() {
+          window.close();
+        },
+      },
+    );
+  }
+
   for (const depth of [10, 100, 500]) {
     let window, ancestor, leaf, version;
     bench.add(
