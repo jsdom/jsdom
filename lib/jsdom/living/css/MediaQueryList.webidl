@@ -1,0 +1,9 @@
+// https://drafts.csswg.org/cssom-view-1/#the-mediaquerylist-interface
+[Exposed=Window]
+interface MediaQueryList : EventTarget {
+  readonly attribute CSSOMString media;
+  readonly attribute boolean matches;
+  undefined addListener(EventListener? callback);
+  undefined removeListener(EventListener? callback);
+           attribute EventHandler onchange;
+};

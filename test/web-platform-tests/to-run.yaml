@@ -330,7 +330,6 @@ canvas-srgb-gamut-mapping.html:
   [fail-with-canvas, Canvas colors are clipped instead of gamut mapped]
 color-mix-currentcolor-parent-change.html:
   [fail, Inherited color-mix() with currentcolor is resolved twice]
-light-dark-basic.html: [fail, Depends on matchMedia]
 none-components-treated-as-zero.html: [needs-canvas, Tests canvas element]
 parsing/alpha-color-parsing-valid.html:
   [
@@ -1182,7 +1181,6 @@ getComputedStyle-ruby-width-height.html:
 getComputedStyle-sticky-pos-percent.html: [fail, Unknown]
 idlharness.html: [fail, Depends on fetch]
 link-element-stylesheet-title.html: [fail, Unknown]
-mediaquery-sort-dedup.html: [fail, Unknown]
 preferred-stylesheet-order.html: [fail, Unknown]
 serialize-values.html:
   "outline-color: invert":
@@ -1205,7 +1203,7 @@ DOMRectList.html: [fail, Unknown]
 Element-currentCSSZoom.html: [fail, Not implemented]
 GetBoundingRect.html: [fail, Not implemented]
 HTMLBody-ScrollArea_quirksmode.html: [fail, Unknown]
-MediaQueryList**: [fail, Not implemented]
+MediaQueryList**: [fail, Iframes have no viewport size of their own]
 background-change-during-smooth-scroll.html: [fail-slow, Not implemented]
 checkVisibility.html: [fail, Not implemented]
 client-props-input.html: [fail, Not implemented]
@@ -1266,8 +1264,8 @@ getClientRects-zoom.html: [fail, Not implemented]
 idlharness.html: [fail, Depends on Fetch]
 image-x-y-zoom.html: [fail, Unknown]
 interrupt-hidden-smooth-scroll.html: [timeout, Unknown]
-matchMedia-display-none-iframe.html: [fail, Not implemented]
-matchMedia.html: [fail, Unknown]
+matchMedia-display-none-iframe.html: [fail, Iframes have no viewport size of their own]
+matchMedia.html: [fail, Iframes have no viewport size of their own]
 mouseEvent.html: [fail, Unknown]
 negativeMargins.html: [fail, Unknown]
 offsetParent-block-in-inline.html: [fail, Not implemented]
@@ -2272,7 +2270,6 @@ window-properties.https.html:
   "Window attribute: name": [fail, Incorrectly implemented as a data property]
   "Window attribute: opener": [fail, Not implemented]
   "Window method: createImageBitmap": [fail, Not implemented]
-  "Window method: matchMedia": [fail, Not implemented]
 
 ---
 DIR: html/browsers/the-windowproxy-exotic-object
