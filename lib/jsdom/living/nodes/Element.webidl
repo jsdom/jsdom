@@ -90,4 +90,11 @@ partial interface Element {
   readonly attribute long clientHeight;
 };
 
+// https://w3c.github.io/pointerevents/#extensions-to-the-element-interface
+partial interface Element {
+  undefined setPointerCapture(long pointerId);
+  undefined releasePointerCapture(long pointerId);
+  boolean hasPointerCapture(long pointerId);
+};
+
 Element includes ARIAMixin;
