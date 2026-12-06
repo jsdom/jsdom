@@ -1,0 +1,73 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Declarations with tokens after !important are dropped</title>
+<link rel="help" href="https://drafts.csswg.org/css-syntax-3/#consume-declaration">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<body>
+<script>
+"use strict";
+
+const invalid = [
+  "color: red !important !important",
+  "color: red !important ! important",
+  "color: red !important !IMPORTANT",
+  "color: red !important !important !important",
+  "color: red !important !",
+  "color: red !important !imp",
+  "--x: a !important !important",
+];
+
+for (const declaration of invalid) {
+  test(() => {
+    const { style } = document.createElement("div");
+    style.cssText = declaration;
+    assert_equals(style.length, 0);
+  }, `Setting cssText drops ${declaration}`);
+
+  test(() => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(`.a { ${declaration} }`);
+    assert_equals(sheet.cssRules[0].cssText, ".a { }");
+  }, `A stylesheet rule drops ${declaration}`);
+}
+
+test(t => {
+  document.body.insertAdjacentHTML("beforeend",
+    `<p id="attribute" style="color: red !important !important"></p>
+     <style>#sheet { color: red !important !important }</style>
+     <p id="sheet"></p>`);
+  t.add_cleanup(() => {
+    document.getElementById("attribute").remove();
+    document.querySelector("style").remove();
+    document.getElementById("sheet").remove();
+  });
+  assert_equals(document.getElementById("attribute").style.cssText, "");
+  assert_equals(document.styleSheets[0].cssRules[0].cssText, "#sheet { }");
+  assert_equals(getComputedStyle(document.getElementById("sheet")).color, "rgb(0, 0, 0)");
+  assert_false(CSS.supports("color: red !important !important"));
+}, "A doubled !important is dropped from the style attribute, stylesheets, and computed style");
+
+test(() => {
+  const { style } = document.createElement("div");
+  style.cssText = "color: blue; color: red !important !important";
+  assert_equals(style.color, "blue");
+  assert_equals(style.getPropertyPriority("color"), "");
+}, "A dropped !important declaration does not override an earlier declaration");
+
+test(() => {
+  const { style } = document.createElement("div");
+  style.cssText = "color: red ! important";
+  assert_equals(style.color, "red");
+  assert_equals(style.getPropertyPriority("color"), "important");
+  style.cssText = "color: red !IMPORTANT ";
+  assert_equals(style.color, "red");
+  assert_equals(style.getPropertyPriority("color"), "important");
+  style.cssText = "color: red !important; color: blue";
+  assert_equals(style.color, "red");
+  assert_equals(style.getPropertyPriority("color"), "important");
+  style.cssText = "--x: a !important";
+  assert_equals(style.getPropertyValue("--x"), "a");
+  assert_equals(style.getPropertyPriority("--x"), "important");
+}, "A single !important at the end of a declaration is kept");
+</script>
