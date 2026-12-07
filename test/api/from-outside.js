@@ -72,6 +72,31 @@ describe("Test cases only possible to test from the outside", () => {
     assert.equal(window.document.hasFocus(), true);
   });
 
+  it("should fix up focus after the global setInterval was replaced and restored", async () => {
+    const { window } = new JSDOM("<textarea></textarea>", { pretendToBeVisual: true });
+    const textarea = window.document.querySelector("textarea");
+    textarea.focus();
+    // Lets the rendering updates that focusing scheduled finish, so the next change has to schedule new ones.
+    await new Promise((resolve) => {
+      window.requestAnimationFrame(resolve);
+    });
+    const blurred = new Promise((resolve) => {
+      textarea.addEventListener("blur", resolve, { once: true });
+    });
+
+    // Fake timers replace the global timer functions like this, and drop their pending timers when uninstalled.
+    const originalSetInterval = globalThis.setInterval;
+    globalThis.setInterval = () => 0;
+    try {
+      textarea.hidden = true;
+    } finally {
+      globalThis.setInterval = originalSetInterval;
+    }
+    await blurred;
+
+    assert.equal(window.document.activeElement, window.document.body);
+  });
+
   it("window.close() should stop a setInterval()", async () => {
     const { window } = new JSDOM(
       `<script>
