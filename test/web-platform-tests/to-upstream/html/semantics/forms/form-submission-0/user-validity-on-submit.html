@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Form submission updates user validity</title>
+<link rel="help" href="https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-algorithm">
+<link rel="help" href="https://html.spec.whatwg.org/multipage/semantics-other.html#selector-user-invalid">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<style>
+  #input { color: rgb(0, 0, 0); }
+  #input:user-invalid { color: rgb(255, 0, 0); }
+  #input:user-valid { color: rgb(0, 128, 0); }
+</style>
+<form id="form">
+  <input id="input" required>
+  <textarea id="textarea" required></textarea>
+  <input id="disabled" disabled required>
+</form>
+<select id="select" form="form" required>
+  <option value="">Choose</option>
+  <option value="ok">OK</option>
+</select>
+<input id="unowned" required>
+<script>
+"use strict";
+
+test(() => {
+  const form = document.querySelector("#form");
+  const input = document.querySelector("#input");
+  const textarea = document.querySelector("#textarea");
+  const select = document.querySelector("#select");
+  const disabled = document.querySelector("#disabled");
+  const unowned = document.querySelector("#unowned");
+  const controls = [input, textarea, select];
+
+  assert_false(form.checkValidity());
+  assert_equals(document.querySelectorAll(":user-valid, :user-invalid").length, 0);
+  assert_equals(getComputedStyle(input).color, "rgb(0, 0, 0)");
+
+  input.addEventListener("invalid", () => {
+    assert_true(input.matches(":user-invalid"), "User validity is set before invalid events");
+  }, { once: true });
+  form.requestSubmit();
+
+  assert_array_equals([...document.querySelectorAll(":user-invalid")], controls);
+  assert_false(disabled.matches(":user-valid, :user-invalid"));
+  assert_false(unowned.matches(":user-valid, :user-invalid"));
+  assert_equals(getComputedStyle(input).color, "rgb(255, 0, 0)");
+
+  for (const control of controls) {
+    control.value = "ok";
+  }
+  assert_array_equals([...document.querySelectorAll(":user-valid")], controls);
+  assert_equals(getComputedStyle(input).color, "rgb(0, 128, 0)");
+
+  form.reset();
+  assert_equals(document.querySelectorAll(":user-valid, :user-invalid").length, 0);
+  assert_equals(getComputedStyle(input).color, "rgb(0, 0, 0)");
+}, "Submission sets user validity on owned controls and reset clears it");
+</script>
