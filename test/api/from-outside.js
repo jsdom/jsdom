@@ -228,6 +228,29 @@ describe("Test cases only possible to test from the outside", () => {
     assert(dom2UnconstructedStylesheetThrownError instanceof dom2.window.DOMException);
   });
 
+  it("DOMExceptions thrown from the window realm should be recognized by Error.isError (GH-3973)", function () {
+    // Error.isError is not available in all supported Node.js versions.
+    if (!Error.isError) {
+      this.skip();
+    }
+
+    const { window } = new JSDOM("");
+
+    let thrownError = null;
+    try {
+      window.document.querySelector(",");
+    } catch (err) {
+      thrownError = err;
+    }
+
+    assert(thrownError instanceof window.DOMException);
+    assert(thrownError instanceof window.Error);
+    assert.equal(thrownError.name, "SyntaxError");
+    assert.equal(thrownError.code, 12);
+    assert.equal(thrownError.message, "Invalid selector");
+    assert.equal(Error.isError(thrownError), true);
+  });
+
   it("should cancel the underlying network request when aborting XHR after headers received", async () => {
     const [url, serverState] = await streamingServer();
     const dom = new JSDOM("", { url });
