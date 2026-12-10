@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Absolute XPath evaluation in detached trees</title>
+<link rel="help" href="https://dom.spec.whatwg.org/#xpath">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#location-paths">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<p id="outside"></p>
+<script>
+"use strict";
+
+test(() => {
+  const div = document.createElement("div");
+  div.innerHTML = "<!-- target -->";
+
+  const result = document.evaluate("//comment()[contains(., 'target')]", div, null, XPathResult.ANY_TYPE, null);
+  assert_equals(result.iterateNext(), div.firstChild);
+}, "An absolute XPath finds a comment in a detached element");
+
+test(() => {
+  const div = document.createElement("div");
+  // If `id()` finds the connected element, `/html` must match in its document.
+  const result = document.evaluate("id('outside')[not(/html)]", div, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+  assert_equals(result.singleNodeValue, null);
+}, "An absolute XPath in a predicate uses the predicate's context node");
+</script>
