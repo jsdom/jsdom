@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Client rectangles of an element without a layout box</title>
+<link rel="help" href="https://drafts.csswg.org/cssom-view/#dom-element-getclientrects">
+<link rel="help" href="https://drafts.csswg.org/geometry/#DOMRectList">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+test(() => {
+  const rects = document.createElement("div").getClientRects();
+  assert_true(rects instanceof DOMRectList);
+  assert_equals(rects.item(0), null);
+  assert_equals(rects[0], undefined);
+  assert_false(0 in rects);
+}, "A detached element returns a DOMRectList with no supported indices");
+</script>
