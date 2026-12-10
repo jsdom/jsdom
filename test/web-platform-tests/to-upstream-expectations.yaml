@@ -3,9 +3,12 @@ css/css-fonts/font-feature-values-historical-forms.tentative.html:
 css/css-fonts/font-feature-values-map-contract.html: [fail, CSSFontFeatureValuesMap not implemented]
 css/css-fonts/font-feature-values-map-iteration.html:
   [fail, CSSFontFeatureValuesMap not implemented]
+css/geometry/DOMMatrix-typed-array-intrinsics.html:
+  [fail, DOMMatrix reads the typed array constructors from the window]
 custom-elements/parser-insertion-reactions.html:
   "Markup written from a parser-inserted connectedCallback is immediately visible":
     [fail, parse5 cannot synchronously tokenize input from tree-builder callbacks]
+html/canvas/element/manual/transformations/getTransform-realm.html: [needs-canvas]
 html/semantics/embedded-content/the-canvas-element/canvas-context-canvas.html: [needs-canvas]
 html/semantics/embedded-content/the-canvas-element/canvas-image-exception-realm.html: [needs-canvas]
 html/semantics/embedded-content/the-canvas-element/canvas-image-readiness.html: [needs-canvas]

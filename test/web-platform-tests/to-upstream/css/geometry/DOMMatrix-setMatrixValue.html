@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Replacing a DOMMatrix with a CSS transform list</title>
+<link rel="help" href="https://drafts.csswg.org/geometry/#dom-dommatrix-setmatrixvalue">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+test(() => {
+  const matrix = new DOMMatrix("translateZ(3px)");
+  assert_equals(matrix.setMatrixValue("scale(50%) translateX(1in)"), matrix);
+  assert_true(matrix.is2D);
+  assert_equals(matrix.toString(), "matrix(0.5, 0, 0, 0.5, 48, 0)");
+}, "setMatrixValue replaces the elements and resets is2D for a 2D transform list");
+
+test(() => {
+  const matrix = new DOMMatrix("translateZ(3px)");
+  assert_throws_dom("SyntaxError", () => matrix.setMatrixValue("scale(2) translateX(1em)"));
+  assert_false(matrix.is2D);
+  assert_equals(matrix.m11, 1);
+  assert_equals(matrix.m43, 3);
+}, "setMatrixValue preserves the matrix when a later transform needs a relative length");
+</script>

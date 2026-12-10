@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Canvas transform result realm</title>
+<link rel="help" href="https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-gettransform">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<body>
+<script>
+"use strict";
+
+test(t => {
+  const frame = document.createElement("iframe");
+  document.body.append(frame);
+  t.add_cleanup(() => frame.remove());
+  const child = frame.contentWindow;
+  const ctx = child.document.createElement("canvas").getContext("2d");
+  ctx.setTransform(1, 2, 3, 4, 5, 6);
+  const result = ctx.getTransform();
+  assert_equals(Object.getPrototypeOf(result), child.DOMMatrix.prototype);
+  const parentCtx = document.createElement("canvas").getContext("2d");
+  assert_equals(Object.getPrototypeOf(parentCtx.getTransform.call(ctx)), child.DOMMatrix.prototype);
+  assert_true(result.is2D);
+  assert_array_equals([result.a, result.b, result.c, result.d, result.e, result.f], [1, 2, 3, 4, 5, 6]);
+  result.e = 42;
+  assert_equals(ctx.getTransform().e, 5);
+}, "getTransform() returns an independent DOMMatrix from the canvas's realm");
+</script>

@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Inverting a matrix with a large shear and translation</title>
+<link rel="help" href="https://drafts.csswg.org/geometry/#dom-dommatrix-invertself">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+test(() => {
+  const k = 2 ** 540;
+  const inverse = new DOMMatrix([1, 0, k, 1, k, 0]).inverse();
+  assert_true(inverse.is2D);
+  assert_equals(inverse.a, 1);
+  assert_equals(inverse.c, -k);
+  assert_equals(inverse.d, 1);
+  assert_equals(inverse.e, -k);
+}, "An invertible shear and translation with determinant one has a finite inverse");
+</script>
