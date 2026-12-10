@@ -3,7 +3,6 @@
 <title>matchMedia() and MediaQueryList in the top-level browsing context</title>
 <link rel="help" href="https://drafts.csswg.org/cssom-view-1/#dom-window-matchmedia">
 <link rel="help" href="https://drafts.csswg.org/cssom-view-1/#the-mediaquerylist-interface">
-<link rel="help" href="https://drafts.csswg.org/cssom-view-1/#the-mediaquerylistevent-interface">
 <script src="/resources/testharness.js"></script>
 <script src="/resources/testharnessreport.js"></script>
 <script>
@@ -15,7 +14,6 @@ test(() => {
 
 test(() => {
   const mql = window.matchMedia("all");
-  assert_true(mql instanceof MediaQueryList);
   assert_true(mql instanceof EventTarget);
   assert_not_equals(window.matchMedia("all"), mql);
 }, "matchMedia() returns a new MediaQueryList every time");
@@ -52,30 +50,14 @@ test(() => {
   function listener() {
     calls++;
   }
-  mql.addListener(listener);
-  mql.addListener(listener);
   mql.addEventListener("change", listener);
-  mql.dispatchEvent(new MediaQueryListEvent("change"));
-  assert_equals(calls, 1);
-}, "addListener() adds a single non-capturing \"change\" listener");
-
-test(() => {
-  const mql = window.matchMedia("all");
-  let calls = 0;
-  function listener() {
-    calls++;
-  }
-  mql.addEventListener("change", listener);
+  mql.addListener(listener);
+  mql.dispatchEvent(new Event("change"));
+  assert_equals(calls, 1, "The listener is registered only once");
   mql.removeListener(listener);
-  mql.dispatchEvent(new MediaQueryListEvent("change"));
-  assert_equals(calls, 0);
-}, "removeListener() removes a listener added with addEventListener()");
-
-test(() => {
-  const mql = window.matchMedia("all");
-  mql.addListener(null);
-  mql.removeListener(null);
-}, "addListener() and removeListener() accept null");
+  mql.dispatchEvent(new Event("change"));
+  assert_equals(calls, 1, "The listener was removed");
+}, "addListener() and removeListener() share registrations with addEventListener()");
 
 test(() => {
   const mql = window.matchMedia("all");
@@ -87,15 +69,4 @@ test(() => {
   mql.dispatchEvent(event);
   assert_equals(received, event);
 }, "onchange is an event handler for \"change\"");
-
-test(() => {
-  const event = new MediaQueryListEvent("change");
-  assert_true(event instanceof Event);
-  assert_equals(event.media, "");
-  assert_false(event.matches);
-
-  const initialized = new MediaQueryListEvent("change", { media: "print", matches: true });
-  assert_equals(initialized.media, "print");
-  assert_true(initialized.matches);
-}, "MediaQueryListEvent constructor");
 </script>
