@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>matchMedia() and MediaQueryList in the top-level browsing context</title>
+<link rel="help" href="https://drafts.csswg.org/cssom-view-1/#dom-window-matchmedia">
+<link rel="help" href="https://drafts.csswg.org/cssom-view-1/#the-mediaquerylist-interface">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+test(() => {
+  assert_throws_js(TypeError, () => window.matchMedia());
+}, "matchMedia() requires an argument");
+
+test(() => {
+  const mql = window.matchMedia("all");
+  assert_true(mql instanceof EventTarget);
+  assert_not_equals(window.matchMedia("all"), mql);
+}, "matchMedia() returns a new MediaQueryList every time");
+
+test(() => {
+  assert_throws_js(TypeError, () => new MediaQueryList());
+}, "MediaQueryList has no constructor");
+
+test(() => {
+  const width = window.innerWidth;
+  assert_true(window.matchMedia(`(width: ${width}px)`).matches, "width");
+  assert_true(window.matchMedia(`(min-width: ${width}px)`).matches, "min-width");
+  assert_false(window.matchMedia(`(min-width: ${width + 1}px)`).matches, "min-width + 1");
+  assert_true(window.matchMedia(`(max-width: ${width}px)`).matches, "max-width");
+  assert_false(window.matchMedia(`(max-width: ${width - 1}px)`).matches, "max-width - 1");
+}, "width media features are evaluated against the viewport");
+
+test(() => {
+  const mql = window.matchMedia("screen and (min-width: 1px), print");
+  assert_equals(mql.media, "screen and (min-width: 1px), print");
+  assert_true(mql.matches);
+  assert_false(window.matchMedia("print").matches);
+}, "media types are evaluated for the screen");
+
+test(() => {
+  const mql = window.matchMedia("(min-width: 1px), ::");
+  assert_equals(mql.media, "(min-width: 1px), not all");
+  assert_true(mql.matches);
+}, "an invalid query in a list is serialized as \"not all\" and does not match");
+
+test(() => {
+  const mql = window.matchMedia("all");
+  let calls = 0;
+  function listener() {
+    calls++;
+  }
+  mql.addEventListener("change", listener);
+  mql.addListener(listener);
+  mql.dispatchEvent(new Event("change"));
+  assert_equals(calls, 1, "The listener is registered only once");
+  mql.removeListener(listener);
+  mql.dispatchEvent(new Event("change"));
+  assert_equals(calls, 1, "The listener was removed");
+}, "addListener() and removeListener() share registrations with addEventListener()");
+
+test(() => {
+  const mql = window.matchMedia("all");
+  let received;
+  mql.onchange = event => {
+    received = event;
+  };
+  const event = new MediaQueryListEvent("change", { media: "all", matches: true });
+  mql.dispatchEvent(event);
+  assert_equals(received, event);
+}, "onchange is an event handler for \"change\"");
+</script>

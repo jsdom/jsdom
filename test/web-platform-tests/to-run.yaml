@@ -330,7 +330,6 @@ canvas-srgb-gamut-mapping.html:
   [fail-with-canvas, Canvas colors are clipped instead of gamut mapped]
 color-mix-currentcolor-parent-change.html:
   [fail, Inherited color-mix() with currentcolor is resolved twice]
-light-dark-basic.html: [fail, Depends on matchMedia]
 none-components-treated-as-zero.html: [needs-canvas, Tests canvas element]
 parsing/alpha-color-parsing-valid.html:
   [
@@ -1182,7 +1181,6 @@ getComputedStyle-ruby-width-height.html:
 getComputedStyle-sticky-pos-percent.html: [fail, Unknown]
 idlharness.html: [fail, Depends on fetch]
 link-element-stylesheet-title.html: [fail, Unknown]
-mediaquery-sort-dedup.html: [fail, Unknown]
 preferred-stylesheet-order.html: [fail, Unknown]
 serialize-values.html:
   "outline-color: invert":
@@ -1205,7 +1203,40 @@ DOMRectList.html: [fail, Unknown]
 Element-currentCSSZoom.html: [fail, Not implemented]
 GetBoundingRect.html: [fail, Not implemented]
 HTMLBody-ScrollArea_quirksmode.html: [fail, Unknown]
-MediaQueryList**: [fail, Not implemented]
+MediaQueryList-addListener-handleEvent.html: [fail, Iframe viewport is fixed]
+MediaQueryList-addListener-removeListener.html:
+  listeners are called when <iframe> is resized: [fail, Iframe viewport is fixed]
+  listeners are called correct number of times: [fail, Iframe viewport is fixed]
+  listeners are called in order they were added: [fail, Iframe viewport is fixed]
+  listener that was added twice is called only once: [fail, Iframe viewport is fixed]
+  listeners are called in order their MQLs were created: [fail, Iframe viewport is fixed]
+  removing listener from one MQL doesn't remove it from all MQLs: [fail, Iframe viewport is fixed]
+  MediaQueryList::removeListener removes added listener: [fail, Iframe viewport is fixed]
+MediaQueryList-change-event-matches-value.html: [fail, Iframe viewport is fixed]
+MediaQueryList-extends-EventTarget-interop.html:
+  listener added with addListener and addEventListener is called once:
+    [fail, Iframe viewport is fixed]
+  listener added with addListener and addEventListener (capture) is called twice:
+    [fail, Iframe viewport is fixed]
+  removeEventListener removes listener added with addListener: [fail, Iframe viewport is fixed]
+  removeEventListener (capture) doesn't remove listener added with addListener:
+    [fail, Iframe viewport is fixed]
+  removeListener removes listener added with addEventListener: [fail, Iframe viewport is fixed]
+  removeListener doesn't remove listener added with addEventListener (capture):
+    [fail, Iframe viewport is fixed]
+  capturing event listener fires before non-capturing listener at target:
+    [fail, Iframe viewport is fixed]
+MediaQueryList-extends-EventTarget.html:
+  onchange adds listener: [fail, Iframe viewport is fixed]
+  onchange removes listener: [fail, Iframe viewport is fixed]
+  listeners for "change" type are called: [fail, Iframe viewport is fixed]
+  listeners with different type are not called: [fail, Iframe viewport is fixed]
+  addEventListener "once" option is respected: [fail, Iframe viewport is fixed]
+  removeEventListener removes listener: [fail, Iframe viewport is fixed]
+MediaQueryListEvent.html:
+  argument of addListener: [fail, Iframe viewport is fixed]
+  argument of onchange: [fail, Iframe viewport is fixed]
+  constructor of "change" event: [fail, Iframe viewport is fixed]
 background-change-during-smooth-scroll.html: [fail-slow, Not implemented]
 checkVisibility.html: [fail, Not implemented]
 client-props-input.html: [fail, Not implemented]
@@ -1266,8 +1297,11 @@ getClientRects-zoom.html: [fail, Not implemented]
 idlharness.html: [fail, Depends on Fetch]
 image-x-y-zoom.html: [fail, Unknown]
 interrupt-hidden-smooth-scroll.html: [timeout, Unknown]
-matchMedia-display-none-iframe.html: [fail, Not implemented]
-matchMedia.html: [fail, Unknown]
+matchMedia-display-none-iframe.html:
+  "matchMedia should assume a 0x0 viewport in display: none iframes":
+    [fail, Iframe viewport is fixed]
+matchMedia.html:
+  'iframe.matchMedia("(width: 200px)") matches': [fail, Iframe viewport is fixed]
 mouseEvent.html: [fail, Unknown]
 negativeMargins.html: [fail, Unknown]
 offsetParent-block-in-inline.html: [fail, Not implemented]
@@ -1341,10 +1375,18 @@ structured-serialization.html: [fail, need MessageChannel]
 ---
 DIR: css/mediaqueries
 
-"!(at-custom-media-@(cssom|parsing).html|mq-escaped-serialization.html|mq-invalid-media-type-@(005|layer-002).html|mq-unknown-feature-custom-property.html|nested-media-queries.html|test_media_queries.html)":
-  [fail-slow, matchMedia and dynamic viewport changes are not implemented]
+aspect-ratio-calc-negative.html:
+  "@container (aspect-ratio > calc(1))": [fail, Container size queries require layout]
+  "@container (min-aspect-ratio: calc(-1)/2)": [fail, Container size queries require layout]
+  "@container not (max-aspect-ratio: calc(-1)/2)": [fail, Container size queries require layout]
+  "@container (aspect-ratio > calc(-1))": [fail, Container size queries require layout]
+  "@container not (aspect-ratio < calc(-1))": [fail, Container size queries require layout]
 at-custom-media-cssom.html: [fail, Custom media rules are not implemented]
 at-custom-media-parsing.html: [fail, Custom media rules are not implemented]
+media-query-matches-in-iframe.html: [fail, Iframe viewport is fixed]
+mq-dynamic-empty-children.html: [fail-slow, Requires iframe srcdoc]
+relative-units-005.html: [fail, Uses offsetWidth to measure font metrics]
+style-media-attribute-change-in-iframe.html: [fail-slow, Requires iframe srcdoc]
 # MQ4 removed MQ3's restriction of `scan` to TV devices. We follow MQ4 by matching `progressive`,
 # but browsers and this test still expect neither scan value to match a computer display.
 test_media_queries.html:
@@ -2272,7 +2314,6 @@ window-properties.https.html:
   "Window attribute: name": [fail, Incorrectly implemented as a data property]
   "Window attribute: opener": [fail, Not implemented]
   "Window method: createImageBitmap": [fail, Not implemented]
-  "Window method: matchMedia": [fail, Not implemented]
 
 ---
 DIR: html/browsers/the-windowproxy-exotic-object
