@@ -7,6 +7,7 @@ interface HTMLScriptElement : HTMLElement {
   [CEReactions] attribute boolean async;
   [CEReactions, Reflect] attribute boolean defer;
   [CEReactions, Reflect] attribute DOMString? crossOrigin;
+  [CEReactions] attribute DOMString referrerPolicy;
   [CEReactions] attribute DOMString text;
 //  [CEReactions, Reflect] attribute DOMString integrity;
 

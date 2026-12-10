@@ -3143,7 +3143,6 @@ script-crossorigin-network.sub.html:
   [fail, fix https://github.com/zjffun/jsdom/commits/feature/crossorigin-attr]
 script-crossorigin.html: [fail, Unknown]
 script-not-executed-after-shutdown.html: [fail-slow, Unknown]
-script-referrerpolicy-idl.html: [fail, Not implemented]
 script-supports.html: [fail, Not implemented]
 script-type-and-language-js-svg.svg:
   [
