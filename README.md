@@ -507,7 +507,7 @@ Note that in many cases supplying bytes in this fashion can be better than suppl
 
 Timers in the jsdom (set by `window.setTimeout()` or `window.setInterval()`) will, by definition, execute code in the future in the context of the window. Since there is no way to execute code in the future without keeping the process alive, outstanding jsdom timers will keep your Node.js process alive. Similarly, since there is no way to execute code in the context of an object without keeping that object alive, outstanding jsdom timers will prevent garbage collection of the window on which they are scheduled.
 
-If you want to be sure to shut down a jsdom window, use `window.close()`, which will terminate all running timers (and also remove any event listeners on the window and document).
+To shut down a jsdom, call `window.close()` on its top-level window. This terminates running timers and removes listeners on the window and document, including those of descendant frames.
 
 ### Debugging the DOM using Chrome DevTools
 
