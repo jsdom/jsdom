@@ -1,0 +1,85 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Window dimensions, media queries, and viewport units in a nested iframe</title>
+<link rel="help" href="https://drafts.csswg.org/cssom-view/#dom-window-matchmedia">
+<link rel="help" href="https://drafts.csswg.org/css-values/#viewport-relative-lengths">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<body>
+<script>
+"use strict";
+
+test(t => {
+  const outer = document.createElement("iframe");
+  outer.width = "200";
+  outer.height = "100";
+  document.body.append(outer);
+  t.add_cleanup(() => outer.remove());
+
+  const inner = outer.contentDocument.createElement("iframe");
+  inner.style.cssText = "width: 50vw; height: 50vh; border: 0";
+  outer.contentDocument.body.append(inner);
+  const win = inner.contentWindow;
+  const style = win.document.createElement("style");
+  style.textContent = `
+    #target { margin: 10vh 10vw; color: red }
+    @media (width: 100px) { #target { color: green } }
+  `;
+  win.document.head.append(style);
+  const target = win.document.createElement("div");
+  target.id = "target";
+  win.document.body.append(target);
+  const computed = win.getComputedStyle(target);
+  const mql = win.matchMedia("(width: 100px)");
+
+  assert_equals(win.innerWidth, 100);
+  assert_equals(win.innerHeight, 50);
+  assert_true(mql.matches);
+  assert_equals(computed.color, "rgb(0, 128, 0)");
+  assert_equals(computed.marginLeft, "10px");
+  assert_equals(computed.marginTop, "5px");
+
+  outer.style.cssText = "box-sizing: border-box; width: 360px; max-width: 324px; border: 2px solid; padding: 10px";
+  outer.height = "224";
+  assert_equals(win.innerWidth, 150);
+  assert_equals(win.innerHeight, 100);
+  assert_false(mql.matches);
+  assert_equals(computed.color, "rgb(255, 0, 0)");
+  assert_equals(computed.marginLeft, "15px");
+  assert_equals(computed.marginTop, "10px");
+}, "An ancestor iframe's content box determines nested viewport lengths and media query matches");
+
+test(t => {
+  const frame = document.createElement("iframe");
+  frame.width = "44";
+  frame.height = "33";
+  frame.style.cssText = "width: revert; height: revert-layer";
+  document.body.append(frame);
+  t.add_cleanup(() => frame.remove());
+
+  assert_equals(frame.contentWindow.innerWidth, 300);
+  assert_equals(frame.contentWindow.innerHeight, 33);
+}, "An iframe's viewport respects revert and revert-layer on its dimension attributes");
+
+promise_test(async t => {
+  const frame = document.createElement("iframe");
+  frame.width = "200";
+  document.body.append(frame);
+  t.add_cleanup(() => frame.remove());
+
+  const win = frame.contentWindow;
+  await new Promise(requestAnimationFrame);
+  const widths = [];
+  frame.width = "150";
+  win.onresize = () => widths.push(win.innerWidth);
+  frame.width = "125";
+  assert_array_equals(widths, []);
+  await new Promise(requestAnimationFrame);
+  assert_array_equals(widths, [125]);
+
+  frame.width = "100";
+  frame.width = "125";
+  await new Promise(requestAnimationFrame);
+  assert_array_equals(widths, [125]);
+}, "A late resize listener observes the final viewport size once per rendering opportunity");
+</script>
