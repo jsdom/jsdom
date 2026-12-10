@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Computed-style counterpart to css/selectors/user-invalid-form-submission-invalidation.html. -->
+<title>User validity styles update on form submission</title>
+<link rel="author" href="mailto:jarhar@chromium.org">
+<link rel="help" href="https://issues.chromium.org/issues/357889498">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<style>
+input { border: 3px solid transparent; }
+input:user-invalid { border-color: red; }
+input:user-valid { border-color: green; }
+</style>
+<form>
+  <input required>
+  <input required>
+  <input>
+  <button>Submit</button>
+</form>
+<script>
+"use strict";
+
+test(() => {
+  const inputs = [...document.querySelectorAll("input")];
+  const borderColors = () => inputs.map(input => getComputedStyle(input).borderTopColor);
+  const transparent = "rgba(0, 0, 0, 0)";
+
+  assert_array_equals(borderColors(), [transparent, transparent, transparent]);
+  document.querySelector("button").click();
+  assert_array_equals(borderColors(), ["rgb(255, 0, 0)", "rgb(255, 0, 0)", "rgb(0, 128, 0)"]);
+}, "Submitting a form invalidates styles based on user validity");
+</script>

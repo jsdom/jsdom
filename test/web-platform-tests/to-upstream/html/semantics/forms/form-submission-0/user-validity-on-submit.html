@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Form submission updates user validity</title>
+<link rel="help" href="https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-algorithm">
+<link rel="help" href="https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form">
+<link rel="help" href="https://html.spec.whatwg.org/multipage/semantics-other.html#selector-user-invalid">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<body>
+<script>
+"use strict";
+
+test(t => {
+  const form = document.createElement("form");
+  form.id = "user-validity-form";
+  const select = document.createElement("select");
+  select.setAttribute("form", form.id);
+  select.required = true;
+  select.append(new Option("Choose", ""), new Option("OK", "ok"));
+  document.body.append(form, select);
+  t.add_cleanup(() => {
+    form.remove();
+    select.remove();
+  });
+
+  assert_equals(select.form, form);
+  assert_false(select.matches(":user-valid, :user-invalid"));
+
+  form.requestSubmit();
+  assert_true(select.matches(":user-invalid"));
+
+  select.value = "ok";
+  assert_true(select.matches(":user-valid"));
+
+  form.reset();
+  assert_false(select.matches(":user-valid, :user-invalid"));
+}, "Submission and reset update user validity on an externally associated select");
+
+test(t => {
+  const form = document.createElement("form");
+  const input = document.createElement("input");
+  input.required = true;
+  form.append(input);
+  document.body.append(form);
+  t.add_cleanup(() => form.remove());
+
+  assert_false(form.checkValidity());
+  assert_false(input.matches(":user-valid, :user-invalid"), "checkValidity() does not mark controls");
+
+  let matchesDuringInvalid;
+  input.addEventListener("invalid", () => {
+    matchesDuringInvalid = input.matches(":user-invalid");
+  }, { once: true });
+  form.requestSubmit();
+
+  assert_equals(matchesDuringInvalid, true, "The invalid listener observes user validity");
+}, "requestSubmit sets user validity before firing invalid");
+
+test(() => {
+  const form = document.createElement("form");
+  const input = document.createElement("input");
+  input.required = true;
+  form.append(input);
+
+  form.requestSubmit();
+
+  assert_false(input.matches(":user-valid, :user-invalid"));
+}, "requestSubmit does not update user validity in a detached form");
+
+test(() => {
+  const iframe = document.createElement("iframe");
+  document.body.append(iframe);
+  const doc = iframe.contentDocument;
+  const form = doc.body.appendChild(doc.createElement("form"));
+  const input = form.appendChild(doc.createElement("input"));
+  input.required = true;
+  iframe.remove();
+
+  assert_true(form.isConnected, "The form is still connected to its document");
+  let invalidFired = false;
+  input.addEventListener("invalid", () => {
+    invalidFired = true;
+  });
+  form.requestSubmit();
+
+  assert_false(input.matches(":user-valid, :user-invalid"));
+  assert_false(invalidFired);
+}, "requestSubmit does not update user validity or fire invalid in a removed iframe");
+
+test(t => {
+  const form = document.createElement("form");
+  const required = document.createElement("input");
+  required.required = true;
+  const optional = document.createElement("input");
+  form.append(required);
+  document.body.append(form);
+  t.add_cleanup(() => form.remove());
+
+  required.addEventListener("invalid", () => {
+    form.append(optional);
+    form.requestSubmit();
+  }, { once: true });
+
+  form.requestSubmit();
+
+  assert_equals(optional.form, form, "The invalid listener added the optional input");
+  assert_true(required.matches(":user-invalid"), "The outer submission marked the required input");
+  assert_false(optional.matches(":user-valid, :user-invalid"), "The nested submission did not mark the new input");
+}, "A reentrant requestSubmit does not update user validity");
+
+test(t => {
+  const form = document.createElement("form");
+  const input = document.createElement("input");
+  form.append(input);
+  document.body.append(form);
+  t.add_cleanup(() => form.remove());
+  form.addEventListener("submit", event => event.preventDefault());
+
+  form.requestSubmit();
+  assert_true(input.matches(":user-valid"));
+
+  input.type = "image";
+  assert_equals(form.elements.length, 0, "Image inputs are excluded from form.elements");
+  form.reset();
+  input.type = "text";
+
+  assert_false(input.matches(":user-valid, :user-invalid"));
+}, "Reset clears user validity while an owned input has type=image");
+</script>
