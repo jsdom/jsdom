@@ -507,13 +507,19 @@ describe("API: resource loading configuration", () => {
     describe("canceling requests", () => {
       it("should execute an already-fetched ordered script after stopping the window", async () => {
         const server = await createServer(() => {});
-        const { window } = new JSDOM("", { resources: "usable", runScripts: "dangerously" });
+        const virtualConsole = resourceLoadingErrorRecordingVC();
+        const { window } = new JSDOM("", {
+          resources: "usable",
+          runScripts: "dangerously",
+          virtualConsole,
+        });
         try {
           const pending = window.document.createElement("script");
           pending.async = false;
           pending.src = serverURL(server);
           window.document.head.append(pending);
           const ready = window.document.createElement("script");
+          setUpLoadingAsserts(ready);
           ready.async = false;
           ready.src = "data:text/javascript,window.readyScriptRan = true;";
           window.document.head.append(ready);
@@ -521,11 +527,10 @@ describe("API: resource loading configuration", () => {
           // while the first still blocks execution.
           await setImmediate();
           assert.equal(window.readyScriptRan, undefined, "The first script still blocks execution");
-          const loaded = new Promise((resolve) => {
-            ready.addEventListener("load", resolve, { once: true });
-          });
+          // Stopping can discard a failed script before its queued error event fires.
+          assert.ifError(virtualConsole.resourceLoadingErrors[0]);
           window.stop();
-          await loaded;
+          await assertLoaded(ready, virtualConsole);
           assert.equal(window.readyScriptRan, true);
         } finally {
           window.close();
@@ -547,17 +552,18 @@ describe("API: resource loading configuration", () => {
           res.end();
         });
         const { interceptor, stopped } = stopWindowOnRequestStart(targetOrigin);
-        const { window } = new JSDOM(`<script src="${serverURL(redirect)}"></script>`, {
+        const dom = new JSDOM(`<script src="${serverURL(redirect)}"></script>`, {
           resources: { dispatcher: agent, interceptors: [interceptor] },
           runScripts: "dangerously",
         });
 
         try {
-          await stopped;
+          dom.virtualConsole.once("jsdomError", stopped.reject);
+          await stopped.promise;
           // `close()` waits for pending requests to finish without canceling them.
           await agent.close();
           assert.equal(targetRequests, 0, "Stopping must cancel the request before it is sent");
-          assert.equal(window.redirectedScriptRan, undefined);
+          assert.equal(dom.window.redirectedScriptRan, undefined);
         } finally {
           await agent.destroy();
           await Promise.all([redirect.destroy(), target.destroy()]);

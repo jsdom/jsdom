@@ -22,6 +22,7 @@ const {
   webSocketServer,
 } = require("./helpers/servers.js");
 const {
+  rejectOnLoadError,
   stopWindowOnRequestStart,
   setUpLoadingAsserts,
   assertLoaded,
@@ -378,8 +379,14 @@ describe("API: resources interceptors option", () => {
     it("should allow logging multiple request types without modifying them", async () => {
       const requestedURLs = [];
       const [mainServer, mainHost] = await threeRequestServer();
+      const done = Promise.withResolvers();
 
       const options = {
+        beforeParse(window) {
+          window.done = done.resolve;
+          window.requestFailed = rejectOnLoadError(done.reject);
+          window.document.addEventListener("error", window.requestFailed, true);
+        },
         runScripts: "dangerously",
         resources: {
           interceptors: [
@@ -390,11 +397,11 @@ describe("API: resources interceptors option", () => {
           ],
         },
       };
-      const dom = await JSDOM.fromURL(mainHost + "/html", options);
-
-      await new Promise((resolve) => {
-        dom.window.done = resolve;
-      });
+      try {
+        await Promise.all([JSDOM.fromURL(mainHost + "/html", options), done.promise]);
+      } finally {
+        await mainServer.destroy();
+      }
 
       assert.equal(requestedURLs.length, 3);
       assert.ok(
@@ -409,8 +416,6 @@ describe("API: resources interceptors option", () => {
         requestedURLs.some((url) => url.endsWith("/xhr")),
         "Should have requested /xhr",
       );
-
-      mainServer.destroy();
     });
   });
 
@@ -451,10 +456,6 @@ describe("API: resources interceptors option", () => {
       });
 
       it("should work for script requests", async () => {
-        let scriptRanResolve;
-        const scriptRanPromise = new Promise((resolve) => {
-          scriptRanResolve = resolve;
-        });
         let capturedElement = null;
 
         const dom = new JSDOM(`<script src="/test.js"></script>`, {
@@ -475,8 +476,10 @@ describe("API: resources interceptors option", () => {
           },
         });
 
-        dom.window.scriptDone = scriptRanResolve;
-        await scriptRanPromise;
+        await new Promise((resolve, reject) => {
+          dom.window.document.querySelector("script").onerror = rejectOnLoadError(reject);
+          dom.window.scriptDone = resolve;
+        });
         assert.equal(dom.window.mocked, true, "The mocked script must have run");
         assert.equal(
           capturedElement,
@@ -632,7 +635,8 @@ describe("API: resources interceptors option", () => {
         });
 
         const xhr = new dom.window.XMLHttpRequest();
-        const loadPromise = new Promise((resolve) => {
+        const loadPromise = new Promise((resolve, reject) => {
+          xhr.onerror = rejectOnLoadError(reject);
           xhr.onload = resolve;
         });
         xhr.open("GET", "/api/data");
@@ -689,10 +693,6 @@ describe("API: resources interceptors option", () => {
       });
 
       it("should work for script requests", async () => {
-        let scriptRanResolve;
-        const scriptRanPromise = new Promise((resolve) => {
-          scriptRanResolve = resolve;
-        });
         let capturedElement = null;
 
         const dom = new JSDOM(`<script src="/test.js"></script>`, {
@@ -713,8 +713,10 @@ describe("API: resources interceptors option", () => {
           },
         });
 
-        dom.window.scriptDone = scriptRanResolve;
-        await scriptRanPromise;
+        await new Promise((resolve, reject) => {
+          dom.window.document.querySelector("script").onerror = rejectOnLoadError(reject);
+          dom.window.scriptDone = resolve;
+        });
         assert.equal(dom.window.mocked, true, "The mocked script must have run");
         assert.equal(
           capturedElement,
@@ -870,7 +872,8 @@ describe("API: resources interceptors option", () => {
         });
 
         const xhr = new dom.window.XMLHttpRequest();
-        const loadPromise = new Promise((resolve) => {
+        const loadPromise = new Promise((resolve, reject) => {
+          xhr.onerror = rejectOnLoadError(reject);
           xhr.onload = resolve;
         });
         xhr.open("GET", "/api/data");
@@ -993,13 +996,11 @@ describe("API: resources interceptors option", () => {
     it("should maintain script execution order regardless of interceptor timing", async () => {
       // Script1 uses async delay, script2 returns immediately
       // Script1 should execute before script2 even though script2's response is ready first
-      let script1Resolve, allDoneResolve;
+      let script1Resolve;
       const script1Promise = new Promise((resolve) => {
         script1Resolve = resolve;
       });
-      const allDonePromise = new Promise((resolve) => {
-        allDoneResolve = resolve;
-      });
+      const allDone = Promise.withResolvers();
 
       const dom = new JSDOM(
         `<script src="/script1.js"></script><script src="/script2.js"></script>`,
@@ -1032,12 +1033,13 @@ describe("API: resources interceptors option", () => {
         },
       );
 
-      dom.window.allDone = allDoneResolve;
+      dom.window.document.addEventListener("error", rejectOnLoadError(allDone.reject), true);
+      dom.window.allDone = allDone.resolve;
 
       // Release script1's interceptor after a microtask, so script2's response is "ready" first
       Promise.resolve().then(() => script1Resolve());
 
-      await allDonePromise;
+      await allDone.promise;
       assert.equal(dom.window.order, "12", "Scripts must run in document order (1 before 2)");
     });
   });
@@ -1453,7 +1455,7 @@ describe("API: resources interceptors option", () => {
       const server = await createServer(() => started.resolve());
       const errors = [];
       let fetched, signal;
-      const { window } = new JSDOM(`<script src="${serverURL(server)}/pending.js"></script>`, {
+      const dom = new JSDOM(`<script src="${serverURL(server)}/pending.js"></script>`, {
         runScripts: "dangerously",
         resources: {
           interceptors: [
@@ -1468,8 +1470,9 @@ describe("API: resources interceptors option", () => {
       });
 
       try {
+        dom.virtualConsole.once("jsdomError", started.reject);
         await started.promise;
-        window.stop();
+        dom.window.stop();
         await assert.rejects(fetched, { name: "AbortError" });
         // Let the interceptor's rejection handler run before checking for duplicate notifications.
         await setImmediate();
@@ -1570,7 +1573,7 @@ describe("API: resources interceptors option", () => {
       });
       const origin = serverURL(server);
       const { interceptor, stopped } = stopWindowOnRequestStart(origin);
-      const { window } = new JSDOM(`<script src="${origin}"></script>`, {
+      const dom = new JSDOM(`<script src="${origin}"></script>`, {
         runScripts: "dangerously",
         resources: {
           dispatcher: agent,
@@ -1583,10 +1586,11 @@ describe("API: resources interceptors option", () => {
       });
 
       try {
-        await stopped;
+        dom.virtualConsole.once("jsdomError", stopped.reject);
+        await stopped.promise;
         await agent.close();
         assert.equal(requested, false);
-        assert.equal(window.interceptedScriptRan, undefined);
+        assert.equal(dom.window.interceptedScriptRan, undefined);
         assert.equal(errors.length, 1);
         assert.equal(errors[0].name, "AbortError");
       } finally {

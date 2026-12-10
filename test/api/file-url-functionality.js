@@ -2,6 +2,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const { describe, it } = require("mocha-sugar-free");
+const { rejectOnLoadError } = require("./helpers/resources.js");
 const toFileUrl = require("../util.js").toFileUrl(__dirname);
 
 const { JSDOM } = require("../..");
@@ -17,6 +18,7 @@ describe("Test cases for the interaction with file: URLs", () => {
         const { window } = new JSDOM(``, { url: thisFileURL });
 
         const xhr = new window.XMLHttpRequest();
+        xhr.onerror = rejectOnLoadError(t.done);
         xhr.onload = () => {
           const thisFileContents = fs.readFileSync(__filename, { encoding: "utf-8" });
           assert.equal(xhr.responseText, thisFileContents);
@@ -33,6 +35,7 @@ describe("Test cases for the interaction with file: URLs", () => {
       const { window } = new JSDOM(``, { url: thisFileURL });
 
       const xhr = new window.XMLHttpRequest();
+      xhr.onerror = rejectOnLoadError(t.done);
       xhr.onload = () => {
         assert.doesNotThrow(() => {
           assert.equal(xhr.getResponseHeader("Content-Type"), null);
@@ -52,6 +55,7 @@ describe("Test cases for the interaction with file: URLs", () => {
         const { window } = new JSDOM(``, { url: thisFileURL });
 
         const xhr = new window.XMLHttpRequest();
+        xhr.onerror = rejectOnLoadError(t.done);
         xhr.onload = () => {
           assert.equal(window.document.cookie, "");
           t.done();
@@ -70,6 +74,7 @@ describe("Test cases for the interaction with file: URLs", () => {
         { resources: "usable", runScripts: "dangerously" },
       );
 
+      window.document.querySelector("script").onerror = rejectOnLoadError(t.done);
       window.doCheck = () => {
         assert.equal(window.document.getElementById("test").textContent, "hello from javascript");
         t.done();
@@ -89,6 +94,7 @@ describe("Test cases for the interaction with file: URLs", () => {
           { url: thisFileURL, resources: "usable", runScripts: "dangerously" },
         );
 
+        window.document.querySelector("script").onerror = rejectOnLoadError(t.done);
         window.doCheck = () => {
           assert.equal(window.document.getElementById("test").textContent, "hello from javascript");
           t.done();
