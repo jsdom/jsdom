@@ -1473,6 +1473,10 @@ selectors-4/lang-singleton-subtag-matching.html:
   ]
 selectors-case-sensitive-001.html: [fail, offsetHeight not implemented; has dont-upstream version]
 
+# user-invalid.html uses testdriver; its submit/reset subtest runs in user-invalid-dont-upstream.html.
+# user-invalid-form-submission-invalidation.html is a reftest; see user-invalid-form-submission-invalidation-dont-upstream.html.
+# user-valid.html uses testdriver; its submit/reset subtest runs in user-valid-dont-upstream.html.
+
 ---
 DIR: custom-elements
 
