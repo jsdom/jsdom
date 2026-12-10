@@ -1850,7 +1850,9 @@ resolver-callback-interface.html: [fail, Unknown]
 resolver-non-string-result.html: [fail, Unknown]
 text-html-attributes.html: [fail, Unknown]
 text-html-elements.html: [fail, Unknown]
-xpath-shadow-dom.html: [fail, Unknown]
+xpath-shadow-dom.html:
+  XPath //span should find element in Declarative Shadow DOM when evaluated on the element itself:
+    [fail, Declarative shadow DOM not implemented]
 xpathevaluatorbase-creatensresolver.html: [fail, Unknown]
 
 ---
