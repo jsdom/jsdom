@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>CSS unit conversions near the upper limit of a double</title>
+<link rel="help" href="https://drafts.csswg.org/css-values-4/#numeric-ranges">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<div id="target"></div>
+<script>
+"use strict";
+
+// CSS leaves numeric limits to implementations. These values exercise jsdom's double-precision range.
+for (const [value, equivalent] of [
+  ["2.54e306cm", "9.6e307px"],
+  ["2.54e307mm", "9.6e307px"],
+  ["1.016e308Q", "9.6e307px"],
+  ["1e307pc", "1.6e308px"],
+  ["3e307pt", "4e307px"],
+  ["1e308grad", "9e307deg"],
+  ["1.5707963267948966e306rad", "9e307deg"],
+  ["9.6e307dpcm", "2.54e306dppx"],
+]) {
+  test(() => {
+    const target = document.getElementById("target");
+    target.style.cssText = `flex-grow: calc(${value} / ${equivalent})`;
+    assert_approx_equals(parseFloat(getComputedStyle(target).flexGrow), 1, 1e-6);
+  }, `${value} converts to ${equivalent}`);
+}
+</script>
