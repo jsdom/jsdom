@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Pointer capture with jsdom's mouse, which never has pressed buttons</title>
+<link rel="help" href="https://w3c.github.io/pointerevents/#dom-element-setpointercapture">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<div id="target"></div>
+<script>
+"use strict";
+
+// jsdom's only active pointer is the mouse, with the same pointerId as in Blink and WebKit.
+const MOUSE_POINTER_ID = 1;
+const target = document.getElementById("target");
+
+test(() => {
+  target.setPointerCapture(MOUSE_POINTER_ID);
+  assert_false(target.hasPointerCapture(MOUSE_POINTER_ID));
+  target.releasePointerCapture(MOUSE_POINTER_ID);
+  assert_false(target.hasPointerCapture(MOUSE_POINTER_ID));
+}, "setPointerCapture() does nothing when the pointer is not in the active buttons state");
+
+test(() => {
+  let hadPointerCapture;
+  target.addEventListener("pointerdown", event => {
+    target.setPointerCapture(event.pointerId);
+    hadPointerCapture = target.hasPointerCapture(event.pointerId);
+  }, { once: true });
+
+  target.dispatchEvent(new PointerEvent("pointerdown", {
+    pointerId: MOUSE_POINTER_ID, pointerType: "mouse", buttons: 1, bubbles: true
+  }));
+  assert_false(hadPointerCapture);
+}, "A script-dispatched pointerdown does not put the mouse in the active buttons state");
+
+test(() => {
+  const element = document.createElement("div");
+  assert_throws_dom("InvalidStateError", () => element.setPointerCapture(MOUSE_POINTER_ID));
+  element.releasePointerCapture(MOUSE_POINTER_ID);
+  assert_false(element.hasPointerCapture(MOUSE_POINTER_ID));
+}, "setPointerCapture() throws for an element that is not connected");
+
+test(() => {
+  assert_throws_dom("NotFoundError", () => target.setPointerCapture(0));
+  assert_throws_dom("NotFoundError", () => target.releasePointerCapture(2));
+}, "No other pointerId is an active pointer");
+</script>
