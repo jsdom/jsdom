@@ -79,7 +79,8 @@ origin-bound-cookies/scheme-bound-cookies.https.html: [fail, fetch not implement
 path/match-percent-encoded.https.window.html: [fail, Service workers not implemented]
 path/match-segment-boundaries.https.window.html: [fail, fetch not implemented]
 path/non-ascii-path-attribute.https.window.html: [fail, fetch not implemented]
-prefix/**: [fail, fetch not implemented and cookie prefix handling is incomplete]
+prefix/!(__host.explicit-path.https.window.html):
+  [fail, fetch not implemented and cookie prefix handling is incomplete]
 samesite-none-secure/cookies-without-samesite-must-be-secure.https.html:
   [fail, fetch not implemented]
 samesite/**: [fail-slow, "Requires window.open, navigation, and fetch"]
@@ -91,7 +92,6 @@ secure/set-from-http.https.sub.html:
   "'secure' cookie sent in HTTP request": [fail, fetch not implemented]
 secure/set-from-http.sub.html:
   "'secure' cookie not sent in HTTP request": [fail, fetch not implemented]
-secure/set-from-ws.sub.html: [fail, Secure cookies are accepted from insecure WebSocket connections]
 value/value-overwrite.https.window.html: [fail, fetch not implemented]
 
 ---
@@ -129,21 +129,17 @@ DIR: css/css-align/parsing
 
 align-content-computed.html: [fail, Align computed values are incomplete]
 align-content-invalid.html: [fail, Align parsing and serialization are incomplete]
-align-content-valid.html: [fail, Align parsing and serialization are incomplete]
 align-items-computed.html: [fail, Align computed values are incomplete]
 align-items-invalid.html: [fail, Align parsing and serialization are incomplete]
 align-items-valid.html: [fail, Align parsing and serialization are incomplete]
 align-self-computed.html: [fail, Align computed values are incomplete]
 align-self-invalid.html: [fail, Align parsing and serialization are incomplete]
-align-self-valid.html: [fail, Align parsing and serialization are incomplete]
 justify-content-computed.html: [fail, Align computed values are incomplete]
-justify-content-valid.html: [fail, Align parsing and serialization are incomplete]
 justify-items-computed.html: [fail, Align computed values are incomplete]
 justify-items-invalid.html: [fail, Align parsing and serialization are incomplete]
 justify-items-valid.html: [fail, Align parsing and serialization are incomplete]
 justify-self-computed.html: [fail, Align computed values are incomplete]
 justify-self-invalid.html: [fail, Align parsing and serialization are incomplete]
-justify-self-valid.html: [fail, Align parsing and serialization are incomplete]
 place-content-computed.html: [fail, Align computed values are incomplete]
 place-content-valid.html: [fail, Align parsing and serialization are incomplete]
 place-items-computed.html: [fail, Align computed values are incomplete]
@@ -162,7 +158,6 @@ place-items-shorthand.html:
     [fail, safe and unsafe normal alignment values are not supported]
 place-items-valid.html: [fail, Align parsing and serialization are incomplete]
 place-self-computed.html: [fail, Align computed values are incomplete]
-place-self-valid.html: [fail, Align parsing and serialization are incomplete]
 
 ---
 DIR: css/css-anchor-position
@@ -253,8 +248,7 @@ border-shape/border-shape-overflow-clip-margin-hit-test-ref-boxes.html: [fail, N
 border-shape/border-shape-overflow-clip-margin-hit-test.html: [fail, Not implemented]
 border-width-hairline.html:
   Computed hairline width is within bounds: [fail, Unknown]
-corner-shape/**/!(corner-invalid.html|corner-shape-invalid.html|corner-shape-valid.html|corner-top-invalid.html|corner-top-left-invalid.html|corners-invalid.html):
-  [fail, Not implemented]
+corner-shape/**/!(*-valid.html|*-invalid.html): [fail, Not implemented]
 parsing/border-image-source-computed.sub.html: [fail, Not implemented]
 
 ---
@@ -458,7 +452,6 @@ DIR: css/css-flexbox/parsing
 
 flex-basis-computed.html:
   Property flex-basis value 'calc(10% + 0px)': [fail, flex-basis computed values are incomplete]
-flex-basis-stretch-function.html: [fail, stretch() not implemented]
 
 ---
 DIR: css/css-fonts
@@ -649,7 +642,6 @@ DIR: css/css-overflow/parsing
 
 getComputedStyle-scroll-button.html:
   [fail, Generated pseudo-element matching and computed values are incomplete]
-line-clamp-valid.html: [fail, Modern line-clamp auto forms are not yet supported]
 overflow-clip-margin-computed.html: [fail, Overflow computed values are incomplete]
 overflow-clip-margin.html: [fail, Overflow parsing and serialization are incomplete]
 overflow-computed.html: [fail, Overflow computed values are incomplete]
@@ -828,7 +820,6 @@ parsing/size-shorthand.html: [fail, size parsing is incomplete]
 parsing/size-valid.html:
   e.style['size'] = "100px 100px" should set the property value:
     [fail, size serialization is incomplete]
-parsing/stretch-function.html: [fail, stretch() not implemented]
 stretch/**/!(parsing.html): [fail-slow, Sizing requires layout]
 
 ---
@@ -877,10 +868,23 @@ hyphenate-limit-chars-computed.html: [fail, Text computed values are incomplete]
 hyphenate-limit-chars-valid.html: [fail, Text parsing and serialization are incomplete]
 letter-spacing-computed.html: [fail, Text computed values are incomplete]
 text-align-computed.html: [fail, Text computed values are incomplete]
-text-autospace-size-computed.html: [fail, text-autospace-size not implemented]
-text-autospace-size-valid.html: [fail, text-autospace-size not implemented]
+# https://github.com/web-platform-tests/wpt/pull/65335 corrects both negative-size assertions.
+text-autospace-size-computed.html:
+  "Property text-autospace-size value '-0.25'": [fail, CSS Text now requires a nonnegative size]
+text-autospace-size-valid.html:
+  'e.style[''text-autospace-size''] = "-0.25" should set the property value':
+    [fail, CSS Text now requires a nonnegative size]
 text-fit-computed.html: [fail, Text computed values are incomplete]
 text-spacing-computed.html: [fail, Text computed values are incomplete]
+# https://github.com/w3c/csswg-drafts/issues/13789#issuecomment-5344892684
+# https://github.com/web-platform-tests/wpt/pull/66410 moves the three valid `allow-end` cases out of the invalid tests.
+text-spacing-trim-invalid.html:
+  'e.style[''text-spacing-trim''] = "allow-end" should not set the property value':
+    [fail, CSS Text now allows allow-end in <spacing-trim>]
+  'e.style[''text-spacing-trim''] = "allow-end space-first" should not set the property value':
+    [fail, CSS Text now allows allow-end in <spacing-trim>]
+  'e.style[''text-spacing-trim''] = "space-first allow-end" should not set the property value':
+    [fail, CSS Text now allows allow-end in <spacing-trim>]
 text-spacing-valid.html: [fail, Text parsing and serialization are incomplete]
 word-space-transform-valid.html:
   [
@@ -933,8 +937,6 @@ parsing/canonical-order-outline-sub-properties-001.html:
 parsing/cursor-computed.html: [fail, Ui computed values are incomplete]
 parsing/cursor-valid.html: [fail, Ui parsing and serialization are incomplete]
 parsing/interactivity-computed.html: [fail, Ui computed values are incomplete]
-parsing/outline-offset-computed.html: [fail, Ui computed values are incomplete]
-parsing/outline-offset-valid.html: [fail, Ui parsing and serialization are incomplete]
 
 ---
 DIR: css/css-values
@@ -1862,8 +1864,6 @@ all-stream-methods-with-trusted-types-no-policy.html:
 createContextualFragment-external-scripts-async.html:
   [fail, Fragment-parsed scripts do not have force async set]
 createContextualFragment-xhtml.xhtml: [fail, Unknown]
-createContextualFragment.html:
-  "<html> in a different namespace shouldn't be special": [fail, Unknown]
 html-insertion-methods-html-element.html:
   [fail-slow, HTML partial-update methods are not implemented]
 html-unsafe-external-scripts-async.html:
@@ -3237,7 +3237,6 @@ parsing/adoption-agency-reparenting-inner-loop-cycle.html: [fail, srcdoc not imp
 parsing/adoption-agency-reparenting-shadow-cycle.html: [fail, srcdoc not implemented]
 parsing/adoption-agency-reparenting-template-cycle.html: [fail, srcdoc not implemented]
 parsing/adoption-agency-reparenting.html: [fail, srcdoc not implemented]
-parsing/adoption_agency_check_the_end_tag_name.html: [fail, Unknown]
 parsing/cdata-in-integration-point-fragment.html: [fail, Unknown]
 parsing/custom-element-reparenting-shadow-cycle.html: [fail, srcdoc not implemented]
 parsing/custom-element-reparenting-template-cycle.html: [fail, srcdoc not implemented]

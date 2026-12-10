@@ -1,9 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
-import arabicLetterRanges from "@unicode/unicode-17.0.0/Bidi_Class/Arabic_Letter/ranges.mjs";
-import ltrRanges from "@unicode/unicode-17.0.0/Bidi_Class/Left_To_Right/ranges.mjs";
-import rightToLeftRanges from "@unicode/unicode-17.0.0/Bidi_Class/Right_To_Left/ranges.mjs";
+import arabicLetterRanges from "@unicode/unicode-18.0.0/Bidi_Class/Arabic_Letter/ranges.mjs";
+import ltrRanges from "@unicode/unicode-18.0.0/Bidi_Class/Left_To_Right/ranges.mjs";
+import rightToLeftRanges from "@unicode/unicode-18.0.0/Bidi_Class/Right_To_Left/ranges.mjs";
 import registry from "language-subtag-registry/data/json/registry.json" with { type: "json" };
 
 const outputDirectory = path.resolve(import.meta.dirname, "../lib/generated");
@@ -24,7 +24,7 @@ await writeData(
     ltrRanges: ltrRanges.map(({ begin, end }) => [begin, end]),
     rtlRanges: rtlRanges.map(({ begin, end }) => [begin, end]),
   },
-  "@unicode/unicode-17.0.0",
+  "@unicode/unicode-18.0.0",
 );
 
 const mappings = {

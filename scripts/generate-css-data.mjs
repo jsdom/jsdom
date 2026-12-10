@@ -82,16 +82,13 @@ async function writeData(filename, data, includeContextSensitive = false) {
 const properties = {};
 const propertySyntaxes = patchedSyntaxes(syntaxData.properties, syntaxPatches.next.properties);
 // The patched catalog still has older definitions for these properties.
-for (const name of [
-  "-webkit-line-clamp",
-  "alignment-baseline",
-  "block-ellipsis",
-  "continue",
-  "max-lines",
-  "white-space",
-]) {
+for (const name of ["-webkit-line-clamp", "alignment-baseline", "white-space"]) {
   delete propertySyntaxes[name];
 }
+// CSSWG chose `match-parent` for the value still named `bikeshed-this` in CSS Content.
+// https://github.com/w3c/csswg-drafts/issues/5478#issuecomment-6496640997
+// https://github.com/w3c/csswg-drafts/pull/14865 updates the grammar to use the resolved name.
+propertySyntaxes.quotes += " | match-parent";
 for (const property of source.properties) {
   if (
     property.syntax &&
@@ -186,6 +183,10 @@ for (const name of [
   const type = `<${name}()>`;
   values[type] = values[type].replace(/<(length|number|percentage)>/g, "<$1 [0,∞]>");
 }
+
+// CSS Text defines `normal` as the initial value but omits it from the production.
+// https://drafts.csswg.org/css-text-4/#typedef-spacing-trim
+values["<spacing-trim>"] += " | normal";
 
 applyOverrides(values, valueOverrides);
 for (const name of excludedValues) {

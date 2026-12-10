@@ -251,7 +251,7 @@ describe("Cookie processing", () => {
       "OptionsTest=FooBar; expires=Wed, 13-Jan-2051 22:23:01 GMT; path=/TestPath; HttpOnly",
       url,
     );
-    cookieJar.setCookieSync("SecureAliasUrlTest=Baz; Secure", url);
+    cookieJar.setCookieSync("SecureAliasUrlTest=Baz; Secure", url.replace("http:", "https:"));
 
     const { window } = new JSDOM(``, { url, cookieJar });
     assertCookies(window.document.cookie, []);
