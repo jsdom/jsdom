@@ -20,9 +20,16 @@ test(() => {
 }, "setPointerCapture() does nothing when the pointer is not in the active buttons state");
 
 test(() => {
-  target.dispatchEvent(new PointerEvent("pointerdown", { pointerId: MOUSE_POINTER_ID, buttons: 1, bubbles: true }));
-  target.setPointerCapture(MOUSE_POINTER_ID);
-  assert_false(target.hasPointerCapture(MOUSE_POINTER_ID));
+  let hadPointerCapture;
+  target.addEventListener("pointerdown", event => {
+    target.setPointerCapture(event.pointerId);
+    hadPointerCapture = target.hasPointerCapture(event.pointerId);
+  }, { once: true });
+
+  target.dispatchEvent(new PointerEvent("pointerdown", {
+    pointerId: MOUSE_POINTER_ID, pointerType: "mouse", buttons: 1, bubbles: true
+  }));
+  assert_false(hadPointerCapture);
 }, "A script-dispatched pointerdown does not put the mouse in the active buttons state");
 
 test(() => {
