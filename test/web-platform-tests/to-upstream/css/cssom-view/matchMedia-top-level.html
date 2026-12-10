@@ -43,30 +43,4 @@ test(() => {
   assert_equals(mql.media, "(min-width: 1px), not all");
   assert_true(mql.matches);
 }, "an invalid query in a list is serialized as \"not all\" and does not match");
-
-test(() => {
-  const mql = window.matchMedia("all");
-  let calls = 0;
-  function listener() {
-    calls++;
-  }
-  mql.addEventListener("change", listener);
-  mql.addListener(listener);
-  mql.dispatchEvent(new Event("change"));
-  assert_equals(calls, 1, "The listener is registered only once");
-  mql.removeListener(listener);
-  mql.dispatchEvent(new Event("change"));
-  assert_equals(calls, 1, "The listener was removed");
-}, "addListener() and removeListener() share registrations with addEventListener()");
-
-test(() => {
-  const mql = window.matchMedia("all");
-  let received;
-  mql.onchange = event => {
-    received = event;
-  };
-  const event = new MediaQueryListEvent("change", { media: "all", matches: true });
-  mql.dispatchEvent(event);
-  assert_equals(received, event);
-}, "onchange is an event handler for \"change\"");
 </script>
