@@ -1,4 +1,4 @@
-// https://drafts.csswg.org/cssom-view-1/#the-mediaquerylistevent-interface
+// https://drafts.csswg.org/cssom-view-1/#mediaquerylistevent
 [Exposed=Window]
 interface MediaQueryListEvent : Event {
   constructor(CSSOMString type, optional MediaQueryListEventInit eventInitDict = {});
