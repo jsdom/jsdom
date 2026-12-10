@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Preferred and used color schemes in nested iframes</title>
+<link rel="help" href="https://drafts.csswg.org/css-color-adjust-1/#color-scheme-effect">
+<link rel="help" href="https://github.com/w3c/csswg-drafts/issues/7526">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script src="/common/rendering-utils.js"></script>
+<script src="/html/browsers/browsing-the-web/resources/helpers.js"></script>
+<body>
+<script>
+"use strict";
+/* global addIframe, waitForAtLeastOneFrame */
+
+promise_test(async t => {
+  const outer = await addIframe();
+  t.add_cleanup(() => outer.remove());
+  outer.style.colorScheme = "light";
+  const child = outer.contentDocument;
+  child.body.style.color = "light-dark(red, blue)";
+  const inner = await addIframe(undefined, child);
+  await waitForAtLeastOneFrame();
+
+  const { color } = outer.contentWindow.getComputedStyle(child.body);
+  const query = inner.contentWindow.matchMedia("(prefers-color-scheme: dark)");
+  assert_false(query.matches, "The grandchild starts with a light preference");
+
+  outer.style.colorScheme = "dark";
+  await waitForAtLeastOneFrame();
+  assert_true(query.matches, "The grandchild now prefers dark");
+  assert_equals(
+    outer.contentWindow.getComputedStyle(child.body).color,
+    color,
+    "The child still uses its default color scheme for light-dark()"
+  );
+}, "A child with no declared color scheme propagates the preference to a nested iframe");
+</script>
