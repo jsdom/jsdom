@@ -22,6 +22,7 @@ const {
   webSocketServer,
 } = require("./helpers/servers.js");
 const {
+  stopWindowOnRequestStart,
   setUpLoadingAsserts,
   assertLoaded,
   assertError,
@@ -1558,9 +1559,8 @@ describe("API: resources interceptors option", () => {
       assert.equal(errors[0], signal.reason);
     });
 
-    it("should cancel a pass-through request stopped while connecting", async () => {
+    it("should cancel a pass-through request stopped before the transport supplies its controller", async () => {
       const agent = new Agent();
-      const stopped = Promise.withResolvers();
       const errors = [];
       let requested = false;
       const server = await createServer((req, res) => {
@@ -1568,21 +1568,22 @@ describe("API: resources interceptors option", () => {
         res.writeHead(200, { "Content-Type": "text/javascript" });
         res.end("window.interceptedScriptRan = true;");
       });
-      const { window } = new JSDOM(`<script src="${serverURL(server)}"></script>`, {
+      const origin = serverURL(server);
+      const { interceptor, stopped } = stopWindowOnRequestStart(origin);
+      const { window } = new JSDOM(`<script src="${origin}"></script>`, {
         runScripts: "dangerously",
         resources: {
           dispatcher: agent,
-          interceptors: [recordResponseErrors(errors), requestInterceptor(() => undefined)],
+          interceptors: [
+            recordResponseErrors(errors),
+            requestInterceptor(() => undefined),
+            interceptor,
+          ],
         },
       });
 
-      server.once("connection", () => {
-        // Stop before the client sends the request on its newly established connection.
-        window.stop();
-        stopped.resolve();
-      });
       try {
-        await stopped.promise;
+        await stopped;
         await agent.close();
         assert.equal(requested, false);
         assert.equal(window.interceptedScriptRan, undefined);

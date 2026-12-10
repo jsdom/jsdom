@@ -17,6 +17,7 @@ const {
   htmlServer,
 } = require("./helpers/servers.js");
 const {
+  stopWindowOnRequestStart,
   setUpLoadingAsserts,
   assertNotLoaded,
   assertLoaded,
@@ -540,20 +541,15 @@ describe("API: resource loading configuration", () => {
           res.writeHead(200, { "Content-Type": "text/javascript" });
           res.end("window.redirectedScriptRan = true;");
         });
+        const targetOrigin = serverURL(target);
         const redirect = await createServer((req, res) => {
-          res.writeHead(302, { Location: serverURL(target) });
+          res.writeHead(302, { Location: targetOrigin });
           res.end();
         });
+        const { interceptor, stopped } = stopWindowOnRequestStart(targetOrigin);
         const { window } = new JSDOM(`<script src="${serverURL(redirect)}"></script>`, {
-          resources: { dispatcher: agent },
+          resources: { dispatcher: agent, interceptors: [interceptor] },
           runScripts: "dangerously",
-        });
-        // Stop as the redirect target accepts the connection, before it sends the script.
-        const stopped = new Promise((resolve) => {
-          target.once("connection", () => {
-            window.stop();
-            resolve();
-          });
         });
 
         try {

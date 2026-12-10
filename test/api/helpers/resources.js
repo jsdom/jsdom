@@ -3,6 +3,27 @@ const assert = require("node:assert/strict");
 const delay = require("node:timers/promises").setTimeout;
 const { VirtualConsole } = require("../../..");
 
+function stopWindowOnRequestStart(targetOrigin) {
+  const stopped = Promise.withResolvers();
+  return {
+    interceptor: (dispatch) => (options, handler) => {
+      if (options.origin !== targetOrigin) {
+        return dispatch(options, handler);
+      }
+      return dispatch(options, {
+        ...handler,
+        onRequestStart(controller, context) {
+          // Stop before forwarding the controller so jsdom must abort it before Undici writes the request.
+          options.opaque.element.ownerDocument.defaultView.stop();
+          handler.onRequestStart(controller, context);
+          stopped.resolve();
+        },
+      });
+    },
+    stopped: stopped.promise,
+  };
+}
+
 function setUpLoadingAsserts(loadable) {
   loadable.loadFired = false;
   loadable.errorFired = false;
@@ -78,6 +99,7 @@ function resourceLoadingErrorRecordingVC() {
 }
 
 module.exports = {
+  stopWindowOnRequestStart,
   setUpLoadingAsserts,
   assertNotLoaded,
   assertLoaded,
