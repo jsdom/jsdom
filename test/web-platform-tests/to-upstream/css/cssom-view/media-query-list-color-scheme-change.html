@@ -1,0 +1,69 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Media query change events when an iframe's color scheme changes</title>
+<link rel="help" href="https://drafts.csswg.org/cssom-view/#evaluate-media-queries-and-report-changes">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script src="/common/rendering-utils.js"></script>
+<body>
+<script>
+"use strict";
+/* global waitForAtLeastOneFrame */
+
+promise_test(async t => {
+  await waitForAtLeastOneFrame();
+  const host = document.createElement("div");
+  document.body.append(host);
+  t.add_cleanup(() => host.remove());
+  const frame = document.createElement("iframe");
+  frame.style.colorScheme = "light";
+  frame.src = "/common/blank.html";
+  const loaded = new Promise(resolve => { frame.onload = resolve; });
+  host.attachShadow({ mode: "open" }).append(frame);
+  await loaded;
+  const child = frame.contentWindow;
+  await new Promise(requestAnimationFrame);
+
+  const query = "(prefers-color-scheme: dark)";
+  const first = child.matchMedia(query);
+  const second = child.matchMedia(query);
+  assert_false(first.matches);
+  const calls = [];
+  second.onchange = () => calls.push("second");
+
+  frame.style.colorScheme = "dark";
+  frame.style.colorScheme = "light";
+  await new Promise(requestAnimationFrame);
+  assert_array_equals(calls, [], "Returning to the last reported state produces no change");
+
+  frame.style.colorScheme = "dark";
+  const rendered = new Promise(resolve => {
+    first.addEventListener("change", t.step_func(event => {
+      calls.push("first");
+      assert_true(event instanceof child.MediaQueryListEvent);
+      assert_true(event.isTrusted);
+      assert_equals(event.media, query);
+      assert_true(event.matches);
+      assert_true(first.matches);
+      child.requestAnimationFrame(() => {
+        calls.push("child animation frame");
+        resolve();
+      });
+      requestAnimationFrame(() => calls.push("parent animation frame"));
+    }));
+  });
+  assert_array_equals(calls, [], "Delivery is asynchronous");
+  await rendered;
+  assert_array_equals(calls, ["first", "second", "parent animation frame", "child animation frame"]);
+
+  frame.style.colorScheme = "light";
+  const transient = child.matchMedia(query);
+  const initiallyDark = transient.matches;
+  const changes = [];
+  transient.onchange = event => changes.push(event.matches);
+  frame.style.colorScheme = "dark";
+  await waitForAtLeastOneFrame();
+  assert_array_equals(changes, initiallyDark ? [] : [true],
+    "A newly created list reports relative to its own initial matches state");
+}, "Changes are coalesced and delivered in creation order before parent and child animation callbacks");
+</script>

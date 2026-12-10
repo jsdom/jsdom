@@ -389,7 +389,6 @@ DIR: css/css-color-adjust/rendering/dark-color-scheme
 color-scheme-iframe-dynamic.html: [fail-slow, Requires iframe srcdoc]
 color-scheme-iframe-preferred-nested.sub.html:
   [fail, The jsdom WPT reporter is unavailable in the nested testharness documents]
-prefers-color-scheme-meta-dynamic.html: [timeout, MediaQueryList change events are not implemented]
 
 ---
 DIR: css/css-conditional
