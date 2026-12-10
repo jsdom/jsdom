@@ -1,0 +1,86 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Only a trailing top-level !important sets a declaration's priority</title>
+<!-- Regression test for https://github.com/jsdom/jsdom/issues/4482 -->
+<link rel="help" href="https://drafts.csswg.org/css-syntax-3/#consume-declaration">
+<link rel="help" href="https://drafts.csswg.org/css-fonts-4/#font-face-src-parsing">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<style id="sheet">#target { color: red !important !important }</style>
+<p id="inline" style="color: red !important !important"></p>
+<p id="target"></p>
+<p id="control"></p>
+<script>
+"use strict";
+
+function parseRule(css) {
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(css);
+  return sheet.cssRules[0];
+}
+
+for (const [name, parse] of [
+  ["inline style", declarations => {
+    const { style } = document.createElement("div");
+    style.cssText = declarations;
+    return style;
+  }],
+  ["style rule", declarations => parseRule("p { " + declarations + " }").style],
+]) {
+  for (const tail of ["!important", "! important", "!IMPORTANT", "!important !important", "!", "!imp"]) {
+    test(() => {
+      const style = parse(`color: blue; color: red !important ${tail}; --x: a !important ${tail}`);
+      assert_equals(style.cssText, "color: blue;");
+    }, `${name}: !important ${tail} invalidates ordinary and custom property values`);
+  }
+
+  for (const declaration of ["color: red ! important", "color: red !IMPORTANT ", "color: red !important; color: blue"]) {
+    test(() => {
+      const style = parse(declaration);
+      assert_equals(style.color, "red");
+      assert_equals(style.getPropertyPriority("color"), "important");
+    }, `${name}: ${declaration} keeps the important declaration`);
+  }
+
+  test(() => {
+    const style = parse("--literal: a !important; --x: f([!important]); --y: f([!important]) !/**/\\69mPorTant");
+    assert_equals(style.getPropertyValue("--literal"), "a");
+    assert_equals(style.getPropertyPriority("--literal"), "important");
+    assert_equals(style.getPropertyValue("--x"), "f([!important])");
+    assert_equals(style.getPropertyPriority("--x"), "");
+    assert_equals(style.getPropertyValue("--y"), "f([!important])");
+    assert_equals(style.getPropertyPriority("--y"), "important");
+  }, name + ": nested priority tokens are part of the value");
+}
+
+test(() => {
+  assert_equals(document.getElementById("inline").style.cssText, "");
+  assert_equals(document.getElementById("sheet").sheet.cssRules[0].cssText, "#target { }");
+  assert_equals(getComputedStyle(document.getElementById("target")).color,
+                getComputedStyle(document.getElementById("control")).color);
+}, "A doubled priority in markup is dropped from inline and stylesheet declarations");
+
+test(() => {
+  const { style } = document.createElement("div");
+  style.cssText = "color: red !important )";
+  assert_equals(style.length, 0);
+  assert_true(CSS.supports("(color: red !important)"));
+  assert_false(CSS.supports("color: red !important !important"));
+  assert_false(CSS.supports("color", "red !important"));
+}, "Priority ends at the enclosing declaration boundary and is separate from a property value");
+
+test(() => {
+  const rule = parseRule("@font-face { src: url(a) !important, url(b) }");
+  assert_equals(rule.style.getPropertyValue("src"), 'url("b")');
+}, "A non-final !important invalidates only its font source list item");
+
+test(() => {
+  const rule = parseRule("@font-face { src: url(a), url(b) !important extra }");
+  assert_equals(rule.style.getPropertyValue("src"), 'url("a")');
+}, "A malformed priority in the last font source preserves earlier sources");
+
+test(() => {
+  const rule = parseRule("@font-face { src: url(a) !important }");
+  assert_equals(rule.style.getPropertyValue("src"), "");
+}, "A trailing !important invalidates the entire font source descriptor");
+</script>
