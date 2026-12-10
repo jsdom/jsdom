@@ -1208,7 +1208,9 @@ ttwf-cssom-doc-ext-load-tree-order.html:
 DIR: css/cssom-view
 
 CaretPosition-001.html: [fail, Unknown]
-DOMRectList.html: [fail, Unknown]
+DOMRectList.html:
+  "Element getClientRects()": [fail, Requires layout]
+  "Range getClientRects()": [fail, Range getClientRects() is not implemented]
 Element-currentCSSZoom.html: [fail, Not implemented]
 GetBoundingRect.html: [fail, Not implemented]
 HTMLBody-ScrollArea_quirksmode.html: [fail, Unknown]
@@ -1372,14 +1374,11 @@ DIR: css/filter-effects/parsing
 DIR: css/geometry
 
 DOMMatrix2DInit-validate-fixup.html: [fail, Needs canvas setTransform and Path2D]
-DOMQuad*: [fail, not implemented]
-DOMRectList.html: [fail, not implemented]
-historical.html:
-  "DOMQuad bounds must be nuked": [fail, DOMQuad is not implemented]
+DOMRectList.html:
+  "DOMRectList length": [fail, Requires layout]
+  "DOMRectList indexed getter": [fail, Requires layout]
+  "DOMRectList item()": [fail, Requires layout]
 idlharness.any.html: [fail, Depends on Fetch]
-spec-examples.html:
-  "DOMQuad": [fail, DOMQuad is not implemented]
-  "DOMQuad irregular": [fail, DOMQuad is not implemented]
 structured-serialization.html: [fail, need MessageChannel]
 
 ---
@@ -3776,9 +3775,6 @@ ecmascript-binding/constructors.html:
     [fail, "Constructors do not fall back when newTarget.prototype is not an object"]
   "Constructor in child window with bad NewTarget from child window that's a proxy for a parent window function":
     [fail, "Constructors do not fall back when newTarget.prototype is not an object"]
-ecmascript-binding/default-toJSON-cross-realm.html:
-  "Cross-realm [Default] toJSON() converts its interface attributes to ECMAScript values of correct realm":
-    [fail, "DOMQuad is not implemented"]
 ecmascript-binding/es-exceptions/DOMException-audioworklet.https.html:
   [fail, AudioWorklet is not implemented]
 ecmascript-binding/es-exceptions/DOMException-custom-bindings.any.html:
