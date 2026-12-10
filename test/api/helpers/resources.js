@@ -3,6 +3,15 @@ const assert = require("node:assert/strict");
 const delay = require("node:timers/promises").setTimeout;
 const { VirtualConsole } = require("../../..");
 
+function rejectOnLoadError(reject) {
+  return ({ target }) => {
+    const message = target.src
+      ? `Failed to load ${target.src}`
+      : "XMLHttpRequest fired an error event";
+    reject(new Error(message));
+  };
+}
+
 function stopWindowOnRequestStart(targetOrigin) {
   const stopped = Promise.withResolvers();
   return {
@@ -20,7 +29,7 @@ function stopWindowOnRequestStart(targetOrigin) {
         },
       });
     },
-    stopped: stopped.promise,
+    stopped,
   };
 }
 
@@ -99,6 +108,7 @@ function resourceLoadingErrorRecordingVC() {
 }
 
 module.exports = {
+  rejectOnLoadError,
   stopWindowOnRequestStart,
   setUpLoadingAsserts,
   assertNotLoaded,

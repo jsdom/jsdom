@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const delay = require("node:timers/promises").setTimeout;
 const { describe, it } = require("mocha-sugar-free");
 const { JSDOM, VirtualConsole } = require("../..");
+const { rejectOnLoadError } = require("./helpers/resources.js");
 const { streamingServer } = require("./helpers/servers.js");
 
 describe("Test cases only possible to test from the outside", () => {
@@ -235,7 +236,8 @@ describe("Test cases only possible to test from the outside", () => {
     const xhr = new dom.window.XMLHttpRequest();
     xhr.open("GET", url);
 
-    const headersReceivedPromise = new Promise((resolve) => {
+    const headersReceivedPromise = new Promise((resolve, reject) => {
+      xhr.onerror = rejectOnLoadError(reject);
       xhr.onreadystatechange = () => {
         if (xhr.readyState === dom.window.XMLHttpRequest.HEADERS_RECEIVED) {
           resolve();
@@ -243,18 +245,18 @@ describe("Test cases only possible to test from the outside", () => {
       };
     });
 
-    xhr.send();
+    try {
+      xhr.send();
+      await headersReceivedPromise;
 
-    // Wait for headers to be received
-    await headersReceivedPromise;
+      // Abort after headers - this should cancel the underlying request
+      xhr.abort();
 
-    // Abort after headers - this should cancel the underlying request
-    xhr.abort();
-
-    // The server should see the connection get closed
-    await serverState.aborted;
-
-    serverState.destroy();
+      // The server should see the connection get closed
+      await serverState.aborted;
+    } finally {
+      await serverState.destroy();
+    }
   });
 
   it("should resolve relative URLs against file: base URLs (GH-1141)", () => {

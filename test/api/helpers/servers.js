@@ -142,6 +142,7 @@ async function threeRequestServer() {
     "/html": `<!DOCTYPE html><script src="/js"></script>`,
     "/js": `const xhr = new window.XMLHttpRequest();
             xhr.open("GET", "/xhr");
+            xhr.onerror = window.requestFailed;
             xhr.onload = () => {
               window.done();
             };

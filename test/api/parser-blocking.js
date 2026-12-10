@@ -75,6 +75,7 @@ describe("API: parser blocking", () => {
       assert.equal(document.readyState, "loading");
 
       const loaded = once(dom.window, "load");
+      dom.virtualConsole.once("jsdomError", requested.reject);
       const response = await requested.promise;
       response.end("window.afterDuringScript = document.getElementById('after');");
       await loaded;
@@ -106,6 +107,7 @@ describe("API: parser blocking", () => {
         },
       );
       const loaded = once(dom.window, "load");
+      dom.virtualConsole.once("jsdomError", requested.reject);
       const response = await requested.promise;
       response.end("window.scriptRan = true;");
       const [error] = await reported;

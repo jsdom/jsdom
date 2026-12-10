@@ -1,6 +1,7 @@
 "use strict";
 const assert = require("node:assert/strict");
 const { describe, it, before, after } = require("mocha-sugar-free");
+const { rejectOnLoadError } = require("./helpers/resources.js");
 const { createServer, serverURL } = require("./helpers/servers.js");
 
 const { JSDOM, CookieJar } = require("../..");
@@ -75,7 +76,8 @@ describe("Cookie processing", () => {
 
       const script = window.document.createElement("script");
 
-      const loadPromise = new Promise((resolve) => {
+      const loadPromise = new Promise((resolve, reject) => {
+        script.onerror = rejectOnLoadError(reject);
         script.onload = () => {
           assertCookies(window.document.cookie, [
             "Test1=Basic",
@@ -100,7 +102,8 @@ describe("Cookie processing", () => {
 
       const xhr = new window.XMLHttpRequest();
 
-      const loadPromise = new Promise((resolve) => {
+      const loadPromise = new Promise((resolve, reject) => {
+        xhr.onerror = rejectOnLoadError(reject);
         xhr.onload = () => {
           assertCookies(window.document.cookie, [
             "Test1=Basic",
@@ -139,7 +142,9 @@ describe("Cookie processing", () => {
       const options = { runScripts: "dangerously", resources: "usable" };
       return JSDOM.fromURL(testHost + "/TestPath/set-cookie-from-server", options).then(
         ({ window }) => {
-          const loadPromise = new Promise((resolve) => {
+          const script = window.document.createElement("script");
+          const loadPromise = new Promise((resolve, reject) => {
+            script.onerror = rejectOnLoadError(reject);
             window.scriptCallback = (cookiesHeader) => {
               assertCookies(cookiesHeader, [
                 "Test1=Basic",
@@ -154,7 +159,6 @@ describe("Cookie processing", () => {
             };
           });
 
-          const script = window.document.createElement("script");
           script.src = testHost + "/TestPath/get-cookie-header-via-script";
           window.document.body.appendChild(script);
 
@@ -169,7 +173,8 @@ describe("Cookie processing", () => {
         ({ window }) => {
           const iframe = window.document.createElement("iframe");
 
-          const loadPromise = new Promise((resolve) => {
+          const loadPromise = new Promise((resolve, reject) => {
+            iframe.onerror = rejectOnLoadError(reject);
             iframe.onload = () => {
               assertCookies(iframe.contentDocument.cookie, [
                 "Test1=Basic",
@@ -204,7 +209,8 @@ describe("Cookie processing", () => {
       return JSDOM.fromURL(testHost + "/TestPath/set-cookie-from-server").then(({ window }) => {
         const xhr = new window.XMLHttpRequest();
 
-        const loadPromise = new Promise((resolve) => {
+        const loadPromise = new Promise((resolve, reject) => {
+          xhr.onerror = rejectOnLoadError(reject);
           xhr.onload = () => {
             assertCookies(xhr.responseText, [
               "Test1=Basic",
@@ -253,7 +259,8 @@ describe("Cookie processing", () => {
     const xhr = new window.XMLHttpRequest();
     xhr.withCredentials = true;
 
-    const loadPromise = new Promise((resolve) => {
+    const loadPromise = new Promise((resolve, reject) => {
+      xhr.onerror = () => reject(new Error("Cookie header XHR fired an error event"));
       xhr.onload = () => {
         assertCookies(xhr.responseText, []);
         resolve();
