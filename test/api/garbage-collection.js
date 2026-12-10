@@ -82,6 +82,10 @@ describe("Garbage collection", () => {
     },
   );
 
+  it("keeps media query lists alive while they have change listeners", { timeout: 5000 }, () => {
+    assert.equal(runFixture("media-query-lists-with-gc.mjs"), "collected");
+  });
+
   it("does not retain removed iframe windows", { timeout: 5000 }, () => {
     assert.equal(runFixture("removed-iframe-with-gc.js"), "collected");
   });
