@@ -3349,7 +3349,6 @@ events/event-handler-processing-algorithm-error/script-element.html: [timeout, U
 events/event-handler-processing-algorithm-error/synthetic-errorevent-click.html:
   [fail, Needs Worker implementation]
 events/event-handler-processing-algorithm-error/worker.html: [fail, Needs Worker implementation]
-events/event-handler-removal.window.html: [fail, Unknown]
 events/event-handler-sourcetext.html: [fail, Must return the specified format]
 events/event-listener-sandboxed-scripts.html:
   [fail, iframe srcdoc and sandboxing are not implemented]
