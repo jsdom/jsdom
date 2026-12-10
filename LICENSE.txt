@@ -16,7 +16,7 @@ https://github.com/w3c/webref
 Copyright (c) 2020 World Wide Web Consortium
 
 Generated bidirectional character data derived from node-unicode:
-https://github.com/node-unicode/unicode-17.0.0
+https://github.com/node-unicode/unicode-18.0.0
 Copyright Mathias Bynens <https://mathiasbynens.be/>
 
 The following MIT license applies to the above material. Additional notices
@@ -96,9 +96,9 @@ remain with copyright holders.
 
 ------------------------------------------------------------------------
 
-Unicode Character Database 17.0.0, used for bidirectional character data:
-https://www.unicode.org/Public/17.0.0/ucd/
-© 2025 Unicode®, Inc.
+Unicode Character Database 18.0.0, used for bidirectional character data:
+https://www.unicode.org/Public/18.0.0/ucd/
+© 2026 Unicode®, Inc.
 Unicode and the Unicode Logo are registered trademarks of Unicode, Inc.
 in the U.S. and other countries.
 

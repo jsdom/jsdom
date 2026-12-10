@@ -18,4 +18,4 @@ The build first generates grammar tables and CSS declaration IDL, then the Web I
 
 The default stylesheet's source is `lib/jsdom/browser/default-stylesheet.css`. Keep HTML rules in specification order and preserve their source formatting; rules from other specifications go at the end.
 
-[`generate-dom-data.mjs`](../generate-dom-data.mjs) separately generates bidirectional character ranges from `@unicode/unicode-17.0.0` and language mappings from `language-subtag-registry`. Update those packages instead of maintaining local character or language tables. Notices for redistributed source and generated data are in the root [LICENSE.txt](../../LICENSE.txt).
+[`generate-dom-data.mjs`](../generate-dom-data.mjs) separately generates bidirectional character ranges from `@unicode/unicode-18.0.0` and language mappings from `language-subtag-registry`. Update those packages instead of maintaining local character or language tables. Notices for redistributed source and generated data are in the root [LICENSE.txt](../../LICENSE.txt).

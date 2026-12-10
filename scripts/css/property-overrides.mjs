@@ -11,6 +11,7 @@ export const excludedProperties = new Set([
   "cue",
   "cue-after",
   "cue-before",
+  "environment",
   "event-trigger",
   "event-trigger-name",
   "event-trigger-source",
@@ -23,6 +24,11 @@ export const excludedProperties = new Set([
   "fill-size",
   "fit-tolerance",
   "flow-into",
+  "front-limit",
+  "inset-bottom",
+  "inset-left",
+  "inset-right",
+  "inset-top",
   "nav-down",
   "nav-left",
   "nav-right",
@@ -106,11 +112,6 @@ export const propertyOverrides = {
   },
   "glyph-orientation-vertical": {
     value: "auto | <angle> | <number>",
-  },
-  // Remove once webref includes the updated canonical order.
-  // https://github.com/w3c/csswg-drafts/issues/14671
-  "max-lines": {
-    value: "<integer [1,∞]> || auto",
   },
   "page-break-after": {
     value: "auto | always | avoid | left | right",
