@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>CSS calculations in matrix constructors</title>
+<link rel="help" href="https://drafts.csswg.org/geometry/#dommatrix-parse">
+<link rel="help" href="https://drafts.csswg.org/css-values-4/#calc-type-checking">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+test(() => {
+  const literal = new DOMMatrix("scale(18014398509481984)");
+  const calculated = new DOMMatrix("scale(calc(18014398509481984))");
+  assert_equals(calculated.a, literal.a);
+}, "A calculated scale has the same numeric range as a literal scale");
+
+test(() => {
+  assert_equals(new DOMMatrix("scale(calc(-5 * 0))").a, 0);
+}, "Negative zero leaves a top-level CSS calculation as positive zero");
+
+test(() => {
+  const matrix = new DOMMatrix("scale(sign(50%), calc(10% / 2%))");
+  assert_equals(matrix.a, 1);
+  assert_equals(matrix.d, 5);
+}, "Scale calculations can use the sign and ratio of percentages without a reference box");
+</script>

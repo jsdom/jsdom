@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Typed array constructors used by DOMMatrix</title>
+<link rel="help" href="https://drafts.csswg.org/geometry/#dom-dommatrixreadonly-tofloat32array">
+<link rel="help" href="https://drafts.csswg.org/geometry/#dom-dommatrixreadonly-tofloat64array">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<body>
+<script>
+"use strict";
+
+for (const name of ["Float32Array", "Float64Array"]) {
+  test(t => {
+    const frame = document.createElement("iframe");
+    document.body.append(frame);
+    t.add_cleanup(() => frame.remove());
+    const child = frame.contentWindow;
+    const original = child[name];
+    child[name] = null;
+    const result = new child.DOMMatrix()[`to${name}`]();
+    assert_equals(Object.getPrototypeOf(result), original.prototype);
+  }, `to${name}() uses the realm's intrinsic typed array constructor`);
+}
+</script>

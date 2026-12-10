@@ -1371,14 +1371,15 @@ DIR: css/filter-effects/parsing
 ---
 DIR: css/geometry
 
-DOMMatrix*: [fail, not implemented]
-DOMPoint*: [fail, not implemented]
+DOMMatrix2DInit-validate-fixup.html: [fail, Needs canvas setTransform and Path2D]
 DOMQuad*: [fail, not implemented]
 DOMRectList.html: [fail, not implemented]
-WebKitCSSMatrix.html: [fail, not implemented]
-historical.html: [fail, needs DOMPoint DOMQuad DOMMatrix]
+historical.html:
+  "DOMQuad bounds must be nuked": [fail, DOMQuad is not implemented]
 idlharness.any.html: [fail, Depends on Fetch]
-spec-examples.html: [fail, needs DOMPoint DOMQuad DOMMatrix]
+spec-examples.html:
+  "DOMQuad": [fail, DOMQuad is not implemented]
+  "DOMQuad irregular": [fail, DOMQuad is not implemented]
 structured-serialization.html: [fail, need MessageChannel]
 
 ---
@@ -2405,6 +2406,11 @@ DIR: html/canvas/element/drawing-images-to-the-canvas
 2d.drawImage.transform.html: [fail, Not implemented]
 2d.drawImage.zerosource.html: [fail, Not implemented]
 2d.drawImage.zerosource.image.html: [timeout, Causes crash in canvas]
+
+---
+DIR: html/canvas/element/manual/transformations
+
+2d.transformation.getTransform.html: [needs-canvas]
 
 ---
 DIR: html/dom
@@ -3772,7 +3778,7 @@ ecmascript-binding/constructors.html:
     [fail, "Constructors do not fall back when newTarget.prototype is not an object"]
 ecmascript-binding/default-toJSON-cross-realm.html:
   "Cross-realm [Default] toJSON() converts its interface attributes to ECMAScript values of correct realm":
-    [fail, "DOMQuad and DOMPoint are not implemented"]
+    [fail, "DOMQuad is not implemented"]
 ecmascript-binding/es-exceptions/DOMException-audioworklet.https.html:
   [fail, AudioWorklet is not implemented]
 ecmascript-binding/es-exceptions/DOMException-custom-bindings.any.html:
