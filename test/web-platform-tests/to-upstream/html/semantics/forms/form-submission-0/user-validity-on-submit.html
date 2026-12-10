@@ -67,6 +67,26 @@ test(() => {
   assert_false(input.matches(":user-valid, :user-invalid"));
 }, "requestSubmit does not update user validity in a detached form");
 
+test(() => {
+  const iframe = document.createElement("iframe");
+  document.body.append(iframe);
+  const doc = iframe.contentDocument;
+  const form = doc.body.appendChild(doc.createElement("form"));
+  const input = form.appendChild(doc.createElement("input"));
+  input.required = true;
+  iframe.remove();
+
+  assert_true(form.isConnected, "The form is still connected to its document");
+  let invalidFired = false;
+  input.addEventListener("invalid", () => {
+    invalidFired = true;
+  });
+  form.requestSubmit();
+
+  assert_false(input.matches(":user-valid, :user-invalid"));
+  assert_false(invalidFired);
+}, "requestSubmit does not update user validity or fire invalid in a removed iframe");
+
 test(t => {
   const form = document.createElement("form");
   const required = document.createElement("input");
