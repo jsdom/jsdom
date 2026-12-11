@@ -1539,7 +1539,6 @@ HTMLElement-constructor.html:
     [fail, Unknown]
   "HTMLElement constructor must throw a TypeError when NewTarget is equal to itself via a Proxy object":
     [fail, webidl2js doesn't deal well with tests using Proxies to verify properties access]
-connected-callback-before-insertion-steps.html: [fail, Details name groups are not implemented]
 connected-callbacks-html-fragment-parsing.html: [fail-slow, Unknown]
 cross-realm-callback-report-exception.html:
   [fail, No relevant realm support for callbacks in webidl2js]
@@ -3045,8 +3044,6 @@ DIR: html/semantics/interactive-elements/the-details-element
 
 auto-expand-details-element-fragment.html:
   [fail, Ancestor details revealing algorithm is not implemented]
-details-name-exclusivity-fragment-insertion.html: [fail, Unknown]
-name-attribute.html: [fail, Unknown]
 
 ---
 DIR: html/semantics/interactive-elements/the-summary-element
