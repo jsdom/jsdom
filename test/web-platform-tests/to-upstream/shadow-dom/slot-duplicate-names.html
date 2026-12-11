@@ -1,0 +1,105 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Slot assignment with slots that share a name</title>
+<link rel="help" href="https://dom.spec.whatwg.org/#find-a-slot">
+<link rel="help" href="https://dom.spec.whatwg.org/#find-slotables">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<body>
+<script>
+"use strict";
+
+function createShadowHost(t) {
+  const host = document.createElement("div");
+  document.body.append(host);
+  t.add_cleanup(() => host.remove());
+  const shadow = host.attachShadow({ mode: "open" });
+  const first = document.createElement("slot");
+  const second = document.createElement("slot");
+  first.name = "a";
+  second.name = "a";
+  shadow.append(first, second);
+  return { host, shadow, first, second };
+}
+
+function child(slotName) {
+  const el = document.createElement("span");
+  el.slot = slotName;
+  return el;
+}
+
+test(t => {
+  const { host, first, second } = createShadowHost(t);
+  const one = child("a");
+  const two = child("a");
+  const other = child("b");
+
+  host.append(one, other);
+  assert_array_equals(first.assignedNodes(), [one]);
+  assert_array_equals(second.assignedNodes(), []);
+
+  host.insertBefore(two, one);
+  assert_array_equals(first.assignedNodes(), [two, one]);
+  assert_array_equals(second.assignedNodes(), []);
+
+  one.remove();
+  assert_array_equals(first.assignedNodes(), [two]);
+  assert_array_equals(second.assignedNodes(), []);
+  assert_equals(two.assignedSlot, first);
+}, "The first slot with a name gets the host's children, and later slots with that name get none");
+
+test(t => {
+  const { host, first, second } = createShadowHost(t);
+  const one = child("a");
+  const two = child("a");
+  host.append(one, two);
+  assert_array_equals(first.assignedNodes(), [one, two]);
+  assert_array_equals(second.assignedNodes(), []);
+
+  first.remove();
+  assert_array_equals(first.assignedNodes(), []);
+  assert_array_equals(second.assignedNodes(), [one, two]);
+  assert_equals(one.assignedSlot, second);
+  assert_equals(two.assignedSlot, second);
+}, "Removing the first slot with a name hands its nodes to the next slot with that name");
+
+test(t => {
+  const { host, shadow, first, second } = createShadowHost(t);
+  const one = child("a");
+  host.append(one);
+
+  first.remove();
+  assert_array_equals(second.assignedNodes(), [one]);
+
+  shadow.insertBefore(first, second);
+  assert_array_equals(first.assignedNodes(), [one]);
+  assert_array_equals(second.assignedNodes(), []);
+  assert_equals(one.assignedSlot, first);
+}, "Reinserting an earlier slot with the same name takes its nodes back");
+
+test(t => {
+  const { host, first } = createShadowHost(t);
+  const wrapper = document.createElement("div");
+  const nested = child("a");
+  wrapper.append(nested);
+  host.append(wrapper);
+
+  assert_array_equals(first.assignedNodes(), []);
+  assert_equals(nested.assignedSlot, null);
+}, "Slotted descendants that are not children of the host are not assigned");
+
+promise_test(async t => {
+  const { host, first, second } = createShadowHost(t);
+  const fired = [];
+  first.addEventListener("slotchange", () => fired.push("first"));
+  second.addEventListener("slotchange", () => fired.push("second"));
+
+  host.append(child("a"));
+  await new Promise(resolve => {
+    first.addEventListener("slotchange", resolve, { once: true });
+  });
+  await Promise.resolve();
+
+  assert_array_equals(fired, ["first"]);
+}, "Only the first slot with a name fires slotchange");
+</script>
