@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>XPath operator names after a root slash</title>
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#exprlex">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#NT-AbsoluteLocationPath">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#NT-Step">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+// "/" is itself an Operator in the XPath grammar. Immediately after it, an
+// NCName followed by "(" is a function name or node type. Only node types
+// can be used as calls in a location step.
+for (const name of ["div", "mod", "and", "or"]) {
+  test(() => {
+    assert_throws_dom("SyntaxError", () => document.createExpression(`/${name}(2)`));
+    assert_throws_dom("SyntaxError", () => document.createExpression(`/ ${name} (2)`));
+  }, `/${name}(2) cannot use ${name} as a binary operator`);
+}
+
+test(() => {
+  const doc = document.implementation.createDocument(null, "div");
+  doc.documentElement.textContent = "8";
+  assert_equals(doc.evaluate("/div", doc).iterateNext(), doc.documentElement);
+  assert_equals(doc.evaluate("/node()", doc).iterateNext(), doc.documentElement);
+  assert_equals(doc.evaluate("(/) div (2)", doc).numberValue, 4);
+}, "A root slash can precede a name test or node type, and a parenthesized root can precede an operator");
+</script>

@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>XPath core function arguments</title>
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#function-id">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#unique-id">
+<link rel="help" href="https://dom.spec.whatwg.org/#concept-id">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#dt-document-order">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#function-translate">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#function-round">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+test(() => {
+  const doc = document.implementation.createHTMLDocument();
+  doc.body.innerHTML = '<p id="refs">b a b</p><div id="a"></div><div id="b"></div>';
+  const result = doc.evaluate("id(id('refs'))", doc, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE);
+  assert_equals(result.snapshotLength, 2);
+  assert_equals(result.snapshotItem(0), doc.getElementById("a"));
+  assert_equals(result.snapshotItem(1), doc.getElementById("b"));
+}, "id() splits the string-value of a node-set argument and returns distinct elements in document order");
+
+test(() => {
+  const result = document.evaluate("translate('--aaa--', 'abc-', 'ABC')", document);
+  assert_equals(result.stringValue, "AAA");
+}, "translate() deletes characters without corresponding replacements");
+
+test(() => {
+  assert_equals(document.evaluate("round(-0.25)", document).numberValue, -0);
+  assert_equals(document.evaluate("round(-1.5)", document).numberValue, -1);
+  assert_equals(document.evaluate("round(1 div 0)", document).numberValue, Infinity);
+  assert_equals(document.evaluate("round(0 div 0)", document).numberValue, NaN);
+}, "round() handles negative numbers, ties, infinity and NaN");
+</script>

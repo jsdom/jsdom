@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>XML name characters in XPath name tests</title>
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#NT-NameTest">
+<link rel="help" href="https://www.w3.org/1999/11/REC-xpath-19991116-errata/">
+<link rel="help" href="https://www.w3.org/TR/xml-names/#NT-NCName">
+<link rel="help" href="https://www.w3.org/TR/xml/#NT-NameStartChar">
+<link rel="help" href="https://www.w3.org/TR/xml/#NT-NameChar">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+// XPath 1.0 delegates name syntax to XML Namespaces. These tests use the
+// ranges shared by XML 1.0 Fifth Edition and XML 1.1. DOM XPath does not
+// specify an edition, and browser XPath lexers currently accept U+00B5 and
+// reject U+1F600, the reverse of what these XML productions require.
+test(() => {
+  // U+00B5 MICRO SIGN falls below the first non-ASCII NameStartChar range
+  // and is absent from the additional NameChar ranges.
+  assert_throws_dom("SyntaxError", () => document.createExpression("//*[@data-µg]"));
+}, "An XPath attribute name cannot contain U+00B5");
+
+test(() => {
+  // U+1F600 is in the NameStartChar range U+10000 through U+EFFFF.
+  assert_true(document.createExpression("//a😀") instanceof XPathExpression);
+}, "An XPath element name can contain a supplementary character");
+</script>

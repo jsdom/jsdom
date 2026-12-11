@@ -41,6 +41,8 @@ interface Document : Node {
   [NewObject] TreeWalker createTreeWalker(Node root, optional unsigned long whatToShow = 0xFFFFFFFF, optional NodeFilter? filter = null);
 };
 
+Document includes XPathEvaluatorBase;
+
 dictionary ElementCreationOptions {
   DOMString is;
 };

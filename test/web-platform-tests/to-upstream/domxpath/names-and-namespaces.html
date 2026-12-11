@@ -1,0 +1,52 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>XPath names and namespace bindings</title>
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#node-tests">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#attribute-nodes">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#function-name">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#function-local-name">
+<link rel="help" href="https://www.w3.org/TR/DOM-Level-3-XPath/xpath.html#XPathEvaluator-createExpression">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+test(() => {
+  const doc = new DOMParser().parseFromString('<DATE ISO="20131117"/>', "application/xml");
+  const date = doc.documentElement;
+  const result = doc.evaluate("DATE/@ISO", doc, null, XPathResult.FIRST_ORDERED_NODE_TYPE);
+  assert_equals(result.singleNodeValue, date.getAttributeNode("ISO"));
+  assert_equals(doc.evaluate("string(DATE/@ISO)", doc).stringValue, "20131117");
+  assert_true(doc.evaluate("boolean(DATE[@ISO='20131117'])", doc).booleanValue);
+  assert_false(doc.evaluate("boolean(DATE/@iso)", doc).booleanValue);
+}, "XML attribute name tests are case-sensitive in steps and predicates");
+
+test(() => {
+  const doc = new DOMParser().parseFromString('<PARAGRAPH><span></span></PARAGRAPH>', "application/xml");
+  const span = doc.documentElement.firstChild;
+  const result = doc.evaluate("ancestor-or-self::*[name()='PARAGRAPH']", span);
+  assert_equals(result.iterateNext(), doc.documentElement);
+  assert_equals(result.iterateNext(), null);
+  assert_false(doc.evaluate("name()='paragraph'", doc.documentElement).booleanValue);
+}, "name() without an argument uses the context node and preserves XML case");
+
+test(() => {
+  const div = document.createElement("div");
+  assert_true(document.evaluate("local-name()='div'", div).booleanValue);
+  assert_true(document.evaluate("name()=name(.)", div).booleanValue);
+}, "Name functions without arguments use the HTML element as their context");
+
+test(() => {
+  const doc = new DOMParser().parseFromString(
+    '<feed xmlns="urn:feed"><entry/><entry xmlns=""/></feed>', "application/xml"
+  );
+  const feed = doc.documentElement;
+  const unprefixed = doc.evaluate("//entry", doc);
+  assert_equals(unprefixed.iterateNext(), feed.lastChild);
+  assert_equals(unprefixed.iterateNext(), null);
+  const prefixed = doc.evaluate("//alias:entry", doc, () => "urn:feed");
+  assert_equals(prefixed.iterateNext(), feed.firstChild);
+  assert_equals(prefixed.iterateNext(), null);
+  assert_throws_dom("NamespaceError", () => doc.createExpression("//alias:entry"));
+}, "An unprefixed XML name test uses no namespace even when the document declares a default");
+</script>

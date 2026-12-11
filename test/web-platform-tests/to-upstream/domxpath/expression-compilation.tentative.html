@@ -1,0 +1,95 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>XPath expression compilation and namespace resolution</title>
+<link rel="help" href="https://www.w3.org/TR/DOM-Level-3-XPath/xpath.html#XPathEvaluator-createExpression">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#section-Function-Calls">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#node-tests">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#NT-Step">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+// contains-token() is not in the XPath 1.0 core library. This checks
+// when the DOM API reports the unknown function and which exception it uses.
+test(() => {
+  const expression = ".//*[contains-token(@class, 'x')]//a";
+  assert_throws_dom("SyntaxError", () => document.createExpression(expression));
+  assert_throws_dom("SyntaxError", () => new XPathEvaluator().createExpression(expression));
+}, "An unknown function in a predicate throws when compiling the expression");
+
+test(() => {
+  const doc = new DOMParser().parseFromString(
+    '<feed xmlns="urn:feed"><entry/><entry/></feed>', "application/xml"
+  );
+  const calls = [];
+  let namespace = "urn:feed";
+  const expression = doc.createExpression("//alias:entry", prefix => {
+    calls.push(prefix);
+    return namespace;
+  });
+  assert_array_equals(calls, ["alias"]);
+
+  namespace = "urn:other";
+  const result = expression.evaluate(doc, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE);
+  assert_equals(result.snapshotLength, 2);
+  assert_equals(result.snapshotItem(0), doc.documentElement.firstChild);
+  assert_equals(result.snapshotItem(1), doc.documentElement.lastChild);
+  assert_array_equals(calls, ["alias"]);
+}, "A prefix is resolved once during compilation and stays bound when the expression is evaluated");
+
+// DOM Level 3 XPath requires prefix resolution when creating the expression,
+// but does not specify the order of callbacks or which error takes precedence.
+// A wildcard cannot be a function name, so even in p:*() the name test
+// is complete before the unexpected "(". Blink and WebKit also resolve
+// a completed step before a lexer error or an invalid axis separator.
+for (const expression of ["p:item/", "p:*/", "p:item/!", "p:item::x", "p:*()"]) {
+  test(() => {
+    const calls = [];
+    assert_throws_dom("NamespaceError", () => document.createExpression(expression, prefix => {
+      calls.push(prefix);
+      return null;
+    }));
+    assert_array_equals(calls, ["p"]);
+  }, `An unresolved prefix in ${expression} takes precedence over a later syntax error`);
+
+  test(() => {
+    const calls = [];
+    assert_throws_dom("SyntaxError", () => document.createExpression(expression, prefix => {
+      calls.push(prefix);
+      return "urn:test";
+    }));
+    assert_array_equals(calls, ["p"]);
+  }, `The resolver is called before reporting the syntax error in ${expression}`);
+}
+
+// Blink and WebKit resolve each step after its predicates. Gecko resolves
+// the outer name first, even if its predicate turns out to be incomplete.
+test(() => {
+  const calls = [];
+  document.createExpression("p:item[@q:id]/p:child", prefix => {
+    calls.push(prefix);
+    return "urn:" + prefix;
+  });
+  assert_array_equals(calls, ["q", "p", "p"]);
+}, "A predicate's prefixes are resolved before the enclosing step's prefix");
+
+test(() => {
+  const calls = [];
+  assert_throws_dom("SyntaxError", () => document.createExpression("p:item[", prefix => {
+    calls.push(prefix);
+    return null;
+  }));
+  assert_array_equals(calls, []);
+}, "An incomplete predicate prevents resolution of the enclosing step's prefix");
+
+test(() => {
+  // Blink and WebKit check the function name after parsing its arguments.
+  const calls = [];
+  assert_throws_dom("SyntaxError", () => document.createExpression("unknown(p:item)", prefix => {
+    calls.push(prefix);
+    return "urn:test";
+  }));
+  assert_array_equals(calls, ["p"]);
+}, "An argument's prefix is resolved before rejecting an unknown function");
+</script>

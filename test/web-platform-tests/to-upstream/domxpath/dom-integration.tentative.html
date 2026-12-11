@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>XPath evaluation against the DOM</title>
+<link rel="help" href="https://dom.spec.whatwg.org/#xpath">
+<link rel="help" href="https://www.w3.org/TR/DOM-Level-3-XPath/xpath.html#XPathEvaluator-evaluate">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#data-model">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#function-id">
+<link rel="help" href="https://html.spec.whatwg.org/multipage/infrastructure.html#interactions-with-xpath-and-xslt">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+// XPath 1.0's data model has no document type nodes. Browsers nevertheless
+// include them in node() results, while DOM Level 3 XPath excludes them
+// from the permitted context node types.
+test(() => {
+  const doc = document.implementation.createHTMLDocument();
+  doc.body.textContent = "content";
+  assert_equals(doc.evaluate("/node()[1]", doc).iterateNext(), doc.doctype);
+  assert_equals(doc.evaluate("string(/node()[1])", doc).stringValue, "");
+  assert_throws_dom("NotSupportedError", () => doc.evaluate(".", doc.doctype));
+}, "node() selects a doctype with an empty string-value even though it cannot be a context node");
+
+test(t => {
+  const root = document.createElement("section");
+  const child = root.appendChild(document.createElement("b"));
+  Object.defineProperty(root, "childNodes", { get: t.unreached_func("Read childNodes") });
+  Object.defineProperty(child, "localName", { get: t.unreached_func("Read localName") });
+
+  assert_equals(document.evaluate("count(descendant::b)", root).numberValue, 1);
+}, "XPath traversal and name tests ignore overrides of DOM properties");
+
+// XPath 1.0 defines id() in terms of a document and does not address
+// shadow trees. Here the same ID in both trees distinguishes the lookup scopes.
+test(() => {
+  const doc = document.implementation.createHTMLDocument();
+  doc.body.innerHTML = '<div id="shared"></div><div id="outside"></div>';
+  const shadow = doc.body.firstChild.attachShadow({ mode: "closed" });
+  shadow.innerHTML = '<span id="shared"></span>';
+  const span = shadow.firstChild;
+  for (const context of [span, span.getAttributeNode("id")]) {
+    assert_equals(doc.evaluate("id('shared')", context).iterateNext(), span);
+    assert_equals(doc.evaluate("id('outside')", context).iterateNext(), null);
+  }
+}, "id() uses the shadow tree of the context element or attribute");
+
+// HTML specifies the default element namespace for XPath but does not
+// spell out how an attribute name test is case-folded. setAttributeNS()
+// preserves the spelling, so both versions can exist on one HTML element.
+test(() => {
+  const div = document.createElement("div");
+  div.setAttributeNS(null, "Mixed", "first");
+  div.setAttributeNS(null, "mixed", "second");
+  for (const expression of ["@Mixed", "@mixed", "@MIXED"]) {
+    const result = document.evaluate(expression, div);
+    assert_equals(result.iterateNext(), div.getAttributeNodeNS(null, "mixed"), expression);
+    assert_equals(result.iterateNext(), null, expression);
+  }
+}, "HTML attribute name tests ASCII-lowercase the requested name and preserve the stored name");
+</script>

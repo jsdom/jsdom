@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>XPath iterators and snapshots after character data changes</title>
+<link rel="help" href="https://www.w3.org/TR/DOM-Level-3-XPath/xpath.html#XPathResult-invalid-iterator-state">
+<link rel="help" href="https://www.w3.org/TR/DOM-Level-3-XPath/xpath.html#XPathResult-iterateNext">
+<link rel="help" href="https://www.w3.org/TR/DOM-Level-3-XPath/xpath.html#XPathResult-ORDERED-NODE-SNAPSHOT-TYPE">
+<link rel="help" href="https://dom.spec.whatwg.org/#concept-cd-replace">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+test(() => {
+  const doc = document.implementation.createHTMLDocument();
+  const text = doc.body.appendChild(doc.createTextNode("before"));
+  const iterator = doc.evaluate("text()", doc.body);
+  const snapshot = doc.evaluate("text()", doc.body, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE);
+  assert_false(iterator.invalidIteratorState);
+
+  text.data = "after";
+  assert_true(iterator.invalidIteratorState);
+  assert_throws_dom("InvalidStateError", () => iterator.iterateNext());
+  assert_false(snapshot.invalidIteratorState);
+  assert_equals(snapshot.snapshotItem(0), text);
+}, "Changing character data immediately invalidates an iterator and preserves snapshot membership");
+</script>

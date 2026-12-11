@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>XPath evaluation with a detached context node</title>
+<link rel="help" href="https://www.w3.org/TR/DOM-Level-3-XPath/xpath.html#XPathEvaluator-evaluate">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#location-paths">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#function-id">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#dt-document-order">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<p id="outside"></p>
+<script>
+"use strict";
+
+// XPath 1.0 assumes a root node above the document element. When the
+// context is detached, absolute paths instead start at the root of its tree.
+test(() => {
+  const div = document.createElement("div");
+  div.innerHTML = "<!-- target -->";
+
+  const result = document.evaluate("//comment()[contains(., 'target')]", div, null, XPathResult.ANY_TYPE, null);
+  assert_equals(result.iterateNext(), div.firstChild);
+}, "An absolute XPath finds a comment in a detached element");
+
+test(() => {
+  const el = document.createElement("div");
+  el.appendChild(document.createElement("div"));
+  el.appendChild(document.createElement("div"));
+
+  const result = document.evaluate("count(//div)", el, null, XPathResult.NUMBER_TYPE, null);
+  assert_equals(result.numberValue, 2);
+}, "count(//div) counts the two child divs of a detached div");
+
+test(() => {
+  const div = document.createElement("div");
+  // If `id()` finds the connected element, `/html` must match in its document.
+  const result = document.evaluate("id('outside')[not(/html)]", div, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+  assert_equals(result.singleNodeValue, null);
+}, "An absolute XPath in a predicate uses the predicate's context node");
+
+// XPath defines document order within a tree. With a detached context,
+// Blink finds IDs in the document and sorts that tree first. WebKit keeps
+// the trees in operand order, and Gecko does not find the connected ID.
+for (const union of [". | id('outside')", "id('outside') | ."]) {
+  test(() => {
+    const detached = document.createElement("div");
+    const result = document.evaluate(union, detached, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE);
+    assert_equals(result.snapshotLength, 2);
+    assert_equals(result.snapshotItem(0), document.getElementById("outside"));
+    assert_equals(result.snapshotItem(1), detached);
+  }, `${union} places the connected node before the detached context node`);
+
+  // /dom/xpath-evaluation-detached-nodes.html allows either node first.
+  // Here the same ordering applies even when the attribute has no owner.
+  // Gecko rejects this context altogether.
+  test(() => {
+    const attr = document.createAttribute("data-test");
+    const first = document.evaluate(`(${union})[1]`, attr);
+    const last = document.evaluate(`(${union})[last()]`, attr);
+    assert_equals(first.iterateNext(), document.getElementById("outside"));
+    assert_equals(last.iterateNext(), attr);
+  }, `Positional predicates on ${union} place the connected node before a detached attribute`);
+}
+
+test(() => {
+  const detached = document.createElement("div");
+  const union = "(. | id('outside'))";
+  // The union of the two first nodes has size one only if they are identical.
+  const result = document.evaluate(`count(${union}[1] | (${union}/.)[1])`, detached);
+  assert_equals(result.numberValue, 1);
+}, "A self step preserves the first node of a union across trees");
+</script>

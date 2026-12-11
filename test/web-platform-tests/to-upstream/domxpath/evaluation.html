@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>XPath predicates and the string-value of the root node</title>
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#section-Location-Steps">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#predicates">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#root-node">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#function-string">
+<link rel="help" href="https://www.w3.org/TR/DOM-Level-3-XPath/xpath.html#XPathEvaluator-evaluate">
+<link rel="help" href="https://html.spec.whatwg.org/multipage/infrastructure.html#interactions-with-xpath-and-xslt">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+test(() => {
+  const root = document.createElement("main");
+  root.innerHTML = '<section><div></div><div class="sub"></div><div class="sub"></div></section>'.repeat(2);
+  const result = document.evaluate("./section/div[@class='sub'][1]", root, null,
+                                   XPathResult.ORDERED_NODE_SNAPSHOT_TYPE);
+  assert_equals(result.snapshotLength, 2);
+  assert_equals(result.snapshotItem(0), root.firstChild.children[1]);
+  assert_equals(result.snapshotItem(1), root.lastChild.children[1]);
+  assert_equals(document.evaluate("./section/div[1][@class='sub']", root).iterateNext(), null);
+}, "Each successive predicate uses the filtered positions for each parent separately");
+
+test(() => {
+  const doc = document.implementation.createHTMLDocument();
+  doc.body.innerHTML = "alpha<!-- ignored --><span>beta</span>";
+  assert_equals(doc.evaluate("string(/)", doc).stringValue, "alphabeta");
+  assert_equals(doc.evaluate("/", doc, null, XPathResult.STRING_TYPE).stringValue, "alphabeta");
+}, "The string-value of a document is the concatenation of its descendant text nodes");
+</script>

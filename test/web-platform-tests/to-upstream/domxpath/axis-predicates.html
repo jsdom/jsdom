@@ -1,0 +1,52 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>XPath axis order and predicate positions</title>
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#axes">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#predicates">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#node-sets">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#attribute-nodes">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#function-position">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#function-last">
+<link rel="help" href="https://html.spec.whatwg.org/multipage/infrastructure.html#interactions-with-xpath-and-xslt">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+function select(expression, node) {
+  const result = document.evaluate(expression, node, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE);
+  return Array.from({ length: result.snapshotLength }, (_, i) => result.snapshotItem(i));
+}
+
+test(() => {
+  const root = document.createElement("section");
+  root.innerHTML = "<a></a>".repeat(6);
+  const [first, second, third, , , last] = root.children;
+  assert_array_equals(select("a[last() mod position() = 0]", root), [first, second, third, last]);
+}, "position() and last() use the same context inside an arithmetic predicate");
+
+test(() => {
+  const root = document.createElement("section");
+  root.innerHTML = '<div id="a"></div><div id="b"></div>';
+  assert_array_equals(select(".//@id[1]/parent::*", root), [root.firstChild, root.lastChild]);
+  assert_array_equals(select(".//@id[2]/parent::*", root), []);
+  assert_array_equals(select(".//@id[string()='b']/parent::*", root), [root.lastChild]);
+}, "An attribute predicate sees the attribute's value and position among its owner's matching attributes");
+
+test(() => {
+  const root = document.createElement("section");
+  root.innerHTML = "<a></a><b></b><i></i>";
+  const [a, b, i] = root.children;
+  assert_array_equals(select("preceding-sibling::*[1]", i), [b]);
+  assert_array_equals(select("(preceding-sibling::*)[1]", i), [a]);
+  assert_array_equals(select("following-sibling::* | preceding-sibling::* | ../a", b), [a, i]);
+}, "A reverse axis uses proximity order for its predicates and document order for filters and unions");
+
+test(() => {
+  const root = document.createElement("main");
+  root.innerHTML = "<div><a></a></div><article><b></b></article><section><i></i></section>";
+  const [div, article, section] = root.children;
+  assert_array_equals(select("preceding::*", article), [div, div.firstChild]);
+  assert_array_equals(select("following::*", article), [section, section.firstChild]);
+}, "The preceding and following axes include sibling subtrees and exclude ancestors and descendants");
+</script>
