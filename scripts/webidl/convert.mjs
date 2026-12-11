@@ -87,6 +87,7 @@ addDir("../../lib/jsdom/living/websockets");
 addDir("../../lib/jsdom/living/webstorage");
 addDir("../../lib/jsdom/living/window");
 addDir("../../lib/jsdom/living/xhr");
+addDir("../../lib/jsdom/living/xpath");
 addDir("../../lib/jsdom/living/webidl");
 
 const outputDir = path.resolve(import.meta.dirname, "../../lib/generated/idl/");

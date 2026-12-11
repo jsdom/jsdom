@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>XPath wildcard tests with an empty namespace binding</title>
+<link rel="help" href="https://www.w3.org/TR/DOM-Level-3-XPath/xpath.html#XPathEvaluator-createExpression">
+<link rel="help" href="https://www.w3.org/TR/xpath-10/#node-tests">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+const doc = new DOMParser().parseFromString(
+  '<root xmlns:p="urn:test" a="" p:a=""><item/><p:item/></root>', "application/xml"
+);
+
+// XPath defines p:* for a bound prefix. It does not say how the DOM API
+// should interpret a resolver returning the empty string. Blink and WebKit
+// match both namespaces in this case. The other bindings are controls.
+for (const expression of ["p:*", "@p:*"]) {
+  test(() => {
+    const root = doc.documentElement;
+    assert_equals(doc.evaluate(`count(${expression})`, root, () => "").numberValue, 2);
+    assert_equals(doc.evaluate(`count(${expression})`, root, () => "urn:test").numberValue, 1);
+    assert_throws_dom("NamespaceError", () => doc.createExpression(expression, () => null));
+  }, `${expression} matches across namespaces when the resolver returns the empty string`);
+}
+</script>

@@ -47,7 +47,7 @@
     "test": "npm-run-all --continue-on-error test:*",
     "test:api": "mocha test/api/",
     "test:eslint": "mocha scripts/eslint-plugin/tests/*.mjs",
-    "test:to-port-to-wpts": "mocha test/to-port-to-wpts/ && mocha test/to-port-to-wpts/level1/ && mocha test/to-port-to-wpts/level2/ && mocha test/to-port-to-wpts/level3/",
+    "test:to-port-to-wpts": "mocha test/to-port-to-wpts/ && mocha test/to-port-to-wpts/level1/ && mocha test/to-port-to-wpts/level2/",
     "test:tuwpt": "mocha test/web-platform-tests/run-tuwpts.js",
     "test:tuwpt:browser": "node scripts/verify-tuwpts-in-browser.mjs",
     "test:wpt": "mocha test/web-platform-tests/run-wpts.js",

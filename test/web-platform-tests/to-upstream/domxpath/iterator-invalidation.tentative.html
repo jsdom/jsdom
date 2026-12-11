@@ -1,0 +1,51 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>XPath iterators and operations that leave the tree unchanged</title>
+<link rel="help" href="https://www.w3.org/TR/DOM-Level-3-XPath/xpath.html#XPathResult-invalid-iterator-state">
+<link rel="help" href="https://www.w3.org/TR/DOM-Level-3-XPath/xpath.html#XPathResult-iterateNext">
+<link rel="help" href="https://dom.spec.whatwg.org/#dom-node-normalize">
+<link rel="help" href="https://dom.spec.whatwg.org/#concept-cd-replace">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<body>
+<script>
+"use strict";
+
+test(() => {
+  const doc = document.implementation.createHTMLDocument();
+  const text = doc.body.appendChild(doc.createTextNode("only"));
+  const iterator = doc.evaluate("text()", doc.body);
+
+  // The DOM algorithm currently calls replace data even when there are no
+  // siblings to merge. Browsers leave this text node untouched.
+  doc.body.normalize();
+
+  assert_false(iterator.invalidIteratorState);
+  assert_equals(iterator.iterateNext(), text);
+}, "Normalizing a single nonempty text node leaves an XPath iterator valid");
+
+test(() => {
+  const doc = document.implementation.createHTMLDocument();
+  const text = doc.body.appendChild(doc.createTextNode("only"));
+  const iterator = doc.evaluate("text()", doc.body);
+
+  text.replaceData(text.length, 0, "");
+
+  assert_true(iterator.invalidIteratorState);
+  assert_throws_dom("InvalidStateError", () => iterator.iterateNext());
+}, "Explicitly replacing zero characters with an empty string invalidates an XPath iterator");
+
+test(t => {
+  const control = document.body.appendChild(document.createElement("x-xpath-control"));
+  t.add_cleanup(() => control.remove());
+  const iterator = document.evaluate("x-xpath-control", document.body);
+
+  class Control extends HTMLElement {
+    static formAssociated = true;
+  }
+  customElements.define("x-xpath-control", Control);
+  assert_true(control instanceof Control);
+  assert_false(iterator.invalidIteratorState);
+  assert_equals(iterator.iterateNext(), control);
+}, "Upgrading a form-associated custom element without mutating the DOM leaves an iterator valid");
+</script>

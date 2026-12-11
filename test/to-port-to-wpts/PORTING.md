@@ -63,6 +63,13 @@ enable, or write a new to-upstream test.
 Upstream `dom/nodes/Node-textContent.html` (60+ subtests, passing) covers
 setting textContent on a Text node and reading it back. Deleted.
 
+### level3/xpath.js (2,482 lines, 162 tests)
+
+Ported axis order, predicate positions, attribute context, and selected
+function edge cases to `domxpath/axis-predicates.html` and
+`domxpath/function-arguments.html`. Dropped parser internals, duplicate
+examples, and cases already covered by the upstream `domxpath` tests.
+
 ### class-list.js (259 lines, 21 tests)
 
 Upstream `dom/nodes/Element-classlist.html` (passing, no to-run.yaml
@@ -344,12 +351,6 @@ bytes or blob length. Removed `files/expected-canvas.png` and the now-unused
 - **misc.js** (439 lines) — needs per-test triage.
 
 - **misc2.js** (603 lines) — needs per-test triage.
-
-## Remaining: not portable to WPT
-
-- **level3/xpath.js** (2,482 lines, 162 tests) —
-  Tests jsdom's internal XPath implementation by directly requiring
-  `lib/jsdom/level3/xpath`. Move to test/api/.
 
 ## Remaining: large legacy DOM conformance suites
 
