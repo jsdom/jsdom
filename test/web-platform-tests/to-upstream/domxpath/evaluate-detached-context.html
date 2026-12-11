@@ -18,6 +18,15 @@ test(() => {
 }, "An absolute XPath finds a comment in a detached element");
 
 test(() => {
+  const el = document.createElement("div");
+  el.appendChild(document.createElement("div"));
+  el.appendChild(document.createElement("div"));
+
+  const result = document.evaluate("count(//div)", el, null, XPathResult.NUMBER_TYPE, null);
+  assert_equals(result.numberValue, 2);
+}, "count(//div) counts the two child divs of a detached div");
+
+test(() => {
   const div = document.createElement("div");
   // If `id()` finds the connected element, `/html` must match in its document.
   const result = document.evaluate("id('outside')[not(/html)]", div, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
