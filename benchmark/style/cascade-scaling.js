@@ -163,10 +163,13 @@ module.exports = () => {
     );
   }
 
-  {
+  for (const classes of ["shared", "distinct"]) {
     let window, elements, version;
+    function itemClass(i) {
+      return classes === "shared" ? "item" : `item-${i}`;
+    }
     bench.add(
-      "attribute mutation and computed display of 64 elements with @scope rules (128 rules)",
+      `computed display after attribute mutation (128 @scope rules, 64 elements, ${classes} classes)`,
       () => {
         window.document.body.setAttribute("data-version", String(version++));
         return elements.map((element) => window.getComputedStyle(element).display);
@@ -177,7 +180,7 @@ module.exports = () => {
           const { document } = window;
           const style = document.createElement("style");
           style.textContent = Array.from({ length: 128 }, (_, i) => {
-            return `@scope ([data-scope="${i}"]) to ([data-limit]) { .item { color: blue; } }`;
+            return `@scope ([data-scope="${i}"]) to ([data-limit]) { .${itemClass(i)} { display: grid; } }`;
           }).join("\n");
           document.head.append(style);
           elements = [];
@@ -185,7 +188,7 @@ module.exports = () => {
             const scope = document.createElement("section");
             scope.dataset.scope = String(i);
             const item = document.createElement("div");
-            item.className = "item";
+            item.className = itemClass(i);
             scope.append(item);
             document.body.append(scope);
             elements.push(item);
