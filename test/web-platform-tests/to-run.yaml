@@ -1803,9 +1803,6 @@ remove-and-adopt-thcrash.html: [fail, window.open not implemented]
 ---
 DIR: dom/ranges
 Range-insertNode.html: [fail-slow, Exceptions from the wrong realm]
-Range-mutations-normalize.html:
-  Live range updates properly when collapsed into single merged text node in range of multiple:
-    [fail, Normalizing adjacent text nodes moves the range boundary to the parent]
 
 ---
 DIR: dom/traversal

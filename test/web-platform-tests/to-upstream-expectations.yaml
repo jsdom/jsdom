@@ -8,9 +8,6 @@ css/geometry/DOMMatrix-typed-array-intrinsics.html:
 custom-elements/parser-insertion-reactions.html:
   "Markup written from a parser-inserted connectedCallback is immediately visible":
     [fail, parse5 cannot synchronously tokenize input from tree-builder callbacks]
-domxpath/iterator-invalidation.tentative.html:
-  "Normalizing a single nonempty text node leaves an XPath iterator valid":
-    [fail, normalize() calls replaceData() even when there is no text to merge]
 html/canvas/element/manual/transformations/getTransform-realm.html: [needs-canvas]
 html/semantics/embedded-content/the-canvas-element/canvas-context-canvas.html: [needs-canvas]
 html/semantics/embedded-content/the-canvas-element/canvas-image-exception-realm.html: [needs-canvas]
