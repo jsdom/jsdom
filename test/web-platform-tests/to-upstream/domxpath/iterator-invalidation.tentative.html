@@ -16,8 +16,6 @@ test(() => {
   const text = doc.body.appendChild(doc.createTextNode("only"));
   const iterator = doc.evaluate("text()", doc.body);
 
-  // The DOM algorithm currently calls replace data even when there are no
-  // siblings to merge. Browsers leave this text node untouched.
   doc.body.normalize();
 
   assert_false(iterator.invalidIteratorState);
