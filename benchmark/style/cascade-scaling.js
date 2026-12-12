@@ -163,6 +163,45 @@ module.exports = () => {
     );
   }
 
+  for (const classes of ["shared", "distinct"]) {
+    let window, elements, version;
+    function itemClass(i) {
+      return classes === "shared" ? "item" : `item-${i}`;
+    }
+    bench.add(
+      `computed display after attribute mutation (128 @scope rules, 64 elements, ${classes} classes)`,
+      () => {
+        window.document.body.setAttribute("data-version", String(version++));
+        return elements.map((element) => window.getComputedStyle(element).display);
+      },
+      {
+        beforeAll() {
+          ({ window } = new JSDOM());
+          const { document } = window;
+          const style = document.createElement("style");
+          style.textContent = Array.from({ length: 128 }, (_, i) => {
+            return `@scope ([data-scope="${i}"]) to ([data-limit]) { .${itemClass(i)} { display: grid; } }`;
+          }).join("\n");
+          document.head.append(style);
+          elements = [];
+          for (let i = 0; i < 64; i++) {
+            const scope = document.createElement("section");
+            scope.dataset.scope = String(i);
+            const item = document.createElement("div");
+            item.className = itemClass(i);
+            scope.append(item);
+            document.body.append(scope);
+            elements.push(item);
+          }
+          version = 0;
+        },
+        afterAll() {
+          window.close();
+        },
+      },
+    );
+  }
+
   for (const depth of [10, 100, 500]) {
     let window, ancestor, leaf, version;
     bench.add(
