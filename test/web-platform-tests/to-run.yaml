@@ -3770,10 +3770,15 @@ ecmascript-binding/put-forwards.html:
   "Setting form.relList to noreferrer is reflected in rel":
     [fail, "relList is not implemented on form elements"]
 ecmascript-binding/sequence-conversion.html:
-  [
-    fail,
-    "Canvas context methods require the canvas package; URLSearchParams reads @@iterator twice",
-  ]
+  "An array": [fail-without-canvas]
+  "A generator": [fail-without-canvas]
+  "An array with an overridden Symbol.iterator":
+    [fail, "setLineDash() ignores the array's iterator"]
+  "An array with an overridden Symbol.iterator on the prototype":
+    [fail, "setLineDash() ignores the array's iterator"]
+  "An array with an overridden %ArrayIterator%.prototype.next":
+    [fail, "setLineDash() ignores the array's iterator"]
+  "A holey array with fallback to an accessor on the prototype": [fail-without-canvas]
 ecmascript-binding/setter-argument.html:
   "String attribute setter should throw if this value is invalid":
     [fail, "Animation is not implemented"]

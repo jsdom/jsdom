@@ -8,12 +8,11 @@ const { Canvas } = require("../../lib/jsdom/utils.js");
 
 const hasCanvas = Boolean(Canvas);
 
-const validInnerReasons = new Set(["fail", "fail-with-canvas"]);
+const validInnerReasons = new Set(["fail", "fail-with-canvas", "fail-without-canvas"]);
 
 const validReasons = new Set([
-  "fail",
+  ...validInnerReasons,
   "fail-slow",
-  "fail-with-canvas",
   "timeout",
   "flaky",
   "needs-canvas",
@@ -246,7 +245,11 @@ function resolveReason(reason) {
     return "run";
   }
 
-  if (reason === "fail" || (reason === "fail-with-canvas" && hasCanvas)) {
+  if (
+    reason === "fail" ||
+    (reason === "fail-with-canvas" && hasCanvas) ||
+    (reason === "fail-without-canvas" && !hasCanvas)
+  ) {
     return "expect-fail";
   }
 
