@@ -1,6 +1,8 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>A destroyed document remains accessible without changing its DOM</title>
+<!-- Regression test for https://github.com/jsdom/jsdom/issues/2134 -->
+<link rel="help" href="https://html.spec.whatwg.org/multipage/document-sequences.html#destroy-a-child-navigable">
 <link rel="help" href="https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-document">
 <link rel="help" href="https://html.spec.whatwg.org/multipage/document-lifecycle.html#destroy-a-document">
 <script src="/resources/testharness.js"></script>
@@ -8,6 +10,19 @@
 <body>
 <script>
 "use strict";
+
+test(() => {
+  const frame = document.createElement("iframe");
+  document.body.appendChild(frame);
+  const child = frame.contentWindow;
+  const doc = frame.contentDocument;
+
+  frame.remove();
+  assert_equals(frame.contentWindow, null);
+  assert_equals(frame.contentDocument, null);
+  assert_equals(child.frameElement, null);
+  assert_equals(doc.baseURI, document.baseURI);
+}, "Removing an iframe severs its links to the child window and document but preserves the document's base URL");
 
 test(t => {
   const frame = document.createElement("iframe");
