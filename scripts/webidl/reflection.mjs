@@ -70,6 +70,7 @@ export default (transformer, idl, implObj) => {
       throw new Error("[ReflectURL] specified on non-USVString, non-DOMString IDL attribute");
     }
     const serializeURL = transformer.addImport("whatwg-url", "serializeURL");
+    const convertUSVString = transformer.addImport("webidl-conversions", "USVString");
     return {
       get: `
         const impl = ${implObj};
@@ -91,7 +92,7 @@ export default (transformer, idl, implObj) => {
           this._${attrName}URLCache = ${serializeURL}(urlRecord);
           return this._${attrName}URLCache;
         }
-        this._${attrName}URLCache = conversions.USVString(value);
+        this._${attrName}URLCache = ${convertUSVString}(value);
         return this._${attrName}URLCache;
       `,
       set: `
@@ -134,11 +135,13 @@ export default (transformer, idl, implObj) => {
       };
     }
 
-    const isUSV = isSimpleIDLType(idl.idlType, "USVString");
+    const valueExpression = isSimpleIDLType(idl.idlType, "USVString")
+      ? `${transformer.addImport("webidl-conversions", "USVString")}(value)`
+      : "value";
     return {
       get: `
         const value = ${implObj}._reflectGetTheContentAttribute("${attrName}");
-        return value === null ? "" : ${isUSV ? "conversions.USVString(value)" : "value"};
+        return value === null ? "" : ${valueExpression};
       `,
       set: `
         ${implObj}._reflectSetTheContentAttribute("${attrName}", V);
@@ -162,6 +165,7 @@ export default (transformer, idl, implObj) => {
   }
 
   if (isSimpleIDLType(idl.idlType, "long")) {
+    const convertLong = transformer.addImport("webidl-conversions", "long");
     const parser = transformer.addImport(
       "../../jsdom/living/helpers/strings",
       reflectAttr.name === "ReflectNonNegative" ? "parseNonNegativeInteger" : "parseInteger",
@@ -194,7 +198,7 @@ export default (transformer, idl, implObj) => {
         let value = ${implObj}._reflectGetTheContentAttribute("${attrName}");
         if (value !== null) {
           value = ${parser}(value);
-          if (value !== null && conversions.long(value) === value) {
+          if (value !== null && ${convertLong}(value) === value) {
             return value;
           }
         }
