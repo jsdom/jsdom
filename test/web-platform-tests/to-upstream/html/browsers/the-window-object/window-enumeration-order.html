@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Enumerable own properties of the window</title>
+<!-- Regression test for https://github.com/jsdom/jsdom/issues/3329 -->
+<link rel="help" href="https://html.spec.whatwg.org/multipage/nav-history-apis.html#the-window-object">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<iframe></iframe>
+<script>
+"use strict";
+
+test(() => {
+  // Enumerate a fresh window from outside its realm.
+  const window = document.querySelector("iframe").contentWindow;
+  const preLastKeys = Object.keys(window).reverse().slice(0, 10);
+  window.foo = 1;
+  const nextLastKeys = Object.keys(window).reverse().slice(0, 10);
+
+  assert_array_equals(nextLastKeys, ["foo", ...preLastKeys.slice(0, 9)]);
+  assert_inherits(window, "addEventListener");
+  assert_inherits(window, "removeEventListener");
+  assert_inherits(window, "dispatchEvent");
+}, "Object.keys(window) lists a new property last and excludes inherited event methods");
+</script>
