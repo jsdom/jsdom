@@ -1,7 +1,7 @@
 DIR: FileAPI
 
-Blob-methods-from-detached-frame.html: [timeout, Unknown]
-BlobURL/**: [fail-slow, Unknown]
+Blob-methods-from-detached-frame.html: [skip-times-out, Unknown]
+BlobURL/**: [skip-fails-slowly, Unknown]
 FileReader/workers.html: [fail, Needs Worker implementation]
 blob/Blob-constructor-detached-buffer.any.html: [fail, Unknown]
 blob/Blob-constructor.any.html:
@@ -22,18 +22,18 @@ historical.https.html:
 idlharness.any.html: [fail, URL.createObjectURL not implemented]
 idlharness.html: [fail, URL.createObjectURL not implemented]
 reading-data-section/FileReader-multiple-reads.any.html:
-  [timeout, Unknown; spews tons of zeros on the screen when failing]
+  [skip-times-out, Unknown; spews tons of zeros on the screen when failing]
 reading-data-section/filereader_abort.any.html:
   Aborting a reused reader after a previous read completed:
     [fail, Aborting a completed FileReader incorrectly fires loadend]
 reading-data-section/filereader_events.any.html:
   [fail, jsdom lacks microtask checkpoints during event dispatch]
-url/**: [timeout, blob URLs not implemented]
+url/**: [skip-times-out, blob URLs not implemented]
 
 ---
 DIR: WebCryptoAPI
 
-algorithm-discards-context.https.window.html: [fail-slow, Tests non-implemented methods]
+algorithm-discards-context.https.window.html: [skip-fails-slowly, Tests non-implemented methods]
 crypto_key_cached_slots.https.any.html: [fail, Not implemented]
 derive_bits_keys/!(derive_key_and_encrypt.https.any.html): [fail, Not implemented]
 digest/**: [fail, Unknown]
@@ -44,9 +44,9 @@ getRandomValues.any.html:
   "Float16 arrays": [fail-node:<24, Float16Array not implemented]
 idlharness.https.any.html: [fail, Unknown]
 import_export/**: [fail, Not implemented]
-modern-algos/**: [fail-slow, SubtleCrypto not implemented]
+modern-algos/**: [skip-fails-slowly, SubtleCrypto not implemented]
 normalize-algorithm-name.https.any.html: [fail, Unknown]
-secure-curves/**: [fail-slow, SubtleCrypto not implemented]
+secure-curves/**: [skip-fails-slowly, SubtleCrypto not implemented]
 secure_context/crypto-subtle-secure-context-available.https.sub.html: [fail, Unknown]
 serialization/**: [fail, Unknown]
 sharedarraybuffer.https.any.html: [fail, SubtleCrypto not implemented]
@@ -58,7 +58,7 @@ wrapKey_unwrapKey/wrapKey_unwrapKey.https.any.html: [fail, Not implemented]
 DIR: cookies
 
 attributes/httponly-overwrite.https.window.html: [fail, fetch not implemented]
-cookie-enabled-noncookie-frame.html: [timeout, srcdoc not implemented]
+cookie-enabled-noncookie-frame.html: [skip-times-out, srcdoc not implemented]
 domain/domain-attribute-host-with-and-without-leading-period.sub.https.html:
   Domain=.web-platform.test => Second value sent with same-origin requests.:
     [fail, fetch not implemented]
@@ -83,7 +83,7 @@ prefix/!(__host.explicit-path.https.window.html):
   [fail, fetch not implemented and cookie prefix handling is incomplete]
 samesite-none-secure/cookies-without-samesite-must-be-secure.https.html:
   [fail, fetch not implemented]
-samesite/**: [fail-slow, "Requires window.open, navigation, and fetch"]
+samesite/**: [skip-fails-slowly, "Requires window.open, navigation, and fetch"]
 secure/set-from-dom.https.sub.html:
   "'secure' cookie visible in HTTP request": [fail, fetch not implemented]
 secure/set-from-dom.sub.html:
@@ -97,29 +97,31 @@ value/value-overwrite.https.window.html: [fail, fetch not implemented]
 ---
 DIR: cors
 
-304.htm: [fail-slow, Unknown]
+304.htm: [skip-fails-slowly, Unknown]
 access-control-expose-headers-parsing.window.html: [fail, Depends on fetch]
-client-hint-request-headers.htm: [fail-slow, Client Hints not implemented]
+client-hint-request-headers.htm: [skip-fails-slowly, Client Hints not implemented]
 cors-safelisted-request-header.any.html: [fail, Depends on fetch]
-image-tainting-in-cross-origin-iframe.sub.html: [timeout, Unknown]
-origin.htm: [timeout, https://github.com/jsdom/jsdom/issues/1833]
-preflight-cache-partitioning.sub.window.html: [timeout, Partitioning not implemented]
-preflight-cache.htm: [timeout, Cache should probably be implemented for simple requests before]
-preflight-failure.htm: [timeout, Node throws an error on code 304, done() is called multiple times]
+image-tainting-in-cross-origin-iframe.sub.html: [skip-times-out, Unknown]
+origin.htm: [skip-times-out, https://github.com/jsdom/jsdom/issues/1833]
+preflight-cache-partitioning.sub.window.html: [skip-times-out, Partitioning not implemented]
+preflight-cache.htm:
+  [skip-times-out, Cache should probably be implemented for simple requests before]
+preflight-failure.htm:
+  [skip-times-out, Node throws an error on code 304, done() is called multiple times]
 redirect-preflight-2.htm:
   [
     fail,
     Preflight should also be done before redirected requests but request module redirects cannot be paused while doing preflight,
   ]
-remote-origin.htm: [timeout, postMessage event does not contain source]
-request-headers.htm: [timeout, Unknown]
+remote-origin.htm: [skip-times-out, postMessage event does not contain source]
+request-headers.htm: [skip-times-out, Unknown]
 response-headers.htm:
   [
-    timeout,
+    skip-times-out,
     Response header processing needs investigation; https://github.com/jsdom/jsdom/issues/1833,
   ]
 simple-requests.htm:
-  [timeout, Maybe https://github.com/jsdom/jsdom/issues/1833 but it fails locally too]
+  [skip-times-out, Maybe https://github.com/jsdom/jsdom/issues/1833 but it fails locally too]
 
 ---
 DIR: css/compositing/parsing
@@ -163,10 +165,10 @@ place-self-computed.html: [fail, Align computed values are incomplete]
 DIR: css/css-anchor-position
 
 "!(anchor-@(parse|size-parse)-@(invalid|valid).html|at-position-try-@(allowed-declarations|cssom).html|position-area-@(parsing|computed).html|parsing)":
-  [fail-slow, Anchor positioning requires layout]
+  [skip-fails-slowly, Anchor positioning requires layout]
 at-position-try-cssom.html: [fail, Anchor position parsing and serialization are incomplete]
 container-queries/**/!(at-container-anchored-@(parsing-any|parsing|serialization).html|container-type-anchored-parsing.html):
-  [fail-slow, Anchor positioning requires layout]
+  [skip-fails-slowly, Anchor positioning requires layout]
 container-queries/at-container-anchored-parsing-any.html:
   [fail, innerText and container query evaluation are not implemented]
 container-queries/at-container-anchored-parsing.html:
@@ -177,8 +179,8 @@ DIR: css/css-animations
 
 # Keep declaration and keyframes parsing; animation execution is excluded.
 "!(animation-name-case-sensitive.html|@(computed-style|style)-animation-parsing.html|keyframes-rule-caching.html|parsing)":
-  [fail-slow, Animation execution not implemented]
-"!(parsing)/**": [fail-slow, Animation execution not implemented]
+  [skip-fails-slowly, Animation execution not implemented]
+"!(parsing)/**": [skip-fails-slowly, Animation execution not implemented]
 parsing/animation-name-computed.html: [fail, Animations computed values are incomplete]
 parsing/animation-name-valid.html: [fail, Animations parsing and serialization are incomplete]
 parsing/animation-range-shorthand.html: [fail, Animations parsing and serialization are incomplete]
@@ -273,20 +275,20 @@ DIR: css/css-break/parsing
 ---
 DIR: css/css-cascade
 
-all-prop-initial-xml.html: [fail-slow, Blob URLs are not implemented]
+all-prop-initial-xml.html: [skip-fails-slowly, Blob URLs are not implemented]
 all-prop-revert-layer.html:
   [
     fail,
     Fixture values leave animation-delay-end and box-shadow-position at their initial values; https://github.com/web-platform-tests/wpt/pull/63874,
   ]
 idlharness.html: [fail, Unknown]
-import-conditions.html: [fail-slow, innerText is not implemented]
+import-conditions.html: [skip-fails-slowly, innerText is not implemented]
 import-mime-type-quirks.html:
   [fail, Cross-origin stylesheet MIME types are not checked in quirks mode]
 layer-cssom-order-reverse.html: [fail, Unknown]
 layer-font-face-override.html: [fail, Unknown]
 layer-keyframes-override.html: [fail, Unknown]
-layer-media-query.html: [fail-slow, Requires iframe srcdoc]
+layer-media-query.html: [skip-fails-slowly, Requires iframe srcdoc]
 layer-order-invalidation-shadow-dom.html: [fail, setHTMLUnsafe() not implemented]
 presentational-hints-rollback.html: [fail, Unknown]
 revert-layer-008.html: [fail, Unknown]
@@ -324,7 +326,7 @@ canvas-srgb-gamut-mapping.html:
   [fail-with-canvas, Canvas colors are clipped instead of gamut mapped]
 color-mix-currentcolor-parent-change.html:
   [fail, Inherited color-mix() with currentcolor is resolved twice]
-none-components-treated-as-zero.html: [needs-canvas, Tests canvas element]
+none-components-treated-as-zero.html: [skip-without-canvas]
 parsing/alpha-color-parsing-valid.html:
   [
     fail,
@@ -386,20 +388,20 @@ DIR: css/css-color-adjust/parsing
 ---
 DIR: css/css-color-adjust/rendering/dark-color-scheme
 
-color-scheme-iframe-dynamic.html: [fail-slow, Requires iframe srcdoc]
+color-scheme-iframe-dynamic.html: [skip-fails-slowly, Requires iframe srcdoc]
 color-scheme-iframe-preferred-nested.sub.html:
   [fail, The jsdom WPT reporter is unavailable in the nested testharness documents]
 
 ---
 DIR: css/css-conditional
 
-at-media-matches-002.html: [timeout, CSS conditional rules are incomplete]
+at-media-matches-002.html: [skip-times-out, CSS conditional rules are incomplete]
 at-supports-named-feature-001.html:
   can detect whether anchor position follows transforms:
     [fail, CSS conditional rules are incomplete]
 container-queries-basic.html: [fail, https://github.com/jsdom/jsdom/issues/3597]
 container-queries/**/!(at-container-@(parsing|serialization|@(scrollable|scrolled|snapped|stuck|style)-@(parsing|serialization)).html|container-@(name-parsing|rule-cssom|type-parsing|parsing|type-scroll-state-parsing).html):
-  [fail-slow, Container queries not implemented]
+  [skip-fails-slowly, Container queries not implemented]
 container-queries/at-container-parsing.html:
   [fail, innerText and query evaluation are not implemented]
 container-queries/at-container-serialization.html:
@@ -465,12 +467,12 @@ DIR: css/css-fonts
 
 # Keep font property handling and the previously enabled parsing directory.
 "!(font-@(family|feature-settings|shorthand|size|style|weight|variant|variation-settings|palette)-*.html|getComputedStyle-fontFamily.html|font-feature-values-map-live.html|inheritance.html|crash-font-face-invalid-descriptor.html|test_font_@(family|feature_values)_parsing.html|parsing|variations)":
-  [fail-slow, Font loading and rendering not implemented]
-"!(parsing|variations)/**": [fail-slow, Font loading and rendering not implemented]
+  [skip-fails-slowly, Font loading and rendering not implemented]
+"!(parsing|variations)/**": [skip-fails-slowly, Font loading and rendering not implemented]
 font-family-src-quoted.html: [fail, Font value computation is incomplete]
 font-feature-values-map-live.html: [fail, CSSFontFeatureValuesMap not implemented]
 font-size-@(adjust-interpolation-math-functions|zero-ligatures).html:
-  [fail-slow, Font loading and rendering not implemented]
+  [skip-fails-slowly, Font loading and rendering not implemented]
 font-size-computed.html:
   box3: [fail, Need percentage value resolver for width]
 parsing/font-feature-settings-computed.html: [fail, Unknown]
@@ -492,7 +494,7 @@ test_font_feature_values_parsing.html:
     Feature-index grammar differs (https://github.com/w3c/csswg-drafts/issues/14657); serialization order is underspecified (https://github.com/w3c/csswg-drafts/issues/14658); WPT preserves duplicates (https://github.com/web-platform-tests/wpt/pull/6647),
   ]
 variations/!(at-font-face-descriptors.html|font-@(parse-numeric-stretch-style-weight|shorthand|stretch|style-parsing|weight-parsing|weight-lighter-bolder).html):
-  [fail-slow, Font loading and rendering not implemented]
+  [skip-fails-slowly, Font loading and rendering not implemented]
 variations/font-parse-numeric-stretch-style-weight.html: [fail, FontFace is not implemented]
 
 ---
@@ -512,13 +514,13 @@ gap-decorations-rule-shorthand.html: [fail, Gaps parsing and serialization are i
 DIR: css/css-grid
 
 "!(grid-template-columns-mixed-calc.html|parsing)":
-  [fail-slow, Grid layout and general grid property processing not implemented]
+  [skip-fails-slowly, Grid layout and general grid property processing not implemented]
 "!(parsing|subgrid)/**":
-  [fail-slow, Grid layout and general grid property processing not implemented]
+  [skip-fails-slowly, Grid layout and general grid property processing not implemented]
 parsing/grid-columns-rows-get-set-multiple.html:
-  [fail-slow, Requires the Font Loading API before running assertions]
+  [skip-fails-slowly, Requires the Font Loading API before running assertions]
 parsing/grid-content-sized-columns-resolution.html:
-  [fail-slow, Requires the Font Loading API before running assertions]
+  [skip-fails-slowly, Requires the Font Loading API before running assertions]
 parsing/grid-template-columns-computed-implicit-track.html:
   [fail, Grid computed values are incomplete]
 parsing/grid-template-columns-computed-withcontent.html: [fail, Grid computed values are incomplete]
@@ -531,21 +533,21 @@ parsing/grid-template-rows-computed-implicit-track.html: [fail, Grid computed va
 parsing/grid-template-rows-computed-withcontent.html: [fail, Grid computed values are incomplete]
 parsing/grid-template-rows-computed.html: [fail, Grid computed values are incomplete]
 subgrid/**/!(grid-template-invalid.html|grid-template-valid.html):
-  [fail-slow, Grid layout and general grid property processing not implemented]
+  [skip-fails-slowly, Grid layout and general grid property processing not implemented]
 
 ---
 DIR: css/css-images
 
 # Keep image and gradient declaration parsing and serialization.
 "!(gradient-specified-values.html|gradient|parsing|object-view-box-parsing.html)":
-  [fail-slow, Image rendering not implemented]
-"!(gradient|parsing|image-set)/**": [fail-slow, Image rendering not implemented]
+  [skip-fails-slowly, Image rendering not implemented]
+"!(gradient|parsing|image-set)/**": [skip-fails-slowly, Image rendering not implemented]
 gradient/color-stops-parsing.html:
   [
     fail,
     Radial-gradient fixtures allow a leading percentage to parse as a radius instead of a color stop; https://github.com/web-platform-tests/wpt/pull/63930,
   ]
-image-set/**/!(image-set-parsing.html): [fail-slow, Image rendering not implemented]
+image-set/**/!(image-set-parsing.html): [skip-fails-slowly, Image rendering not implemented]
 image-set/image-set-parsing.html:
   [fail, Omitted resolutions differ; https://github.com/w3c/csswg-drafts/issues/14633]
 parsing/gradient-position-computed.html:
@@ -596,8 +598,8 @@ DIR: css/css-masking
 
 # Keep clipping and masking declaration parsing and computed values.
 "!(clip.html|parsing|mask-shorthand-subproperties-reset.html)":
-  [fail-slow, Masking and clipping not implemented]
-"!(parsing)/**": [fail-slow, Masking and clipping not implemented]
+  [skip-fails-slowly, Masking and clipping not implemented]
+"!(parsing)/**": [skip-fails-slowly, Masking and clipping not implemented]
 parsing/clip-path-computed.html: [fail, Masking computed values are incomplete]
 parsing/clip-path-shape-parsing.html:
   [fail, Equal absolute arc radii are shortened; https://github.com/w3c/csswg-drafts/issues/5642]
@@ -626,7 +628,7 @@ parsing/mask-valid.sub.html: [fail, Masking parsing and serialization are incomp
 DIR: css/css-mixins/functions
 
 "!(at-function-cssom.html|at-function-parsing.html|dashed-function-parsing.html)":
-  [fail-slow, Custom function evaluation is not implemented]
+  [skip-fails-slowly, Custom function evaluation is not implemented]
 
 ---
 DIR: css/css-multicol/parsing
@@ -680,27 +682,27 @@ page-rule-declarations-004.html:
 DIR: css/css-position
 
 # Keep inset property parsing and computed values.
-"!(box-insets-top-right-bottom-left.html|parsing)": [fail-slow, Positioning requires layout]
-"!(parsing|overlay|sticky)/**": [fail-slow, Positioning requires layout]
+"!(box-insets-top-right-bottom-left.html|parsing)": [skip-fails-slowly, Positioning requires layout]
+"!(parsing|overlay|sticky)/**": [skip-fails-slowly, Positioning requires layout]
 overlay/**/!(overlay-invalid.html|overlay-transition-property.html|overlay-valid.html):
-  [fail-slow, Positioning requires layout]
-sticky/**/!(position-sticky-parsing.html): [fail-slow, Positioning requires layout]
+  [skip-fails-slowly, Positioning requires layout]
+sticky/**/!(position-sticky-parsing.html): [skip-fails-slowly, Positioning requires layout]
 
 ---
 DIR: css/css-properties-values-api
 
-"*typedom.html": [fail-slow, CSS Typed OM is not implemented]
+"*typedom.html": [skip-fails-slowly, CSS Typed OM is not implemented]
 "@(animate-invalid|at-property-animation|font-size-animation).html":
-  [fail-slow, Animation execution is not implemented]
-animation/**: [fail-slow, Animation execution is not implemented]
+  [skip-fails-slowly, Animation execution is not implemented]
+animation/**: [skip-fails-slowly, Animation execution is not implemented]
 at-property-cssom.html:
   [
     fail,
     Registration defaults and syntax changed; https://github.com/web-platform-tests/wpt/pull/64013,
   ]
 at-property-media-query.html:
-  [timeout, iframe srcdoc and media query evaluation are not implemented]
-at-property-viewport-units*.html: [fail-slow, Requires iframe srcdoc]
+  [skip-times-out, iframe srcdoc and media query evaluation are not implemented]
+at-property-viewport-units*.html: [skip-fails-slowly, Requires iframe srcdoc]
 at-property.html:
   [
     fail,
@@ -709,7 +711,7 @@ at-property.html:
 custom-property-explicit-inherit-invalidation.html:
   "inherit() on a non-inherited custom property tracks the parent":
     [fail, Registered custom property inheritance is not implemented]
-idlharness.html: [fail-slow, fetch is not implemented]
+idlharness.html: [skip-fails-slowly, fetch is not implemented]
 registered-property-revert.html:
   [fail, Properties values api parsing and serialization are incomplete]
 var-reference-registered-properties.html:
@@ -818,18 +820,19 @@ DIR: css/css-sizing
 
 # Keep size and aspect-ratio declarations, including intrinsic-size and responsive-iframe parsing.
 "!(aspect-ratio.html|aspect-ratio|contain-intrinsic-size|responsive-iframe|parsing)":
-  [fail-slow, Sizing requires layout]
+  [skip-fails-slowly, Sizing requires layout]
 "!(aspect-ratio|contain-intrinsic-size|responsive-iframe|parsing|stretch)/**":
-  [fail-slow, Sizing requires layout]
-"@(contain-intrinsic-size|responsive-iframe)/!(parsing)": [fail-slow, Sizing requires layout]
+  [skip-fails-slowly, Sizing requires layout]
+"@(contain-intrinsic-size|responsive-iframe)/!(parsing)":
+  [skip-fails-slowly, Sizing requires layout]
 "@(contain-intrinsic-size|responsive-iframe)/!(parsing)/**":
-  [fail-slow, Sizing and animation require layout]
-aspect-ratio/!(parsing): [fail-slow, Sizing requires layout]
+  [skip-fails-slowly, Sizing and animation require layout]
+aspect-ratio/!(parsing): [skip-fails-slowly, Sizing requires layout]
 parsing/size-shorthand.html: [fail, size parsing is incomplete]
 parsing/size-valid.html:
   e.style['size'] = "100px 100px" should set the property value:
     [fail, size serialization is incomplete]
-stretch/**/!(parsing.html): [fail-slow, Sizing requires layout]
+stretch/**/!(parsing.html): [skip-fails-slowly, Sizing requires layout]
 
 ---
 DIR: css/css-syntax
@@ -854,7 +857,7 @@ DIR: css/css-tables/parsing
 ---
 DIR: css/css-text-decor/parsing
 
-text-decoration-inset-computed.html: [fail-slow, Font loading is not implemented]
+text-decoration-inset-computed.html: [skip-fails-slowly, Font loading is not implemented]
 text-emphasis-computed.html: [fail, Text decor computed values are incomplete]
 text-emphasis-style-computed-vertical-lr.html: [fail, Text decor computed values are incomplete]
 text-emphasis-style-computed.html: [fail, Text decor computed values are incomplete]
@@ -920,8 +923,9 @@ transform-valid.html:
 ---
 DIR: css/css-transitions
 
-"!(parsing)/**": [fail-slow, Transition execution is not implemented]
-"!(parsing|transitionevent-interface.html)": [fail-slow, Transition execution is not implemented]
+"!(parsing)/**": [skip-fails-slowly, Transition execution is not implemented]
+"!(parsing|transitionevent-interface.html)":
+  [skip-fails-slowly, Transition execution is not implemented]
 parsing/transition-invalid.html: [fail, Transitions parsing and serialization are incomplete]
 parsing/transition-property-invalid.html:
   [fail, Transitions parsing and serialization are incomplete]
@@ -933,11 +937,11 @@ transitionevent-interface.html:
 DIR: css/css-ui
 
 "!(appearance-cssom-001.html*|@(accent-color|appearance|caret-shape|webkit-appearance)-@(parsing|serialization).html|parsing)":
-  [fail-slow, User interface rendering and interactions are not implemented]
+  [skip-fails-slowly, User interface rendering and interactions are not implemented]
 "!(parsing|animation)/**":
-  [fail-slow, User interface rendering and interactions are not implemented]
+  [skip-fails-slowly, User interface rendering and interactions are not implemented]
 animation/**/!(caret-animation-parsing.html):
-  [fail-slow, User interface rendering and interactions are not implemented]
+  [skip-fails-slowly, User interface rendering and interactions are not implemented]
 parsing/canonical-order-outline-sub-properties-001.html:
   [
     fail,
@@ -952,9 +956,10 @@ DIR: css/css-values
 
 # Keep math, substitution, and unit computation; layout and animation execution are excluded.
 "*@(animation|transition|keyframe|interpolation)*.html":
-  [fail-slow, Animation execution is not implemented]
-"@(cap|rcap|rch|rex|ric|rlh)-invalidation.html": [fail-slow, Font loading is not implemented]
-animations/**: [fail-slow, Animation execution is not implemented]
+  [skip-fails-slowly, Animation execution is not implemented]
+"@(cap|rcap|rch|rex|ric|rlh)-invalidation.html":
+  [skip-fails-slowly, Font loading is not implemented]
+animations/**: [skip-fails-slowly, Animation execution is not implemented]
 attr-container-style-query.html: [fail, Values parsing and serialization are incomplete]
 attr-cycle.html:
   [
@@ -988,11 +993,11 @@ calc-nesting-002.html: [fail, Values parsing and serialization are incomplete]
 calc-nesting.html: [fail, Values parsing and serialization are incomplete]
 calc-percentage-in-number-functions.html: [fail, Percentage math requires used-value resolution]
 calc-size/!(calc-size-parsing.html|interpolate-size-computed.html|interpolate-size-parsing.html):
-  [fail-slow, Intrinsic sizing requires layout]
-calc-size/animation/**: [fail-slow, Animation execution is not implemented]
-ch-*-font-load.html: [fail-slow, Font loading is not implemented]
+  [skip-fails-slowly, Intrinsic sizing requires layout]
+calc-size/animation/**: [skip-fails-slowly, Animation execution is not implemented]
+ch-*-font-load.html: [skip-fails-slowly, Font loading is not implemented]
 dynamic-viewport-units-rule-cache.html:
-  [fail-slow, Iframe srcdoc and viewport layout are not implemented]
+  [skip-fails-slowly, Iframe srcdoc and viewport layout are not implemented]
 exp-log-serialize.html: [fail, Values parsing and serialization are incomplete]
 getComputedStyle-calc-mixed-units-001.html: [fail, Values parsing and serialization are incomplete]
 getComputedStyle-calc-mixed-units-002.html: [fail, Values parsing and serialization are incomplete]
@@ -1008,15 +1013,15 @@ if-conditionals.html:
     fail,
     Successful empty values serialize as a space; https://github.com/web-platform-tests/wpt/pull/63988; trailing whitespace differs; https://github.com/w3c/csswg-drafts/issues/14370#issuecomment-6331807193,
   ]
-if-media-invalidation.html: [fail-slow, Requires iframe srcdoc]
+if-media-invalidation.html: [skip-fails-slowly, Requires iframe srcdoc]
 if-supports-quirks.html: [fail, Values parsing and serialization are incomplete]
 inherit-function-basic.html: [fail, Values parsing and serialization are incomplete]
 inherit-function-invalidation.html: [fail, Values parsing and serialization are incomplete]
 lh-rlh-on-root-001.html: [fail, Values parsing and serialization are incomplete]
 lh-rlh-percentage-line-height-with-zoom.html:
   [fail, Values parsing and serialization are incomplete]
-lh-unit-003.html: [fail-slow, Font loading and layout are not implemented]
-line-break-ch-unit.html: [fail-slow, Text layout is not implemented]
+lh-unit-003.html: [skip-fails-slowly, Font loading and layout are not implemented]
+line-break-ch-unit.html: [skip-fails-slowly, Text layout is not implemented]
 minmax-length-percent-computed.html: [fail, Values computed values are incomplete]
 minmax-length-percent-serialize.html: [fail, Values parsing and serialization are incomplete]
 minmax-number-serialize.html: [fail, Values parsing and serialization are incomplete]
@@ -1031,7 +1036,7 @@ round-mod-rem-computed.html: [fail, Values computed values are incomplete]
 round-mod-rem-serialize.html: [fail, Values parsing and serialization are incomplete]
 signed-zero.html: [fail, Values parsing and serialization are incomplete]
 signs-abs-computed.html: [fail, Values computed values are incomplete]
-tree-counting/*keyframe*.html: [fail-slow, Animation execution is not implemented]
+tree-counting/*keyframe*.html: [skip-fails-slowly, Animation execution is not implemented]
 tree-counting/sibling-function-container-query-invalidation.html:
   [fail, Values parsing and serialization are incomplete]
 tree-counting/sibling-function-container-query.html:
@@ -1039,12 +1044,12 @@ tree-counting/sibling-function-container-query.html:
 tree-counting/sibling-function-invalidation.html:
   [fail, Values parsing and serialization are incomplete]
 tree-counting/tree-scoped-sibling-function.html:
-  [fail-slow, Declarative shadow roots are not implemented]
+  [skip-fails-slowly, Declarative shadow roots are not implemented]
 tree-counting/trig-functions-with-runtime-angle-arguments.html:
   [fail, Values parsing and serialization are incomplete]
 typed-arithmetic-negated-product.html: [fail, Typed arithmetic products are not fully simplified]
 typed_arithmetic.html: [fail, Values parsing and serialization are incomplete]
-urls/**/url-font-*.html: [fail-slow, Font loading is not implemented]
+urls/**/url-font-*.html: [skip-fails-slowly, Font loading is not implemented]
 urls/referrer-policy/no-referrer/url-import-referrer-policy.html:
   [fail, Values parsing and serialization are incomplete]
 urls/url-request-modifiers-computed.sub.html: [fail, Values computed values are incomplete]
@@ -1068,14 +1073,14 @@ urls/url-request-modifiers-serialize.sub.html:
 using-font-relative-units-in-font-properties.html:
   [fail, Values parsing and serialization are incomplete]
 viewport-units-!(media-queries|modify|parsing).html:
-  [fail-slow, Viewport geometry and font loading are not implemented]
+  [skip-fails-slowly, Viewport geometry and font loading are not implemented]
 
 ---
 DIR: css/css-variables
 
 # Keep custom property storage, substitution, inheritance, and serialization.
-"*animation*.html": [fail-slow, Animation execution is not implemented]
-"*transition*.html": [fail-slow, Transition execution is not implemented]
+"*animation*.html": [skip-fails-slowly, Animation execution is not implemented]
+"*transition*.html": [skip-fails-slowly, Transition execution is not implemented]
 variable-css-wide-keywords.html: [fail, Variables parsing and serialization are incomplete]
 variable-cycles.html: [fail, Variables parsing and serialization are incomplete]
 variable-definition.html:
@@ -1104,10 +1109,11 @@ variable-substitution-variable-declaration.html:
 ---
 DIR: css/css-view-transitions/navigation
 
-"!(at-rule-cssom.html|with-types)": [fail-slow, View transition navigation is not implemented]
-"!(with-types)/**": [fail-slow, View transition navigation is not implemented]
+"!(at-rule-cssom.html|with-types)":
+  [skip-fails-slowly, View transition navigation is not implemented]
+"!(with-types)/**": [skip-fails-slowly, View transition navigation is not implemented]
 with-types/!(at-rule-with-types-parsing.html):
-  [fail-slow, View transition navigation is not implemented]
+  [skip-fails-slowly, View transition navigation is not implemented]
 
 ---
 DIR: css/css-view-transitions/parsing
@@ -1146,7 +1152,7 @@ caretPositionFromPoint-in-flex-container.html: [fail, Unknown]
 caretPositionFromPoint-svg-text-scaled.html: [fail, caretPositionFromPoint() not implemented]
 caretPositionFromPoint-textarea.html: [fail, caretPositionFromPoint() not implemented]
 caretPositionFromPoint-with-transformation.html:
-  [timeout, iframe srcdoc and caretPositionFromPoint are not implemented]
+  [skip-times-out, iframe srcdoc and caretPositionFromPoint are not implemented]
 caretPositionFromPoint.html: [fail, Unknown]
 computed-style-001.html: [fail, Unknown]
 computed-style-002.html: [fail, Unknown]
@@ -1165,20 +1171,20 @@ getComputedStyle-calc.html:
     [fail, Need to fix calc() with CSS functions]
 getComputedStyle-inset-inline-containing-block-vertical.html:
   [fail, Layout-dependent inset resolution is not implemented]
-getComputedStyle-insets-absolute.html: [timeout, Module scripts are not implemented]
-getComputedStyle-insets-fixed.html: [timeout, Module scripts are not implemented]
+getComputedStyle-insets-absolute.html: [skip-times-out, Module scripts are not implemented]
+getComputedStyle-insets-fixed.html: [skip-times-out, Module scripts are not implemented]
 getComputedStyle-insets-grid.html: [fail, Unknown]
-getComputedStyle-insets-nobox.html: [timeout, Module scripts are not implemented]
-getComputedStyle-insets-relative.html: [timeout, Module scripts are not implemented]
+getComputedStyle-insets-nobox.html: [skip-times-out, Module scripts are not implemented]
+getComputedStyle-insets-relative.html: [skip-times-out, Module scripts are not implemented]
 getComputedStyle-insets-relpos-block-in-inline.html:
   [fail, Layout-dependent inset resolution is not implemented]
 getComputedStyle-insets-relpos-inline-002.html:
   [fail, Layout-dependent inset resolution is not implemented]
 getComputedStyle-insets-relpos-inline.html: [fail, Unknown]
-getComputedStyle-insets-static.html: [timeout, Module scripts are not implemented]
+getComputedStyle-insets-static.html: [skip-times-out, Module scripts are not implemented]
 getComputedStyle-insets-sticky-container-for-abspos.html:
-  [timeout, Module scripts are not implemented]
-getComputedStyle-insets-sticky.html: [timeout, Module scripts are not implemented]
+  [skip-times-out, Module scripts are not implemented]
+getComputedStyle-insets-sticky.html: [skip-times-out, Module scripts are not implemented]
 getComputedStyle-layout-dependent-removed-ib-sibling.html: [fail, Unknown]
 getComputedStyle-layout-dependent-replaced-into-ib-split.html: [fail, Unknown]
 getComputedStyle-line-height.html: [fail, Unknown]
@@ -1221,7 +1227,7 @@ MediaQueryList-addListener-handleEvent.html:
     [fail, Listener errors are reported in the target's realm]
   throws if handleEvent is thruthy and not callable:
     [fail, Listener errors are reported in the target's realm]
-background-change-during-smooth-scroll.html: [fail-slow, Not implemented]
+background-change-during-smooth-scroll.html: [skip-fails-slowly, Not implemented]
 checkVisibility.html: [fail, Not implemented]
 client-props-input.html: [fail, Not implemented]
 client-props-root.html: [fail, Not implemented]
@@ -1234,8 +1240,8 @@ cssom-geometryutils-cross-origin-path.https.html: [fail, GeometryUtils not imple
 cssom-geometryutils-element-types.html: [fail, Not implemented]
 cssom-geometryutils-fragmentation.html: [fail, GeometryUtils not implemented]
 cssom-geometryutils-getBoxQuads-options.html: [fail, Not implemented]
-cssom-geometryutils-lifecycle.html: [timeout, GeometryUtils not implemented]
-cssom-geometryutils-same-origin-iframe.html: [timeout, GeometryUtils not implemented]
+cssom-geometryutils-lifecycle.html: [skip-times-out, GeometryUtils not implemented]
+cssom-geometryutils-same-origin-iframe.html: [skip-times-out, GeometryUtils not implemented]
 cssom-geometryutils-shadow-dom.html: [fail, GeometryUtils not implemented]
 cssom-geometryutils-text.html: [fail, GeometryUtils not implemented]
 cssom-geometryutils-transforms.html: [fail, Not implemented]
@@ -1280,7 +1286,7 @@ getClientRects-inline-with-block-child.html: [fail, Unknown]
 getClientRects-zoom.html: [fail, Not implemented]
 idlharness.html: [fail, Depends on Fetch]
 image-x-y-zoom.html: [fail, Unknown]
-interrupt-hidden-smooth-scroll.html: [timeout, Unknown]
+interrupt-hidden-smooth-scroll.html: [skip-times-out, Unknown]
 mouseEvent.html: [fail, Unknown]
 negativeMargins.html: [fail, Unknown]
 offsetParent-block-in-inline.html: [fail, Not implemented]
@@ -1303,8 +1309,8 @@ range-bounding-client-rect-with-nested-text.html: [fail, Not implemented]
 range-bounding-client-rect-with-shadow-dom.html: [fail, Range geometry not implemented]
 range-client-rects-surrogate-indexing.html: [fail, Unknown]
 resizeTo-negative.html: [fail, Unknown]
-scroll-**: [timeout, Scroll methods not implemented]
-scrollIntoView**: [fail-slow, Scroll methods not implemented]
+scroll-**: [skip-times-out, Scroll methods not implemented]
+scrollIntoView**: [skip-fails-slowly, Scroll methods not implemented]
 scrollLeft-of-scroller-with-wider-scrollbar.html: [fail, Unknown]
 scrollParent-quirks-mode.html: [fail, Unknown]
 scrollParent-shadow-tree.html: [fail, Unknown]
@@ -1315,14 +1321,14 @@ scrollWidthHeight-negative-margin-002.html: [fail, Unknown]
 scrollWidthHeight.xht: [fail, Unknown]
 scrollWidthHeightWhenNotScrollable.xht: [fail, Unknown]
 scrolling-no-browsing-context.html: [fail, Unknown]
-scrolling-quirks-vs-nonquirks.html: [timeout, Unknown]
+scrolling-quirks-vs-nonquirks.html: [skip-times-out, Unknown]
 scrollingElement.html: [fail, Unknown]
 scrollintoview-containingblock-chain.html: [fail, Not implemented]
 scrollintoview-zero-height-item.html: [fail, Not implemented]
 scrollintoview.html: [fail, Unknown]
 smooth-scroll-in-load-event.html: [fail, Not implemented]
-smooth-scroll-nonstop.html: [fail-slow, Not implemented]
-smooth-scrollIntoView-with-smooth-fragment-scroll.html: [fail-slow, Unknown]
+smooth-scroll-nonstop.html: [skip-fails-slowly, Not implemented]
+smooth-scrollIntoView-with-smooth-fragment-scroll.html: [skip-fails-slowly, Unknown]
 table-client-props.html: [fail, Needs layout]
 table-offset-props.html: [fail, Needs layout]
 table-scroll-props.html: [fail, Needs layout]
@@ -1334,7 +1340,7 @@ window-scroll-promises.html: [fail, Unknown]
 ---
 DIR: css/filter-effects/parsing
 
-"*.svg": [fail-slow, SVG scripts are not implemented]
+"*.svg": [skip-fails-slowly, SVG scripts are not implemented]
 
 ---
 DIR: css/geometry
@@ -1358,9 +1364,9 @@ aspect-ratio-calc-negative.html:
   "@container not (aspect-ratio < calc(-1))": [fail, Container size queries require layout]
 at-custom-media-cssom.html: [fail, Custom media rules are not implemented]
 at-custom-media-parsing.html: [fail, Custom media rules are not implemented]
-mq-dynamic-empty-children.html: [fail-slow, Requires iframe srcdoc]
+mq-dynamic-empty-children.html: [skip-fails-slowly, Requires iframe srcdoc]
 relative-units-005.html: [fail, Uses offsetWidth to measure font metrics]
-style-media-attribute-change-in-iframe.html: [fail-slow, Requires iframe srcdoc]
+style-media-attribute-change-in-iframe.html: [skip-fails-slowly, Requires iframe srcdoc]
 # MQ4 removed MQ3's restriction of `scan` to TV devices. We follow MQ4 by matching `progressive`,
 # but browsers and this test still expect neither scan value to match a computer display.
 # https://github.com/w3c/csswg-drafts/issues/12226
@@ -1457,18 +1463,20 @@ invalidation/heading-pseudo-class-in-has-with-slot-reassignment.html: [fail, Unk
 invalidation/host-has-shadow-tree-element-at-nonsubject-position.html: [fail, Unknown]
 invalidation/host-has-shadow-tree-element-at-subject-position.html: [fail, Unknown]
 invalidation/media-loading-pseudo-classes-in-has.sub.html:
-  [timeout, Media loading and playback are not implemented]
-invalidation/media-pseudo-classes-in-has.html: [fail-slow, Unknown]
-invalidation/nth-child-whole-subtree.html: [fail-slow, offsetTop not implemented]
+  [skip-times-out, Media loading and playback are not implemented]
+invalidation/media-pseudo-classes-in-has.html: [skip-fails-slowly, Unknown]
+invalidation/nth-child-whole-subtree.html: [skip-fails-slowly, offsetTop not implemented]
 invalidation/option-disabled-when-ancestor-changes.html: [fail, Unknown]
 invalidation/state-in-has.html: [fail, Unknown]
-media/media-loading-state-timing.sub.html: [timeout, Media loading and playback are not implemented]
-media/media-loading-state.sub.html: [timeout, Unknown]
-media/media-playback-state-timing.html: [timeout, Media loading and playback are not implemented]
-media/media-playback-state.html: [timeout, Unknown]
+media/media-loading-state-timing.sub.html:
+  [skip-times-out, Media loading and playback are not implemented]
+media/media-loading-state.sub.html: [skip-times-out, Unknown]
+media/media-playback-state-timing.html:
+  [skip-times-out, Media loading and playback are not implemented]
+media/media-playback-state.html: [skip-times-out, Unknown]
 media/media-playing-paused-style-invalidation.html:
-  [timeout, Media loading and playback are not implemented]
-media/sound-state.html: [timeout, Unknown]
+  [skip-times-out, Media loading and playback are not implemented]
+media/sound-state.html: [skip-times-out, Unknown]
 nth-child-large-anplusb-clamp.html: [fail, Unknown]
 old-tests/css3-modsel-22.xml:
   [fail, Invalid language tags do not match; https://github.com/web-platform-tests/wpt/pull/63981]
@@ -1541,13 +1549,13 @@ HTMLElement-constructor.html:
     [fail, Unknown]
   "HTMLElement constructor must throw a TypeError when NewTarget is equal to itself via a Proxy object":
     [fail, webidl2js doesn't deal well with tests using Proxies to verify properties access]
-connected-callbacks-html-fragment-parsing.html: [fail-slow, Unknown]
+connected-callbacks-html-fragment-parsing.html: [skip-fails-slowly, Unknown]
 cross-realm-callback-report-exception.html:
   [fail, No relevant realm support for callbacks in webidl2js]
 form-associated/ElementInternals-NotSupportedError.html: [fail, Not implemented]
 form-associated/ElementInternals-form.html: [fail, Not implemented]
 form-associated/ElementInternals-setFormValue-nullish-value.html: [fail, Not implemented]
-form-associated/ElementInternals-setFormValue.html: [fail-slow, Not implemented]
+form-associated/ElementInternals-setFormValue.html: [skip-fails-slowly, Not implemented]
 form-associated/ElementInternals-setValidity-normalize-newlines.html:
   [fail, Form-associated custom elements not implemented]
 form-associated/ElementInternals-validation.html: [fail, Not implemented]
@@ -1563,7 +1571,7 @@ form-associated/form-associated-callback-form-attribute-removal.html:
 form-associated/form-associated-callback-order.html:
   [fail, Form-associated custom elements are not implemented]
 form-associated/form-associated-callback.html: [fail, Not implemented]
-form-associated/form-disabled-callback.html: [fail-slow, Not implemented]
+form-associated/form-disabled-callback.html: [skip-fails-slowly, Not implemented]
 form-associated/form-disabled-legend.html:
   Custom element inside the first legend of a disabled fieldset is not disabled:
     [fail, Form-associated custom elements not implemented]
@@ -1593,7 +1601,8 @@ perform-microtask-checkpoint-before-construction-xml-parser.xhtml:
   [fail, impossible to implement microtask checkpoint without patching Promise]
 perform-microtask-checkpoint-before-construction.html:
   [fail, impossible to implement microtask checkpoint without patching Promise]
-pseudo-class-defined-customized-builtins.html: [fail-slow, :defined is not defined and throws]
+pseudo-class-defined-customized-builtins.html:
+  [skip-fails-slowly, :defined is not defined and throws]
 pseudo-class-defined.html: [fail, Unknown]
 reactions/Animation.html: [fail, Animation not implemented]
 reactions/AriaMixin-element-attributes.html: [fail, Element reflection not implemented]
@@ -1689,13 +1698,13 @@ registries/template.window.html: [fail, Unknown]
 registries/valid-custom-element-names.html: [fail, Unknown]
 state/**: [fail, CustomStateSet not implemented]
 throw-on-dynamic-markup-insertion-counter-construct-xml-parser.xhtml:
-  [timeout, document.open() and document.close() implementation is not spec compliant]
+  [skip-times-out, document.open() and document.close() implementation is not spec compliant]
 throw-on-dynamic-markup-insertion-counter-construct.html:
-  [timeout, document.open() and document.close() implementation is not spec compliant]
+  [skip-times-out, document.open() and document.close() implementation is not spec compliant]
 throw-on-dynamic-markup-insertion-counter-reactions-xml-parser.xhtml:
-  [timeout, document.open() and document.close() implementation is not spec compliant]
+  [skip-times-out, document.open() and document.close() implementation is not spec compliant]
 throw-on-dynamic-markup-insertion-counter-reactions.html:
-  [timeout, document.open() and document.close() implementation is not spec compliant]
+  [skip-times-out, document.open() and document.close() implementation is not spec compliant]
 upgrading/Document-importNode.html: [fail, Unknown]
 upgrading/upgrade-custom-element-error-event.html: [fail, Unknown]
 
@@ -1709,14 +1718,14 @@ DIR: dom/collections
 DIR: dom/events
 
 Event-dispatch-single-activation-behavior.html: [fail, Unknown]
-Event-dispatch-throwing-multiple-globals.html: [fail-slow, Unknown]
+Event-dispatch-throwing-multiple-globals.html: [skip-fails-slowly, Unknown]
 Event-timestamp-high-resolution.html: [fail, Not implemented]
 Event-timestamp-high-resolution.https.html: [fail, Not implemented]
 EventListener-handleEvent-cross-realm.html:
   [fail, No relevant realm support for callbacks in webidl2js]
-EventListener-incumbent-global-1.sub.html: [timeout, Multi-globals]
-EventListener-incumbent-global-2.sub.html: [timeout, Multi-globals]
-EventListener-invoke-legacy.html: [timeout, Animation stuff not implemented]
+EventListener-incumbent-global-1.sub.html: [skip-times-out, Multi-globals]
+EventListener-incumbent-global-2.sub.html: [skip-times-out, Multi-globals]
+EventListener-invoke-legacy.html: [skip-times-out, Animation stuff not implemented]
 EventTarget-dispatchEvent.html:
   "If the event's initialized flag is not set, an InvalidStateError must be thrown (DragEvent).":
     [fail, Interface not implemented]
@@ -1724,27 +1733,29 @@ EventTarget-dispatchEvent.html:
     [fail, Interface not implemented]
 event-global-extra.window.html:
   [fail, We're supposed to check the event listener's global (not the Event's global)]
-event-global-is-still-set-when-coercing-beforeunload-result.html: [fail-slow, unknown iframe issue]
+event-global-is-still-set-when-coercing-beforeunload-result.html:
+  [skip-fails-slowly, unknown iframe issue]
 event-global-is-still-set-when-reporting-exception-onerror.html: [fail, unknown iframe issue]
 event-listener-not-fully-active-*.html:
   [fail, Event listener invocation does not correctly check document activity]
 mouse-event-retarget.html: [fail, Requires a layout engine]
 relatedTarget.window.html: [fail, Unknown]
-scrolling/save-iframe-scroll-offset-when-display-none.html: [timeout, Unknown]
+scrolling/save-iframe-scroll-offset-when-display-none.html: [skip-times-out, Unknown]
 scrolling/scroll-event-fired-to-element.html: [fail, Unknown]
 scrolling/scroll-event-fired-to-iframe.html: [fail, Unknown]
-scrolling/scroll-event-not-fired-on-ancestor-style-change.html: [timeout, Scrolling not implemented]
+scrolling/scroll-event-not-fired-on-ancestor-style-change.html:
+  [skip-times-out, Scrolling not implemented]
 scrolling/scroll-events-fired-once-per-frame-across-display-none.html:
   [fail, Scrolling not implemented]
 scrolling/scrollend-event-fired-after-instant-scroll-in-microtask.html: [fail, Unknown]
 scrolling/scrollend-event-fired-after-layout-clamping.html:
   [fail, Layout and scrolling are not implemented]
-scrolling/scrollend-fires-to-text-input.html: [fail-slow, Unknown]
+scrolling/scrollend-fires-to-text-input.html: [skip-fails-slowly, Unknown]
 scrolling/scrollend-with-snap-on-fractional-offset.html: [fail, Unknown]
-webkit-animation-end-event.html: [fail-slow, WebKit-prefixed events not implemented]
-webkit-animation-iteration-event.html: [fail-slow, WebKit-prefixed events not implemented]
-webkit-animation-start-event.html: [fail-slow, WebKit-prefixed events not implemented]
-webkit-transition-end-event.html: [fail-slow, WebKit-prefixed events not implemented]
+webkit-animation-end-event.html: [skip-fails-slowly, WebKit-prefixed events not implemented]
+webkit-animation-iteration-event.html: [skip-fails-slowly, WebKit-prefixed events not implemented]
+webkit-animation-start-event.html: [skip-fails-slowly, WebKit-prefixed events not implemented]
+webkit-transition-end-event.html: [skip-fails-slowly, WebKit-prefixed events not implemented]
 
 ---
 DIR: dom/lists
@@ -1792,7 +1803,7 @@ Node-cloneNode-document-allow-declarative-shadow-roots.window.html: [fail, Unkno
 Node-compareDocumentPosition.html:
   [fail, Disconnected-node ordering is not antisymmetric; has dont-upstream version]
 NodeList-static-length-getter-tampered*:
-  [flaky, Nested for-loops are really slow and these often time out]
+  [skip-flaky, Nested for-loops are really slow and these often time out]
 ProcessingInstruction-escapes-1.xhtml: [fail, Unknown]
 attach-shadow-realm-after-adoption.html: [fail, Unknown]
 insertion-removing-steps/Node-append-meta-referrer-and-script-from-fragment.html: [fail, Unknown]
@@ -1802,7 +1813,7 @@ insertion-removing-steps/Node-appendChild-script-and-source-from-fragment.html: 
 insertion-removing-steps/Node-appendChild-script-and-style.html: [fail, Unknown]
 insertion-removing-steps/change-event.window.html: [fail, scrollIntoView not implemented]
 insertion-removing-steps/insertion-removing-steps-script.window.html: [fail, Unknown]
-moveBefore/**: [fail-slow, Not implemented]
+moveBefore/**: [skip-fails-slowly, Not implemented]
 processing-instruction-attributes-clone-and-range.html:
   [fail, ProcessingInstruction attributes are not implemented]
 processing-instruction-attributes.html: [fail, Not implemented]
@@ -1810,7 +1821,7 @@ remove-and-adopt-thcrash.html: [fail, window.open not implemented]
 
 ---
 DIR: dom/ranges
-Range-insertNode.html: [fail-slow, Exceptions from the wrong realm]
+Range-insertNode.html: [skip-fails-slowly, Exceptions from the wrong realm]
 
 ---
 DIR: dom/traversal
@@ -1838,24 +1849,24 @@ DOMParser-parseFromString-xml-scripting-support-disabled.html:
     [fail, The rootElement getter on SVG documents is not implemented]
 XMLSerializer-serializeToString.html: [fail, Unknown]
 all-stream-methods-with-trusted-types-no-policy.html:
-  [fail-slow, HTML streaming methods and Trusted Types are not implemented]
+  [skip-fails-slowly, HTML streaming methods and Trusted Types are not implemented]
 createContextualFragment-external-scripts-async.html:
   [fail, Fragment-parsed scripts do not have force async set]
 createContextualFragment-xhtml.xhtml: [fail, Unknown]
 html-insertion-methods-html-element.html:
-  [fail-slow, HTML partial-update methods are not implemented]
+  [skip-fails-slowly, HTML partial-update methods are not implemented]
 html-unsafe-external-scripts-async.html:
-  [fail-slow, HTML unsafe parsing methods are not implemented]
+  [skip-fails-slowly, HTML unsafe parsing methods are not implemented]
 innerhtml-05.xhtml: [fail, Unknown]
 parsed-document-origin.window.html:
   Document.parseHTML(): [fail, HTML parsing static methods on Document not implemented]
   Document.parseHTMLUnsafe(): [fail, HTML parsing static methods on Document not implemented]
-positional-*.html: [fail-slow, HTML partial-update methods are not implemented]
-stream-*.html: [fail-slow, HTML streaming methods are not implemented]
+positional-*.html: [skip-fails-slowly, HTML partial-update methods are not implemented]
+stream-*.html: [skip-fails-slowly, HTML streaming methods are not implemented]
 unclosed-script-already-started.html:
   [fail, Unclosed fragment-parsed scripts are not marked already started]
 unsafe-and-trusted-types-external-scripts-async.html:
-  [fail-slow, HTML unsafe parsing methods and Trusted Types are not implemented]
+  [skip-fails-slowly, HTML unsafe parsing methods and Trusted Types are not implemented]
 
 ---
 DIR: domxpath
@@ -1867,7 +1878,7 @@ xpath-shadow-dom.html:
 ---
 DIR: encoding
 
-"**/*-encode-form*": [fail-slow, depends on form submission]
+"**/*-encode-form*": [skip-fails-slowly, depends on form submission]
 encodeInto.any.html:
   "encodeInto() and a detached output buffer": [fail, MessageChannel is not defined]
   "Invalid encodeInto() destination: Float16Array, backed by: ArrayBuffer": [fail-node:<24]
@@ -1882,54 +1893,57 @@ json-document-utf8.html:
     [fail, JSON documents are not always decoded as UTF-8]
   "application/json;charset=windows-1251 is decoded as UTF-8":
     [fail, JSON documents are not always decoded as UTF-8]
-"legacy-mb-japanese/euc-jp/eucjp-decode-cseucpkdfmtjapanese.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/euc-jp/eucjp-decode-x-euc-jp.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/euc-jp/eucjp-decode.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/euc-jp/eucjp-encode-href-errors-han.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/euc-jp/eucjp-encode-href-errors-hangul.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/euc-jp/eucjp-encode-href-errors-misc.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/euc-jp/eucjp-encode-href.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/iso-2022-jp/iso2022jp-decode-csiso2022jp.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/iso-2022-jp/iso2022jp-decode.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-href-errors-han.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-href-errors-hangul.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-href-errors-misc.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-href.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/shift_jis/sjis-decode-csshiftjis.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/shift_jis/sjis-decode-ms932.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/shift_jis/sjis-decode-ms_kanji.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/shift_jis/sjis-decode-shift-jis.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/shift_jis/sjis-decode-sjis.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/shift_jis/sjis-decode-windows-31j.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/shift_jis/sjis-decode-x-sjis.html?!(1-1000)": [pass-slow]
-"legacy-mb-japanese/shift_jis/sjis-decode.html?!(1-1000)": [pass-slow]
+"legacy-mb-japanese/euc-jp/eucjp-decode-cseucpkdfmtjapanese.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-japanese/euc-jp/eucjp-decode-x-euc-jp.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-japanese/euc-jp/eucjp-decode.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-japanese/euc-jp/eucjp-encode-href-errors-han.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-japanese/euc-jp/eucjp-encode-href-errors-hangul.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-japanese/euc-jp/eucjp-encode-href-errors-misc.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-japanese/euc-jp/eucjp-encode-href.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-japanese/iso-2022-jp/iso2022jp-decode-csiso2022jp.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-japanese/iso-2022-jp/iso2022jp-decode.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-href-errors-han.html?!(1-1000)":
+  [skip-passes-slowly]
+"legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-href-errors-hangul.html?!(1-1000)":
+  [skip-passes-slowly]
+"legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-href-errors-misc.html?!(1-1000)":
+  [skip-passes-slowly]
+"legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-href.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-japanese/shift_jis/sjis-decode-csshiftjis.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-japanese/shift_jis/sjis-decode-ms932.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-japanese/shift_jis/sjis-decode-ms_kanji.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-japanese/shift_jis/sjis-decode-shift-jis.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-japanese/shift_jis/sjis-decode-sjis.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-japanese/shift_jis/sjis-decode-windows-31j.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-japanese/shift_jis/sjis-decode-x-sjis.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-japanese/shift_jis/sjis-decode.html?!(1-1000)": [skip-passes-slowly]
 "legacy-mb-japanese/shift_jis/sjis-encode-href**":
-  [fail-slow, https://github.com/web-platform-tests/wpt/pull/57476]
-"legacy-mb-korean/euc-kr/euckr-decode-cseuckr.html?!(1-1000)": [pass-slow]
-"legacy-mb-korean/euc-kr/euckr-decode-csksc56011987.html?!(1-1000)": [pass-slow]
-"legacy-mb-korean/euc-kr/euckr-decode-iso-ir-149.html?!(1-1000)": [pass-slow]
-"legacy-mb-korean/euc-kr/euckr-decode-korean.html?!(1-1000)": [pass-slow]
-"legacy-mb-korean/euc-kr/euckr-decode-ks_c_5601-1987.html?!(1-1000)": [pass-slow]
-"legacy-mb-korean/euc-kr/euckr-decode-ks_c_5601-1989.html?!(1-1000)": [pass-slow]
-"legacy-mb-korean/euc-kr/euckr-decode-ksc5601.html?!(1-1000)": [pass-slow]
-"legacy-mb-korean/euc-kr/euckr-decode-ksc_5601.html?!(1-1000)": [pass-slow]
-"legacy-mb-korean/euc-kr/euckr-decode-windows-949.html?!(1-1000)": [pass-slow]
-"legacy-mb-korean/euc-kr/euckr-decode.html?!(1-1000)": [pass-slow]
-"legacy-mb-korean/euc-kr/euckr-encode-href-errors-han.html?!(1-1000)": [pass-slow]
-"legacy-mb-korean/euc-kr/euckr-encode-href-errors-misc.html?!(1-1000)": [pass-slow]
-"legacy-mb-korean/euc-kr/euckr-encode-href.html?!(1-1000)": [pass-slow]
-"legacy-mb-tchinese/big5/big5-decode-big5-hkscs.html?!(1-1000)": [pass-slow]
-"legacy-mb-tchinese/big5/big5-decode-cn-big5.html?!(1-1000)": [pass-slow]
-"legacy-mb-tchinese/big5/big5-decode-csbig5.html?!(1-1000)": [pass-slow]
-"legacy-mb-tchinese/big5/big5-decode-extra.html?!(1-1000)": [pass-slow]
-"legacy-mb-tchinese/big5/big5-decode-x-x-big5.html?!(1-1000)": [pass-slow]
-"legacy-mb-tchinese/big5/big5-decode.html?!(1-1000)": [pass-slow]
-"legacy-mb-tchinese/big5/big5-encode-href-errors-han.html?!(1-1000)": [pass-slow]
-"legacy-mb-tchinese/big5/big5-encode-href-errors-hangul.html?!(1-1000)": [pass-slow]
-"legacy-mb-tchinese/big5/big5-encode-href-errors-misc.html?!(1-1000)": [pass-slow]
-"legacy-mb-tchinese/big5/big5-encode-href.html?!(1-1000)": [pass-slow]
+  [skip-fails-slowly, https://github.com/web-platform-tests/wpt/pull/57476]
+"legacy-mb-korean/euc-kr/euckr-decode-cseuckr.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-korean/euc-kr/euckr-decode-csksc56011987.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-korean/euc-kr/euckr-decode-iso-ir-149.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-korean/euc-kr/euckr-decode-korean.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-korean/euc-kr/euckr-decode-ks_c_5601-1987.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-korean/euc-kr/euckr-decode-ks_c_5601-1989.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-korean/euc-kr/euckr-decode-ksc5601.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-korean/euc-kr/euckr-decode-ksc_5601.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-korean/euc-kr/euckr-decode-windows-949.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-korean/euc-kr/euckr-decode.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-korean/euc-kr/euckr-encode-href-errors-han.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-korean/euc-kr/euckr-encode-href-errors-misc.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-korean/euc-kr/euckr-encode-href.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-tchinese/big5/big5-decode-big5-hkscs.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-tchinese/big5/big5-decode-cn-big5.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-tchinese/big5/big5-decode-csbig5.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-tchinese/big5/big5-decode-extra.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-tchinese/big5/big5-decode-x-x-big5.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-tchinese/big5/big5-decode.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-tchinese/big5/big5-encode-href-errors-han.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-tchinese/big5/big5-encode-href-errors-hangul.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-tchinese/big5/big5-encode-href-errors-misc.html?!(1-1000)": [skip-passes-slowly]
+"legacy-mb-tchinese/big5/big5-encode-href.html?!(1-1000)": [skip-passes-slowly]
 "streams/!(realms.window.html)": [fail, Not implemented]
-streams/realms.window.html: [fail-slow, Not implemented]
+streams/realms.window.html: [skip-fails-slowly, Not implemented]
 textdecoder-arguments.any.html: [fail, Unknown]
 # Decoder reset after errors: https://github.com/ExodusOSS/bytes/issues/75
 textdecoder-fatal-streaming.any.html:
@@ -1950,8 +1964,8 @@ DIR: fetch/api/headers
 header-setcookie.any.html:
   "Set-Cookie is a forbidden response header": [fail, Response is not defined]
 header-values-last-event-id.any.html: [fail, fetch() not implemented]
-header-values-normalize.any.html: [fail-slow, "https://github.com/nodejs/node/issues/61582"]
-header-values.any.html: [fail-slow, "https://github.com/nodejs/node/issues/61582"]
+header-values-normalize.any.html: [skip-fails-slowly, "https://github.com/nodejs/node/issues/61582"]
+header-values.any.html: [skip-fails-slowly, "https://github.com/nodejs/node/issues/61582"]
 headers-forbidden-override.any.html: [fail, Request is not defined]
 headers-no-cors.any.html: [fail, Request is not defined]
 
@@ -1966,9 +1980,9 @@ clamped-time-origin.html: [fail, Needs crossOriginIsolated]
 cross-origin-isolated-timing-attack.https.html: [fail, Not implemented]
 idlharness.any.html: [fail, Depends on fetch]
 navigation-start-post-before-unload.html:
-  [fail-slow, postMessage with a single argument not implemented]
+  [skip-fails-slowly, postMessage with a single argument not implemented]
 performance-tojson.html: [fail, PerformanceTiming and PerformanceNavigation are not implemented]
-raf-coarsened-time.https.html: [timeout, Unknown]
+raf-coarsened-time.https.html: [skip-times-out, Unknown]
 test_cross_frame_start.html: [fail, Not implemented]
 timeOrigin.html:
   "Window and worker timeOrigins are close when created one after another.":
@@ -1981,13 +1995,13 @@ window-worker-timeOrigin.window.html: [fail, Needs Worker implementation]
 ---
 DIR: html/browsers/browsing-the-web/history-traversal
 
-001.html: [timeout, Unknown]
+001.html: [skip-times-out, Unknown]
 PopStateEvent.html: [fail, Unknown]
-api-availability.html: [timeout, window.open not implemented]
-browsing_context_name.html: [timeout, Unknown]
-browsing_context_name_cross_origin.html: [timeout, Unknown]
+api-availability.html: [skip-times-out, window.open not implemented]
+browsing_context_name.html: [skip-times-out, Unknown]
+browsing_context_name_cross_origin.html: [skip-times-out, Unknown]
 browsing_context_name_cross_origin_2.html: [fail, window.name not implemented]
-document-state.https.html: [timeout, Unknown]
+document-state.https.html: [skip-times-out, Unknown]
 event-order/after-load-hash-twice.html: [fail, We don't support navigation via location]
 event-order/after-load-hash.html: [fail, We don't support navigation via location]
 event-order/before-load-hash-twice.html: [fail, We don't support navigation via location]
@@ -2002,13 +2016,13 @@ hash-empty-string.html:
     [fail, Unknown]
 history-traversal-navigates-multiple-frames.html: [fail, Unknown]
 iframe-navigated-during-container-load.html:
-  [timeout, window.open() and navigation are not implemented]
-pagereveal/**: [fail-slow, Unknown]
+  [skip-times-out, window.open() and navigation are not implemented]
+pagereveal/**: [skip-fails-slowly, Unknown]
 pageswap/**: [fail, BroadcastChannel not implemented]
-persisted-user-state-restoration/resume-timer-on-history-back.html: [timeout, Unknown]
+persisted-user-state-restoration/resume-timer-on-history-back.html: [skip-times-out, Unknown]
 persisted-user-state-restoration/scroll-restoration-basic.html: [fail, Not implemented]
 persisted-user-state-restoration/scroll-restoration-fragment-scrolling-cross-origin.html:
-  [timeout, Unknown]
+  [skip-times-out, Unknown]
 persisted-user-state-restoration/scroll-restoration-fragment-scrolling-samedoc.html:
   [fail, scrollY not implemented]
 persisted-user-state-restoration/scroll-restoration-navigation-cross-origin.html:
@@ -2016,89 +2030,95 @@ persisted-user-state-restoration/scroll-restoration-navigation-cross-origin.html
 persisted-user-state-restoration/scroll-restoration-navigation-samedoc.html:
   [fail, scrollX not implemented]
 popstate_event.html: [fail, Unknown]
-same-url.html: [timeout, Unknown]
+same-url.html: [skip-times-out, Unknown]
 scroll-restoration-order.html: [fail, Not implemented]
 srcdoc/consecutive-srcdoc.html: [fail, Needs <iframe srcdoc>]
 srcdoc/srcdoc-history-entries.html: [fail, Needs <iframe srcdoc>]
 unset_context_name.html: [fail, Needs fetch()]
-window-name-after-**: [timeout, window.open not implemented]
+window-name-after-**: [skip-times-out, window.open not implemented]
 
 ---
 DIR: html/browsers/browsing-the-web/navigating-across-documents
 
-003.html: [timeout, Unknown]
-004.html: [timeout, Unknown]
-005.html: [timeout, Unknown]
-006.html: [timeout, Unknown]
-007.html: [timeout, Unknown]
-008.html: [timeout, Unknown]
-011.html: [timeout, Unknown]
-012.html: [timeout, Unknown]
+003.html: [skip-times-out, Unknown]
+004.html: [skip-times-out, Unknown]
+005.html: [skip-times-out, Unknown]
+006.html: [skip-times-out, Unknown]
+007.html: [skip-times-out, Unknown]
+008.html: [skip-times-out, Unknown]
+011.html: [skip-times-out, Unknown]
+012.html: [skip-times-out, Unknown]
 013.html: [fail, Unknown]
 014.html: [fail, Unknown]
 015.html: [fail, Unknown]
-abort-document-window-stop.sub.window.html: [timeout, Unknown]
-about-srcdoc-navigation-blocked.window.html: [fail-slow, Needs <iframe srcdoc>]
-anchor-fragment-**.html: [timeout, Unknown]
-anchor-jsurl-form-submit.html: [timeout, Unknown]
-child-navigates-parent-cross-origin.window.html: [fail-slow, cross-origin handling not implemented]
-child-navigates-parent-same-origin.window.html: [fail-slow, Unknown]
+abort-document-window-stop.sub.window.html: [skip-times-out, Unknown]
+about-srcdoc-navigation-blocked.window.html: [skip-fails-slowly, Needs <iframe srcdoc>]
+anchor-fragment-**.html: [skip-times-out, Unknown]
+anchor-jsurl-form-submit.html: [skip-times-out, Unknown]
+child-navigates-parent-cross-origin.window.html:
+  [skip-fails-slowly, cross-origin handling not implemented]
+child-navigates-parent-same-origin.window.html: [skip-fails-slowly, Unknown]
 cross-origin-top-navigation-with-user-activation-in-parent.window.html:
-  [fail-slow, cross-origin handling not implemented]
-cross-origin-top-navigation-with-user-activation.window.html: [timeout, Unknown]
-cross-origin-top-navigation-without-user-activation-nested.window.html: [timeout, Unknown]
+  [skip-fails-slowly, cross-origin handling not implemented]
+cross-origin-top-navigation-with-user-activation.window.html: [skip-times-out, Unknown]
+cross-origin-top-navigation-without-user-activation-nested.window.html: [skip-times-out, Unknown]
 cross-origin-top-navigation-without-user-activation.window.html:
-  [fail-slow, cross-origin handling not implemented]
+  [skip-fails-slowly, cross-origin handling not implemented]
 failure-check-sequence.https.html: [fail, Not implemented]
-grandparent_location_aboutsrcdoc.sub.window.html: [timeout, Unknown]
-grandparent_session_aboutsrcdoc.sub.window.html: [fail-slow, Unknown]
-initial-empty-document/!(load-event-iframe-element.html): [fail-slow, Unknown]
+grandparent_location_aboutsrcdoc.sub.window.html: [skip-times-out, Unknown]
+grandparent_session_aboutsrcdoc.sub.window.html: [skip-fails-slowly, Unknown]
+initial-empty-document/!(load-event-iframe-element.html): [skip-fails-slowly, Unknown]
 javascript-url-load-as-html.xhtml: [fail, Unknown]
 javascript-url-nested-history.html:
-  [timeout, "Navigation to javascript: URL string results is not implemented"]
+  [skip-times-out, "Navigation to javascript: URL string results is not implemented"]
 javascript-url-no-beforeunload.window.html: [fail, Unknown]
 javascript-url-object-embed-history.html:
-  [timeout, "Navigation to javascript: URL string results is not implemented"]
+  [skip-times-out, "Navigation to javascript: URL string results is not implemented"]
 javascript-url-reentrant-navigation.html:
-  [timeout, "Navigation to javascript: URL string results is not implemented"]
+  [skip-times-out, "Navigation to javascript: URL string results is not implemented"]
 javascript-url-referrer.window.html: [fail, Unknown]
 javascript-url-return-value-handling-dynamic.html: [fail, Unknown]
 javascript-url-security-check-failure.sub.html: [fail, Unknown]
-javascript-url-security-check-multi-globals.sub.html: [fail-slow, Unknown]
+javascript-url-security-check-multi-globals.sub.html: [skip-fails-slowly, Unknown]
 javascript-url-security-check-same-origin-domain.sub.html: [fail, Unknown]
-javascript-url-task-queuing.html: [fail-slow, Unknown]
+javascript-url-task-queuing.html: [skip-fails-slowly, Unknown]
 multiple-globals/context-for-location-assign.html:
-  [fail-slow, We don't support navigation via location]
+  [skip-fails-slowly, We don't support navigation via location]
 multiple-globals/context-for-location-href.html:
-  [fail-slow, We don't support navigation via location]
-multiple-globals/context-for-location.html: [fail-slow, We don't support navigation via location]
-multiple-globals/context-for-window-open.html: [fail-slow, We don't support navigation via location]
+  [skip-fails-slowly, We don't support navigation via location]
+multiple-globals/context-for-location.html:
+  [skip-fails-slowly, We don't support navigation via location]
+multiple-globals/context-for-window-open.html:
+  [skip-fails-slowly, We don't support navigation via location]
 navigate-cross-origin-iframe-to-same-url-with-fragment.html: [fail, Unknown]
 navigate-cross-origin-iframe-to-same-url.html: [fail, Unknown]
 navigate-iframe-to-same-url-with-document-domain.html:
-  [timeout, Navigation API and document.domain are not implemented]
+  [skip-times-out, Navigation API and document.domain are not implemented]
 navigate-to-unparseable-url.html: [fail, We don't support navigation via location]
 navigate_too_many_calls.optional.html: [fail, Unknown]
-navigation-unload-data-url.window.html: [fail-slow, We don't support navigation via location]
-navigation-unload-form-submit.html: [timeout, Unknown]
-navigation-unload-javascript-url.window.html: [fail-slow, We don't support navigation via location]
-navigation-unload-same-origin-fragment.html: [timeout, Unknown]
+navigation-unload-data-url.window.html:
+  [skip-fails-slowly, We don't support navigation via location]
+navigation-unload-form-submit.html: [skip-times-out, Unknown]
+navigation-unload-javascript-url.window.html:
+  [skip-fails-slowly, We don't support navigation via location]
+navigation-unload-same-origin-fragment.html: [skip-times-out, Unknown]
 plugin-document.historical.html: [fail, Unknown]
-redirect-to-about.window.html: [fail-slow, Unknown]
-redirect-to-data.html: [fail-slow, Unknown]
-redirect-to-unparseable-url.html: [fail-slow, Unknown]
-refresh/after-same-document-navigation.html: [timeout, Unknown]
-refresh/javascript.window.html: [timeout, Unknown]
-refresh/navigate.window.html: [timeout, Unknown]
-refresh/same-document-refresh.html: [timeout, Unknown]
-refresh/subresource.any.html: [fail-slow, Depends on fetch]
-replace-before-load/*: [fail-slow, Unknown]
-same-origin-top-navigation-without-user-activation.window.html: [timeout, Unknown]
-source/navigate-child-function-parent.html: [timeout, Unknown]
-source/navigate-child-function.html: [timeout, Unknown]
+redirect-to-about.window.html: [skip-fails-slowly, Unknown]
+redirect-to-data.html: [skip-fails-slowly, Unknown]
+redirect-to-unparseable-url.html: [skip-fails-slowly, Unknown]
+refresh/after-same-document-navigation.html: [skip-times-out, Unknown]
+refresh/javascript.window.html: [skip-times-out, Unknown]
+refresh/navigate.window.html: [skip-times-out, Unknown]
+refresh/same-document-refresh.html: [skip-times-out, Unknown]
+refresh/subresource.any.html: [skip-fails-slowly, Depends on fetch]
+replace-before-load/*: [skip-fails-slowly, Unknown]
+same-origin-top-navigation-without-user-activation.window.html: [skip-times-out, Unknown]
+source/navigate-child-function-parent.html: [skip-times-out, Unknown]
+source/navigate-child-function.html: [skip-times-out, Unknown]
 source/navigate-child-src-about-blank.html: [fail, Unknown]
 top-level-data-url.window.html: [fail, window.open() not implemented]
-window-stop-in-image-load-handler.html: [timeout, postMessage() does not populate event.source]
+window-stop-in-image-load-handler.html:
+  [skip-times-out, postMessage() does not populate event.source]
 
 ---
 DIR: html/browsers/browsing-the-web/scroll-to-fragid
@@ -2127,52 +2147,52 @@ scroll-to-top.html: [fail, We don't update scrollTop because we don't calculate 
 ---
 DIR: html/browsers/history/the-history-interface
 
-001.html: [fail-slow, Complicated navigation stuff and structured cloning]
-002.html: [fail-slow, Complicated navigation stuff and structured cloning]
+001.html: [skip-fails-slowly, Complicated navigation stuff and structured cloning]
+002.html: [skip-fails-slowly, Complicated navigation stuff and structured cloning]
 004.html: [fail, Complicated navigation stuff and structured cloning]
-009.html: [timeout, Complicated navigation stuff for iframes]
-010.html: [timeout, Complicated navigation stuff for iframes]
+009.html: [skip-times-out, Complicated navigation stuff for iframes]
+010.html: [skip-times-out, Complicated navigation stuff for iframes]
 history-associated-with-document.window.html: [fail, Unknown]
-history-state-after-bfcache.window.html: [fail-slow, Unknown]
-history_back_1.html: [timeout, Unknown]
-history_forward_1.html: [timeout, Unknown]
-history_go_no_argument.html: [timeout, Unknown]
-history_go_to_uri.html: [timeout, Unknown]
+history-state-after-bfcache.window.html: [skip-fails-slowly, Unknown]
+history_back_1.html: [skip-times-out, Unknown]
+history_forward_1.html: [skip-times-out, Unknown]
+history_go_no_argument.html: [skip-times-out, Unknown]
+history_go_to_uri.html: [skip-times-out, Unknown]
 history_go_too_many_calls.optional.html: [fail, Unknown]
-history_go_undefined.html: [timeout, Unknown]
-history_go_zero.html: [timeout, Unknown]
-history_go_zero_which_document.window.html: [fail-slow, Unknown]
+history_go_undefined.html: [skip-times-out, Unknown]
+history_go_zero.html: [skip-times-out, Unknown]
+history_go_zero_which_document.window.html: [skip-fails-slowly, Unknown]
 history_properties_only_fully_active.html: [fail, Unknown]
 history_pushstate_too_many_calls.optional.html: [fail, Unknown]
 history_pushstate_too_many_calls_ordering.optional.html: [fail, Unknown]
 history_pushstate_url_rewriting.html: [fail, needs URL.createObjectURL]
 history_replacestate_too_many_calls.optional.html: [fail, Unknown]
 history_replacestate_too_many_calls_ordering.optional.html: [fail, Unknown]
-iframe_history_go_0.html: [timeout, Unknown]
-joint_session_history/001.html: [timeout, Unknown]
-joint_session_history/002.html: [timeout, Unknown]
-traverse-during-beforeunload.html: [timeout, Unknown]
-traverse-during-unload.html: [timeout, Unknown]
-traverse_the_history_1.html: [timeout, Unknown]
-traverse_the_history_2.html: [timeout, Unknown]
-traverse_the_history_3.html: [timeout, Unknown]
-traverse_the_history_4.html: [timeout, Unknown]
-traverse_the_history_5.html: [timeout, Unknown]
-traverse_the_history_unload_1.html: [timeout, Unknown]
-traverse_the_history_write_after_load_1.html: [timeout, Unknown]
-traverse_the_history_write_after_load_2.html: [timeout, Unknown]
-traverse_the_history_write_onload_1.html: [timeout, Unknown]
-traverse_the_history_write_onload_2.html: [timeout, Unknown]
+iframe_history_go_0.html: [skip-times-out, Unknown]
+joint_session_history/001.html: [skip-times-out, Unknown]
+joint_session_history/002.html: [skip-times-out, Unknown]
+traverse-during-beforeunload.html: [skip-times-out, Unknown]
+traverse-during-unload.html: [skip-times-out, Unknown]
+traverse_the_history_1.html: [skip-times-out, Unknown]
+traverse_the_history_2.html: [skip-times-out, Unknown]
+traverse_the_history_3.html: [skip-times-out, Unknown]
+traverse_the_history_4.html: [skip-times-out, Unknown]
+traverse_the_history_5.html: [skip-times-out, Unknown]
+traverse_the_history_unload_1.html: [skip-times-out, Unknown]
+traverse_the_history_write_after_load_1.html: [skip-times-out, Unknown]
+traverse_the_history_write_after_load_2.html: [skip-times-out, Unknown]
+traverse_the_history_write_onload_1.html: [skip-times-out, Unknown]
+traverse_the_history_write_onload_2.html: [skip-times-out, Unknown]
 
 ---
 DIR: html/browsers/history/the-location-interface
 
 allow_prototype_cycle_through_location.sub.html: [fail, Unknown]
-assign-replace-from-iframe.html: [fail-slow, Unknown]
-assign-replace-from-top-to-nested-iframe.html: [fail-slow, Unknown]
-assign-with-nested-iframe.html: [fail-slow, Unknown]
-assign_after_load.html: [timeout, Unknown]
-assign_before_load.html: [timeout, Unknown]
+assign-replace-from-iframe.html: [skip-fails-slowly, Unknown]
+assign-replace-from-top-to-nested-iframe.html: [skip-fails-slowly, Unknown]
+assign-with-nested-iframe.html: [skip-fails-slowly, Unknown]
+assign_after_load.html: [skip-times-out, Unknown]
+assign_before_load.html: [skip-times-out, Unknown]
 location-ancestor-origins-csp-sandbox.sub.html: [fail, location.ancestorOrigins is not implemented]
 location-ancestor-origins-inactive-document.sub.html: [fail, Unknown]
 location-ancestor-origins-new-object.html: [fail, Unknown]
@@ -2182,38 +2202,38 @@ location-ancestor-origins-redirect-still-mask.sub.html:
 location-ancestor-origins-referrerpolicy-snapshot.html: [fail, Unknown]
 location-ancestor-origins-referrerpolicy-unsupported-elements.html:
   [fail, location.ancestorOrigins is not implemented]
-location-encoding-parse.html: [timeout, Unknown]
+location-encoding-parse.html: [skip-times-out, Unknown]
 location-non-configurable-toString-valueOf.html: [fail, Not implemented]
-location-pathname-setter-question-mark.html: [timeout, Unknown]
+location-pathname-setter-question-mark.html: [skip-times-out, Unknown]
 location-prevent-extensions.html: [fail, exoticness of Location not implemented]
 location-protocol-setter-non-broken.html: [fail, Channel Messaging API not implemented]
-location-protocol-setter-sameish.html: [timeout, Unknown]
-location-protocol-setter-with-colon.sub.html: [timeout, Unknown]
+location-protocol-setter-sameish.html: [skip-times-out, Unknown]
+location-protocol-setter-with-colon.sub.html: [skip-times-out, Unknown]
 location-protocol-setter.html: [fail, Unknown]
 location-prototype-setting-cross-origin-domain.sub.html: [fail, Unknown]
 location-prototype-setting-cross-origin.sub.html: [fail, Unknown]
 location-prototype-setting-goes-cross-origin-domain.sub.html: [fail, Unknown]
 location-prototype-setting-same-origin-domain.sub.html: [fail, Unknown]
 location-prototype-setting-same-origin.html: [fail, Unknown]
-location-replace-cross-site.html: [timeout, Cross-document navigation is not implemented]
+location-replace-cross-site.html: [skip-times-out, Cross-document navigation is not implemented]
 location-symbol-toprimitive.html: [fail, Unknown]
 location-valueof.html: [fail, Unknown]
 location_hash.html:
   "Setting location.hash on srcdoc iframe": [fail, Needs <iframe srcdoc>]
 location_hash_set_empty_string.html: [fail, Unknown]
-location_reload.html: [timeout, Unknown]
-location_reload_javascript_url.html: [timeout, Unknown]
-location_replace_session_history.html: [timeout, Unknown]
-location_search.html: [timeout, Unknown]
+location_reload.html: [skip-times-out, Unknown]
+location_reload_javascript_url.html: [skip-times-out, Unknown]
+location_replace_session_history.html: [skip-times-out, Unknown]
+location_search.html: [skip-times-out, Unknown]
 no-browsing-context.window.html: [fail, Unknown]
-reload_document_open_write.html: [timeout, Unknown]
-reload_document_write.html: [timeout, Unknown]
-reload_document_write_onload.html: [timeout, Unknown]
-replace-with-nested-iframe.html: [fail-slow, Unknown]
-same-hash.html: [timeout, Unknown]
-scripted_click_assign_during_load.html: [timeout, Unknown]
-scripted_click_location_assign_during_load.html: [timeout, Unknown]
-scripted_form_submit_assign_during_load.html: [timeout, Unknown]
+reload_document_open_write.html: [skip-times-out, Unknown]
+reload_document_write.html: [skip-times-out, Unknown]
+reload_document_write_onload.html: [skip-times-out, Unknown]
+replace-with-nested-iframe.html: [skip-fails-slowly, Unknown]
+same-hash.html: [skip-times-out, Unknown]
+scripted_click_assign_during_load.html: [skip-times-out, Unknown]
+scripted_click_location_assign_during_load.html: [skip-times-out, Unknown]
+scripted_form_submit_assign_during_load.html: [skip-times-out, Unknown]
 
 ---
 DIR: html/browsers/offline/browser-state
@@ -2228,8 +2248,8 @@ accessing-other-browsing-contexts/indexed-browsing-contexts-02.html: [fail, Unkn
 accessing-other-browsing-contexts/indexed-browsing-contexts-03.html: [fail, Unknown]
 accessing-other-browsing-contexts/window_length.html: [fail, Unknown]
 close-method.window.html: [fail, Depends on window.open()]
-closed-attribute.window.html: [timeout, Unknown]
-garbage-collection-and-browsing-contexts/**: [timeout, Unknown]
+closed-attribute.window.html: [skip-times-out, Unknown]
+garbage-collection-and-browsing-contexts/**: [skip-times-out, Unknown]
 length-attribute.window.html: [fail, Unknown]
 name-attribute.window.html: [fail, Unknown]
 named-access-on-the-window-object/cross-origin-named-access.sub.html: [fail, Unknown]
@@ -2253,26 +2273,26 @@ named-access-on-the-window-object/id-non-html-elements.html:
   An element in the SVG namespace whose local name is img is not kept exposed by its name attribute:
     [fail, Window named access excludes non-HTML elements]
 named-access-on-the-window-object/navigated-named-objects.window.html: [fail, Unknown]
-named-access-on-the-window-object/window-named-properties.html: [timeout, Depends on srcdoc]
+named-access-on-the-window-object/window-named-properties.html: [skip-times-out, Depends on srcdoc]
 navigate-to-about-blank-while-initial-load-pending.html: [fail, Depends on window.open()]
 noopener-noreferrer-BarProp.window.html: [fail, Depends on window.open()]
 noopener-noreferrer-sizing.window.html: [fail, Depends on window.open()]
-open-close/**: [fail-slow, Unknown]
+open-close/**: [skip-fails-slowly, Unknown]
 proxy-getOwnPropertyDescriptor.html:
   'Window target, no trap, "name" attribute': [fail, Incorrectly implemented as a data property]
 security-window/window-security.https.html: [fail, Exoticness of Window not implemented]
 self-et-al.window.html: [fail, Depends on window.open() and window.closed]
 window-indexed-properties-delete-no-cache.html:
-  [fail-slow, deleting window indexed properties should fail to remove iframes]
+  [skip-fails-slowly, deleting window indexed properties should fail to remove iframes]
 window-indexed-properties-strict.html:
   "Indexed properties of the window object (strict mode) 1": [fail, Unknown]
   "Indexed properties of the window object (strict mode) 2": [fail, Unknown]
   "Borderline numeric key: 2 ** 32 - 2 is an index (strict mode)": [fail, Unknown]
-window-indexed-properties.html: [flaky, Unknown]
+window-indexed-properties.html: [skip-flaky, Unknown]
 window-open-defaults.window.html: [fail, Depends on window.open()]
 window-open-invalid-url.html: [fail, Unknown]
 window-open-noopener-existing-iframe.html: [fail, window.opener and window.open not implemented]
-window-open-noopener.html**: [fail-slow, Unknown]
+window-open-noopener.html**: [skip-fails-slowly, Unknown]
 window-open-noreferrer.html: [fail, Depends on BroadcastChannel]
 window-open-popup-behavior.html: [fail, Depends on BroadcastChannel]
 window-open-windowfeatures-values.html: [fail, Depends on BroadcastChannel]
@@ -2301,38 +2321,40 @@ windowproxy-prototype-setting-same-origin.html: [fail, Exoticness of Window not 
 ---
 DIR: html/browsers/windows
 
-auxiliary-browsing-contexts/named-lookup-noopener.html: [timeout, Unknown]
-auxiliary-browsing-contexts/named-lookup-scoped-to-browsing-context-group.html: [timeout, Unknown]
-auxiliary-browsing-contexts/no-proactive-swap-when-other-contexts-in-group.html: [timeout, Unknown]
-auxiliary-browsing-contexts/opener-closed.html: [timeout, Unknown]
-auxiliary-browsing-contexts/opener-multiple.html: [timeout, Unknown]
-auxiliary-browsing-contexts/opener-noopener.html: [timeout, Unknown]
-auxiliary-browsing-contexts/opener-noreferrer.html: [timeout, Unknown]
-auxiliary-browsing-contexts/opener-setter.html: [timeout, Not implemented]
+auxiliary-browsing-contexts/named-lookup-noopener.html: [skip-times-out, Unknown]
+auxiliary-browsing-contexts/named-lookup-scoped-to-browsing-context-group.html:
+  [skip-times-out, Unknown]
+auxiliary-browsing-contexts/no-proactive-swap-when-other-contexts-in-group.html:
+  [skip-times-out, Unknown]
+auxiliary-browsing-contexts/opener-closed.html: [skip-times-out, Unknown]
+auxiliary-browsing-contexts/opener-multiple.html: [skip-times-out, Unknown]
+auxiliary-browsing-contexts/opener-noopener.html: [skip-times-out, Unknown]
+auxiliary-browsing-contexts/opener-noreferrer.html: [skip-times-out, Unknown]
+auxiliary-browsing-contexts/opener-setter.html: [skip-times-out, Not implemented]
 auxiliary-browsing-contexts/opener-setter.window.html: [fail, Not implemented]
-auxiliary-browsing-contexts/opener.html: [timeout, Unknown]
-browsing-context-names/**: [timeout, Not implemented]
+auxiliary-browsing-contexts/opener.html: [skip-times-out, Unknown]
+browsing-context-names/**: [skip-times-out, Not implemented]
 browsing-context.html: [fail, Unknown]
 clear-window-name-csp-sandbox.https.html:
   [fail, fetch() and opening new browsing contexts are not implemented]
 clear-window-name.https.html: [fail, Unknown]
 dangling-markup-window-name.html: [fail, Unknown]
 document-domain-nested-navigate.window.html: [fail, Unknown]
-embedded-opener-a-form.html: [timeout, Opener not implemented]
-embedded-opener-remove-frame.html: [timeout, Opener not implemented]
-embedded-opener.html: [timeout, Opener not implemented]
+embedded-opener-a-form.html: [skip-times-out, Opener not implemented]
+embedded-opener-remove-frame.html: [skip-times-out, Opener not implemented]
+embedded-opener.html: [skip-times-out, Opener not implemented]
 nested-browsing-contexts/frameElement-siblings.sub.html: [fail, Unknown]
 nested-browsing-contexts/frameElement.sub.html:
   [
-    timeout,
+    skip-times-out,
     Nested browsing contexts for embed/object; cross-origin handling; MessageEvent' source...,
   ]
-nested-browsing-contexts/name-attribute.window.html: [timeout, Unknown]
-noreferrer-null-opener.html: [timeout, Unknown]
-noreferrer-window-name.html: [timeout, Depends on URL.createObjectURL]
+nested-browsing-contexts/name-attribute.window.html: [skip-times-out, Unknown]
+noreferrer-null-opener.html: [skip-times-out, Unknown]
+noreferrer-window-name.html: [skip-times-out, Depends on URL.createObjectURL]
 opener-string.window.html: [fail, Unknown]
-targeting-cross-origin-nested-browsing-contexts.html: [timeout, Unknown]
-targeting-with-embedded-null-in-target.html: [timeout, Unknown]
+targeting-cross-origin-nested-browsing-contexts.html: [skip-times-out, Unknown]
+targeting-with-embedded-null-in-target.html: [skip-times-out, Unknown]
 
 ---
 DIR: html/canvas/element/drawing-images-to-the-canvas
@@ -2345,25 +2367,34 @@ DIR: html/canvas/element/drawing-images-to-the-canvas
 2d.drawImage.9arg.sourcepos.html: [fail, Not implemented]
 2d.drawImage.9arg.sourcesize.html: [fail, Not implemented]
 2d.drawImage.alpha.html: [fail, Not implemented]
+2d.drawImage.animated.gif.html: [skip-without-canvas]
 2d.drawImage.broken.html: [fail, Not implemented]
+2d.drawImage.canvas.html: [skip-without-canvas]
 2d.drawImage.clip.html: [fail, Not implemented]
 2d.drawImage.composite.html: [fail, Not implemented]
 2d.drawImage.detachedcanvas.html: [fail, Not implemented]
 2d.drawImage.floatsource.html: [fail, Not implemented]
+2d.drawImage.incomplete.*.html: [skip-without-canvas]
 2d.drawImage.negativedest.html: [fail, Not implemented]
 2d.drawImage.negativedir.html: [fail, Not implemented]
 2d.drawImage.negativesource.html: [fail, Not implemented]
+2d.drawImage.nonexistent.html: [skip-without-canvas]
 2d.drawImage.nonfinite.html: [fail, Not implemented]
 2d.drawImage.nowrap.html: [fail, Not implemented]
+2d.drawImage.null.html: [skip-without-canvas]
 2d.drawImage.path.html: [fail, Not implemented]
+2d.drawImage.self.*.html: [skip-without-canvas]
+2d.drawImage.svg.html: [skip-without-canvas]
 2d.drawImage.transform.html: [fail, Not implemented]
+2d.drawImage.wrongtype*.html: [skip-without-canvas]
+2d.drawImage.zerocanvas.html: [skip-without-canvas]
 2d.drawImage.zerosource.html: [fail, Not implemented]
-2d.drawImage.zerosource.image.html: [timeout, Causes crash in canvas]
+2d.drawImage.zerosource.image.html: [skip-without-canvas]
 
 ---
 DIR: html/canvas/element/manual/transformations
 
-2d.transformation.getTransform.html: [needs-canvas]
+2d.transformation.getTransform.html: [skip-without-canvas]
 
 ---
 DIR: html/dom
@@ -2372,7 +2403,7 @@ access-key-label.html:
   "Returns empty string when accesskey is invalid": [fail, Unknown]
 aria-element-reflection-disconnected.html: [fail, Unknown]
 aria-element-reflection.html: [fail, WAI-ARIA not implemented]
-documents/dom-tree-accessors/Document.currentScript.html: [fail-slow, Unknown]
+documents/dom-tree-accessors/Document.currentScript.html: [skip-fails-slowly, Unknown]
 documents/dom-tree-accessors/document.getElementsByName/document.getElementsByName-namespace-xhtml.xhtml:
   [fail, Needs MathML support]
 documents/dom-tree-accessors/document.getElementsByName/document.getElementsByName-namespace.html:
@@ -2391,7 +2422,7 @@ documents/resource-metadata-management/document-lastModified-01.html: [fail, Unk
 documents/resource-metadata-management/document-lastModified.html: [fail, Unknown]
 documents/resource-metadata-management/load-event-after-readystatechange-starts-load.html:
   [fail, URL.createObjectURL not implemented]
-elements/global-attributes/cdata-dir_auto.html: [fail-slow, Unknown]
+elements/global-attributes/cdata-dir_auto.html: [skip-fails-slowly, Unknown]
 elements/global-attributes/dataset-prototype.html:
   [fail, Tests Object.prototype which jsdom has trouble with due to VM globals]
 elements/global-attributes/dataset.html:
@@ -2410,15 +2441,15 @@ elements/global-attributes/the-lang-attribute-008.html: [fail, Unknown]
 elements/global-attributes/the-lang-attribute-009.html: [fail, Unknown]
 elements/global-attributes/the-lang-attribute-010.html: [fail, Unknown]
 elements/global-attributes/the-lang-attribute-011.html: [fail, Layout not implemented]
-elements/images/bypass-cache-revalidation.html: [fail-slow, Unknown]
+elements/images/bypass-cache-revalidation.html: [skip-fails-slowly, Unknown]
 elements/the-innertext-and-outertext-properties/*: [fail, Not implemented]
 historical.html:
   "document.all cannot find applet": [fail, document.all is not implemented]
 idlharness.https.html*: [fail, Unknown]
-reflection!(-overridden-methods).html: [fail-slow, Unknown]
-render-blocking/*: [fail-slow, Not implemented]
+reflection!(-overridden-methods).html: [skip-fails-slowly, Unknown]
+render-blocking/*: [skip-fails-slowly, Not implemented]
 self-origin.sub.html: [fail, needs URL.createObjectURL]
-usvstring-reflection.https.html: [fail-slow, We don't support navigation via location]
+usvstring-reflection.https.html: [skip-fails-slowly, We don't support navigation via location]
 
 ---
 DIR: html/editing/activation
@@ -2446,32 +2477,34 @@ htmloptionscollection.html:
 ---
 DIR: html/infrastructure/urls/base-url
 
-document-base-url-changes-about-srcdoc-2.https.html: [timeout, iframe srcdoc is not implemented]
+document-base-url-changes-about-srcdoc-2.https.html:
+  [skip-times-out, iframe srcdoc is not implemented]
 document-base-url-changes-after-nav-about-srcdoc.https.window.html:
-  [timeout, iframe srcdoc is not implemented]
+  [skip-times-out, iframe srcdoc is not implemented]
 document-base-url-initiated-grand-parent.https.window.html:
-  [timeout, The WPT dispatcher requires fetch()]
+  [skip-times-out, The WPT dispatcher requires fetch()]
 document-base-url-window-initiator-is-not-opener.https.window.html:
-  [timeout, window.open() is not implemented]
+  [skip-times-out, window.open() is not implemented]
 document-base-url-window-open-about-blank.https.window.html:
   [fail, window.open() is not implemented]
-initial-about-blank-baseURI.window.html: [timeout, Requires window.open() and iframe srcdoc]
+initial-about-blank-baseURI.window.html: [skip-times-out, Requires window.open() and iframe srcdoc]
 
 ---
 DIR: html/infrastructure/urls/terminology-0
 
 document-base-url-about-srcdoc.https.window.html:
-  [fail-slow, We don't support srcdoc <base> correctly]
+  [skip-fails-slowly, We don't support srcdoc <base> correctly]
 document-base-url-changes-about-srcdoc.https.window.html:
-  [fail-slow, We don't support srcdoc <base> correctly]
+  [skip-fails-slowly, We don't support srcdoc <base> correctly]
 document-base-url.html: [fail, We don't support srcdoc <base> correctly]
-nontraditional-about-srcdoc.html: [timeout, We don't support srcdoc <base> correctly]
+nontraditional-about-srcdoc.html: [skip-times-out, We don't support srcdoc <base> correctly]
 
 ---
 DIR: html/interaction/focus
 
-document-level-focus-apis/document-has-system-focus.html: [fail-slow, window.open() not implemented]
-focus-management/focus-event-view.html: [timeout, iframe srcdoc is not implemented]
+document-level-focus-apis/document-has-system-focus.html:
+  [skip-fails-slowly, window.open() not implemented]
+focus-management/focus-event-view.html: [skip-times-out, iframe srcdoc is not implemented]
 focus-selection.html: [fail, Unknown]
 processing-model/focus-fixup-rule-one-no-dialogs.html:
   "#button1": [fail, ResizeObserver not implemented]
@@ -2501,7 +2534,7 @@ the-autofocus-attribute/no-autofocus-on-changing-input-type.html: [fail, Not imp
 the-autofocus-attribute/queue-non-focusable.html: [fail, Not implemented]
 the-autofocus-attribute/skip-another-top-level-browsing-context.html: [fail, Not implemented]
 the-autofocus-attribute/skip-non-focusable.html: [fail, Not implemented]
-the-autofocus-attribute/spin-by-blocking-style-sheet.html: [fail-slow, Not implemented]
+the-autofocus-attribute/spin-by-blocking-style-sheet.html: [skip-fails-slowly, Not implemented]
 the-autofocus-attribute/supported-elements.html: [fail, Not implemented]
 the-autofocus-attribute/update-the-rendering.html: [fail, Not implemented]
 
@@ -2517,7 +2550,7 @@ other-elements-attributes-and-apis/document-color-03.html:
   [fail, Legacy color attributes not implemented]
 other-elements-attributes-and-apis/document-color-04.html:
   [fail, Legacy color attributes not implemented]
-the-marquee-element-0/marquee-events-historical.html: [timeout, <marquee> is not implemented]
+the-marquee-element-0/marquee-events-historical.html: [skip-times-out, <marquee> is not implemented]
 the-marquee-element-0/marquee-loop.html: [fail, <marquee> is not implemented]
 the-marquee-element-0/marquee-scrollamount.html: [fail, <marquee> is not implemented]
 the-marquee-element-0/marquee-scrolldelay.html: [fail, <marquee> is not implemented]
@@ -2531,9 +2564,9 @@ DIR: html/semantics/disabled-elements
 ---
 DIR: html/semantics/document-metadata/the-base-element
 
-base_multiple.html: [timeout, We don't support navigation via <a target>]
+base_multiple.html: [skip-times-out, We don't support navigation via <a target>]
 base_target_does_not_affect_location_assignment.html:
-  [timeout, We don't support navigation via location]
+  [skip-times-out, We don't support navigation via location]
 
 ---
 DIR: html/semantics/document-metadata/the-link-element
@@ -2589,12 +2622,12 @@ stylesheet-bad-mime-type.html: [fail, Unknown]
 ---
 DIR: html/semantics/document-metadata/the-style-element
 
-no-browsing-context-import.html: [timeout, Imports do not load without a browsing context]
+no-browsing-context-import.html: [skip-times-out, Imports do not load without a browsing context]
 non-parser-created-doc.html: [fail, Unknown]
-style-error-01.html: [timeout, CSS MIME type checking is not implemented]
+style-error-01.html: [skip-times-out, CSS MIME type checking is not implemented]
 style_events.html:
   [
-    timeout,
+    skip-times-out,
     Failed CSS imports fire load instead of error; https://github.com/whatwg/html/issues/968,
   ]
 style_type_change.html: [fail, Spec mismatches tests https://github.com/whatwg/html/issues/3391]
@@ -2608,9 +2641,9 @@ DIR: html/semantics/embedded-content/media-elements
 
 # Keep state, reflection, and setter events, plus the previously enabled currentTime tests.
 "!(*volume*|*ratechange*|*reflect*|*State_initial.html|historical.html|interfaces|mime-types|offsets-into-the-media-resource|playing-the-media-resource)":
-  [fail-slow, Media loading and playback not implemented]
+  [skip-fails-slowly, Media loading and playback not implemented]
 "!(interfaces|mime-types|offsets-into-the-media-resource|playing-the-media-resource)/**":
-  [fail-slow, Media loading and playback not implemented]
+  [skip-fails-slowly, Media loading and playback not implemented]
 event_volumechange.html:
   adding/removing audio muted content attribute will not fire volumechange:
     [fail, The muted content attribute does not update the muted state]
@@ -2630,9 +2663,9 @@ event_volumechange.html:
     [fail, load() does not cancel queued volumechange events]
 historical.html:
   TextTrackCue constructor should not be supported: [fail, Media playback not implemented]
-interfaces/!(HTMLElement)/**: [fail-slow, Media loading and playback not implemented]
+interfaces/!(HTMLElement)/**: [skip-fails-slowly, Media loading and playback not implemented]
 interfaces/HTMLElement/HTMLMediaElement/addTextTrack.html:
-  [fail-slow, Media loading and playback not implemented]
+  [skip-fails-slowly, Media loading and playback not implemented]
 interfaces/HTMLElement/HTMLMediaElement/crossOrigin.html:
   HTMLMediaElement.crossOrigin, content attribute invalid value:
     [fail, Media playback not implemented]
@@ -2642,20 +2675,22 @@ interfaces/HTMLElement/HTMLMediaElement/crossOrigin.html:
     [fail, Media playback not implemented]
 interfaces/HTMLElement/HTMLTrackElement/kind.html: [fail, Media playback not implemented]
 interfaces/HTMLElement/HTMLTrackElement/track.html:
-  [fail-slow, Media loading and playback not implemented]
-offsets-into-the-media-resource/currentTime-move-within-document.html: [fail-slow, Unknown]
-offsets-into-the-media-resource/currentTime.html: [timeout, Loading metadata is not implemented]
+  [skip-fails-slowly, Media loading and playback not implemented]
+offsets-into-the-media-resource/currentTime-move-within-document.html: [skip-fails-slowly, Unknown]
+offsets-into-the-media-resource/currentTime.html:
+  [skip-times-out, Loading metadata is not implemented]
 playing-the-media-resource/!(playbackRate.html):
-  [fail-slow, Media loading and playback not implemented]
+  [skip-fails-slowly, Media loading and playback not implemented]
 
 ---
 DIR: html/semantics/embedded-content/the-canvas-element
 
 2d-getcontext-options.html: [fail-with-canvas, Context options are not converted]
-canvas-descendants-focusability-005.html: [timeout, Requires iframe srcdoc]
-canvas-descendants-focusability-006.html: [timeout, Requires iframe srcdoc]
+canvas-descendants-focusability-005.html: [skip-times-out, Requires iframe srcdoc]
+canvas-descendants-focusability-006.html: [skip-times-out, Requires iframe srcdoc]
 historical.html: [fail, Path2D is not implemented]
 imagedata.html: [fail, ImageData is not implemented]
+security.dataURI.html: [skip-without-canvas]
 security.drawImage.canvas.cross.html: [fail-with-canvas, Canvas tainting is not implemented]
 security.drawImage.canvas.redirect.html: [fail-with-canvas, Canvas tainting is not implemented]
 security.drawImage.image.cross.html: [fail-with-canvas, Canvas tainting is not implemented]
@@ -2667,9 +2702,11 @@ security.pattern.canvas.strokeStyle.cross.html:
   [fail-with-canvas, Canvas tainting is not implemented]
 security.pattern.canvas.strokeStyle.redirect.html:
   [fail-with-canvas, Canvas tainting is not implemented]
+security.pattern.canvas.timing.*.html: [skip-without-canvas]
+security.pattern.create.*.html: [skip-without-canvas]
 security.pattern.cross.cross.html: [fail-with-canvas, Canvas tainting is not implemented]
 security.pattern.cross.redirect.html: [fail-with-canvas, Canvas tainting is not implemented]
-security.pattern.fillStyle.sub.html: [timeout, Requires video loading and OffscreenCanvas]
+security.pattern.fillStyle.sub.html: [skip-times-out, Requires video loading and OffscreenCanvas]
 security.pattern.image.fillStyle.cross.html: [fail-with-canvas, Canvas tainting is not implemented]
 security.pattern.image.fillStyle.redirect.html:
   [fail-with-canvas, Canvas tainting is not implemented]
@@ -2682,151 +2719,162 @@ security.reset.redirect.html: [fail-with-canvas, Canvas tainting is not implemen
 security.resize.cross.html: [fail-with-canvas, Canvas tainting is not implemented]
 security.resize.redirect.html: [fail-with-canvas, Canvas tainting is not implemented]
 toBlob-cross-realm-callback-report-exception.html: [fail-with-canvas, Requires iframe srcdoc]
+toBlob.*.html: [skip-without-canvas]
+toDataURL.*.html: [skip-without-canvas]
 
 ---
 DIR: html/semantics/embedded-content/the-iframe-element
 
 "*srcdoc*":
   [
-    fail-slow,
+    skip-fails-slowly,
     "Iframe sandboxing, cross-origin restrictions, lazy loading, and srcdoc not implemented",
   ]
 content_document_changes_only_after_load_matures.html: [fail, Iframe navigation is incomplete]
 cross-origin-to-whom*:
   [
-    fail-slow,
+    skip-fails-slowly,
     "Iframe sandboxing, cross-origin restrictions, lazy loading, and srcdoc not implemented",
   ]
 cross-site/**:
   [
-    fail-slow,
+    skip-fails-slowly,
     "Iframe sandboxing, cross-origin restrictions, lazy loading, and srcdoc not implemented",
   ]
 document-getters-return-null-for-cross-origin.html:
   [
-    fail-slow,
+    skip-fails-slowly,
     "Iframe sandboxing, cross-origin restrictions, lazy loading, and srcdoc not implemented",
   ]
 iframe-allow*:
   [
-    fail-slow,
+    skip-fails-slowly,
     "Iframe sandboxing, cross-origin restrictions, lazy loading, and srcdoc not implemented",
   ]
 iframe-load-event.html:
   load event of blob URL: [fail, URL.createObjectURL not implemented]
 iframe-loading-lazy*:
   [
-    fail-slow,
+    skip-fails-slowly,
     "Iframe sandboxing, cross-origin restrictions, lazy loading, and srcdoc not implemented",
   ]
-iframe-network-error.sub.html: [timeout, Iframe navigation is incomplete]
+iframe-network-error.sub.html: [skip-times-out, Iframe navigation is incomplete]
 iframe-src-encoding.html: [fail, Iframe URLs always use UTF-8 encoding]
-iframe_javascript_url_01.htm: [timeout, Iframe navigation is incomplete]
+iframe_javascript_url_01.htm: [skip-times-out, Iframe navigation is incomplete]
 iframe_javascript_url_form_submission.html: [fail, Iframe navigation is incomplete]
 iframe_javascript_url_in_src.htm: [fail, Iframe navigation is incomplete]
 iframe_javascript_url_initial_insertion.html: [fail, Iframe navigation is incomplete]
 iframe_javascript_url_loading_lazy.htm: [fail, Iframe navigation is incomplete]
 iframe_javascript_url_not_about_blank.html: [fail, Iframe navigation is incomplete]
 iframe_javascript_url_xhr.html: [fail, Iframe navigation is incomplete]
-iframe_navigate_ancestor-1.sub.html: [timeout, Iframe navigation is incomplete]
+iframe_navigate_ancestor-1.sub.html: [skip-times-out, Iframe navigation is incomplete]
 iframe_navigate_javascript_url.htm:
   location.href = 'javascript:"foo"' should fire a load event:
     [fail, Iframe navigation is incomplete]
 iframe_remove_src.html: [fail, URL.createObjectURL not implemented]
 iframe_sandbox*:
   [
-    fail-slow,
+    skip-fails-slowly,
     "Iframe sandboxing, cross-origin restrictions, lazy loading, and srcdoc not implemented",
   ]
 same-origin-contextual-fragment.html: [fail, Iframe navigation is incomplete]
 sandbox*:
   [
-    fail-slow,
+    skip-fails-slowly,
     "Iframe sandboxing, cross-origin restrictions, lazy loading, and srcdoc not implemented",
   ]
-src-repeated-in-ancestor.html: [timeout, Iframe navigation is incomplete]
+src-repeated-in-ancestor.html: [skip-times-out, Iframe navigation is incomplete]
 
 ---
 DIR: html/semantics/embedded-content/the-img-element
 
-404-response-with-actual-image-data.html:
-  [needs-canvas, image is only fetched when canvas is installed; otherwise it will timeout]
+# Image loading requires canvas.
+404-response-with-actual-image-data.html: [skip-without-canvas]
 Image-constructor.html:
-  [fail-with-canvas, wrong-Realm Function, https://github.com/jsdom/jsdom/issues/2727]
-adoption.html: [timeout, Unknown]
-already-loaded-image-sync-width.html: [fail-slow, Requires a layout engine]
+  "NamedConstructor creates the correct object structure.":
+    [
+      fail,
+      "Image inherits from the wrong realm's Function.prototype, https://github.com/jsdom/jsdom/issues/2727",
+    ]
+adoption.html: [skip-times-out, Unknown]
+already-loaded-image-sync-width.html: [skip-fails-slowly, Requires a layout engine]
 attr-img-fetchpriority.html: [fail, fetchPriority is not implemented]
-available-images-onload.html: [needs-canvas]
-below-viewport-image-loading-lazy-load-event.html: [timeout, Unknown]
+available-images-onload.html: [skip-without-canvas]
+below-viewport-image-loading-lazy-load-event.html: [skip-times-out, Unknown]
 current-pixel-density/**: [fail-with-canvas, Unimplemented]
-currentSrc-blob-cache.html: [fail, (needs-canvas) URL.createObjectURL not implemented]
-data-url.html: [needs-canvas]
-decode/**: [timeout, Unimplemented]
-delay-load-event-detached.html: [needs-canvas]
-delay-load-event-until-move-to-empty-source.html: [needs-canvas]
-delay-load-event.html: [timeout, Unknown]
+currentSrc-blob-cache.html: [fail, URL.createObjectURL not implemented]
+data-url.html: [skip-without-canvas]
+decode/**: [skip-times-out, Unimplemented]
+delay-load-event-detached.html:
+  "load waits for images": [fail-without-canvas]
+delay-load-event.html: [skip-times-out, Unknown]
 dimension-getter-transform.html: [fail-with-canvas, Image dimensions do not use CSS layout]
 disconnected-image-loading-lazy.html: [fail, loading attr not implemented]
-empty-src-no-current-request.html: [fail-slow, Unknown]
-environment-changes/**: [timeout, Unimplemented]
-historical-progress-event.window.html: [needs-canvas]
+empty-src-no-current-request.html: [skip-fails-slowly, Unknown]
+environment-changes/**: [skip-times-out, Unimplemented]
+historical-progress-event.window.html: [skip-without-canvas]
 image-alternate-no-store.window.html: [fail, Unknown]
-image-base-url.html: [timeout, <base> not implemented]
-image-loading-eager.html: [needs-canvas, Image loading requires canvas]
-image-loading-lazy**: [fail-slow, loading attr not implemented]
-img-complete-after-error.html: [needs-canvas, Image loading requires canvas]
-img-complete-invalid-url.html: [timeout, Malformed image URLs do not dispatch error events]
+image-base-url.html: [skip-times-out, <base> not implemented]
+image-loading-eager.html: [skip-without-canvas]
+image-loading-lazy**: [skip-fails-slowly, loading attr not implemented]
+img-complete-after-error.html: [skip-without-canvas]
+img-complete-invalid-url.html: [skip-times-out, Malformed image URLs do not dispatch error events]
 img-picture-ancestor.html: [fail, Unknown; possibly needs media queries?]
-img-src-encoding-parse.html: [needs-canvas, Image loading requires canvas]
-img.complete.html: [timeout, Unknown]
+img-src-encoding-parse.html: [skip-without-canvas]
+img.complete.html: [skip-times-out, Unknown]
 invalid-src.html:
-  [timeout, Resource loader doesn't catch bad URLs at the right point in the process]
-invisible-image.html: [needs-canvas, Image loading requires canvas]
+  [skip-times-out, Resource loader doesn't catch bad URLs at the right point in the process]
+invisible-image.html: [skip-without-canvas]
 list-of-available-images-matching.https.html: [fail, Service worker not implemented]
 move-element-and-scroll.html: [fail, scrollIntoView not implemented]
-natural-size-orientation.html: [timeout, image-orientation CSS property not implemented]
+natural-size-orientation.html: [skip-times-out, image-orientation CSS property not implemented]
 naturalWidth-naturalHeight-width-height.html: [fail, Unknown]
-nonexistent-image.html: [needs-canvas]
+nonexistent-image.html: [skip-without-canvas]
 not-rendered-below-viewport-image-loading-lazy.html:
   [fail, scrollIntoView not implemented, loading attr not implemented]
-not-rendered-dimension-getter.html: [needs-canvas]
+not-rendered-dimension-getter.html: [skip-without-canvas]
 not-rendered-image-loading-lazy.html: [fail-with-canvas, loading attr not implemented]
-null-image-source.html: [timeout, Unknown]
-picture-loading-lazy.html: [fail-slow, scrollIntoView not implemented, loading attr not implemented]
-relevant-mutations-lazy.html: [fail-slow, Unknown]
-relevant-mutations.html: [timeout, Unknown]
-remove-element-and-scroll.html: [timeout, scrollIntoView not implemented]
-reuse-img.html: [needs-canvas, Image loading requires canvas]
-scrolling-below-viewport-image-lazy-loading-in-iframe.html: [timeout, Requires a layout engine]
-sizes/**: [timeout, Unimplemented]
-source-media-outside-doc.html: [fail-slow, Unknown; possibly needs media queries?]
+null-image-source.html: [skip-times-out, Unknown]
+picture-loading-lazy.html:
+  [skip-fails-slowly, scrollIntoView not implemented, loading attr not implemented]
+relevant-mutations-lazy.html: [skip-fails-slowly, Unknown]
+relevant-mutations.html: [skip-times-out, Unknown]
+remove-element-and-scroll.html: [skip-times-out, scrollIntoView not implemented]
+reuse-img.html: [skip-without-canvas]
+scrolling-below-viewport-image-lazy-loading-in-iframe.html:
+  [skip-times-out, Requires a layout engine]
+sizes/**: [skip-times-out, Unimplemented]
+source-media-outside-doc.html: [skip-fails-slowly, Unknown; possibly needs media queries?]
 source-relevant-mutations.html: [fail, Unknown]
-srcset-natural-size-in-dynamic-iframe.html: [timeout, Unknown]
-srcset/**: [timeout, Unimplemented]
-svg-image-subpixel-size-loads.html: [needs-canvas, Image loading requires canvas]
+srcset-natural-size-in-dynamic-iframe.html: [skip-times-out, Unknown]
+srcset/**: [skip-times-out, Unimplemented]
+svg-image-subpixel-size-loads.html: [skip-without-canvas]
 svg-img-density-vs-zoom.html: [fail, Unknown]
 svg-img-zero-height-with-viewbox.html: [fail-with-canvas, Layout not implemented]
-update-media.html: [timeout, Unimplemented]
-update-src-complete.html: [needs-canvas]
+update-media.html: [skip-times-out, Unimplemented]
+update-src-complete.html: [skip-without-canvas]
 update-the-image-data/current-request-microtask-002.html: [fail, Unknown]
 update-the-image-data/current-request-microtask.html: [fail, Unknown]
 update-the-image-data/fail-to-resolve.html:
-  [timeout, Resource loader doesn't catch bad URLs at the right point in the process]
-update-the-image-data/lazy-out-of-band-load.html: [timeout, Unknown]
+  [skip-times-out, Resource loader doesn't catch bad URLs at the right point in the process]
+update-the-image-data/lazy-out-of-band-load.html: [skip-times-out, Unknown]
 update-the-image-data/not-broken-while-load-task-scheduled.html: [fail, Unknown]
 update-the-image-data/src-then-lazy-load.html: [fail-with-canvas, Unknown]
-update-the-source-set.html: [timeout, Unimplemented]
+update-the-source-set.html: [skip-times-out, Unimplemented]
 usemap-casing.html: [fail-with-canvas, Can't seem to handle onload = () => ...]
 width-height-attribute-parsing.html:
-  [timeout, Image dimension parsing is incomplete and invalid sources do not fire error events]
+  [
+    skip-times-out,
+    Image dimension parsing is incomplete and invalid sources do not fire error events,
+  ]
 
 ---
 DIR: html/semantics/forms/attributes-common-to-form-controls
 
-dirname-ltr.html: [timeout, Unknown]
-dirname-only-if-applies.html: [fail-slow, Unknown]
-dirname-rtl-auto.html: [timeout, Unknown]
-dirname-rtl-inherited.html: [timeout, Unknown]
+dirname-ltr.html: [skip-times-out, Unknown]
+dirname-only-if-applies.html: [skip-fails-slowly, Unknown]
+dirname-rtl-auto.html: [skip-times-out, Unknown]
+dirname-rtl-inherited.html: [skip-times-out, Unknown]
 formAction_document_address.html: [fail, Unknown]
 formaction.html: [fail, Unknown]
 
@@ -2863,7 +2911,7 @@ DIR: html/semantics/forms/form-submission-0
 
 # Keep submission checks, events, and FormData handling.
 "!(form-submit-invalid.html|form-submitters.html|submit-event.html|SubmitEvent.window.html|historical.window.html|submission-checks.window.html|newline-normalization.html)":
-  [fail-slow, Form navigation not implemented]
+  [skip-fails-slowly, Form navigation not implemented]
 SubmitEvent.window.html:
   SubmitEvent.submitter remains set after dispatch in a shadow tree:
     [fail, Form submission not implemented]
@@ -2883,7 +2931,7 @@ DIR: html/semantics/forms/resetting-a-form
 ---
 DIR: html/semantics/forms/textfieldselection
 
-select-event.html: [fail-slow, not yet implemented]
+select-event.html: [skip-fails-slowly, not yet implemented]
 selection-start-end-extra.html:
   [
     fail,
@@ -2893,7 +2941,7 @@ selection-start-end-extra.html:
 ---
 DIR: html/semantics/forms/the-button-element
 
-button-activate.html: [fail-slow, iframe onload needs to run after synchronous script]
+button-activate.html: [skip-fails-slowly, iframe onload needs to run after synchronous script]
 button-click-submits-with-commandfor.html:
   "clicking a button (implicit type) should NOT trigger a submit (with command attribute)":
     [fail, Unknown]
@@ -2901,10 +2949,10 @@ button-click-submits-with-commandfor.html:
     [fail, Unknown]
   "clicking a button (implicit type) should NOT trigger a submit (with command and commandfor attribute)":
     [fail, Unknown]
-button-submit-children.html: [fail-slow, We do not support form target yet]
-button-submit-remove-children-jssubmit.html: [fail-slow, We do not support form target yet]
-button-submit-remove-children.html: [fail-slow, We do not support form target yet]
-button-submit-remove-jssubmit.html: [fail-slow, We do not support form target yet]
+button-submit-children.html: [skip-fails-slowly, We do not support form target yet]
+button-submit-remove-children-jssubmit.html: [skip-fails-slowly, We do not support form target yet]
+button-submit-remove-children.html: [skip-fails-slowly, We do not support form target yet]
+button-submit-remove-jssubmit.html: [skip-fails-slowly, We do not support form target yet]
 # WPT correction: https://github.com/web-platform-tests/wpt/pull/65700
 button-type.html:
   "a button in auto state with a command or commandfor attribute should return button type":
@@ -2914,7 +2962,7 @@ button-type.html:
     ]
   "a button in auto state with a select element parent should return button type":
     [fail, Button auto state does not account for command attributes or select parents]
-button-untrusted-key-event.html: [fail-slow, Unknown]
+button-untrusted-key-event.html: [skip-fails-slowly, Unknown]
 
 ---
 DIR: html/semantics/forms/the-datalist-element
@@ -2929,19 +2977,19 @@ fieldset-intrinsic-size.html: [fail, Requires a layout engine]
 ---
 DIR: html/semantics/forms/the-form-element
 
-form-action-submission-with-base-url.html: [timeout, Unknown]
-form-action-submission.html: [timeout, Unknown]
+form-action-submission-with-base-url.html: [skip-times-out, Unknown]
+form-action-submission.html: [skip-times-out, Unknown]
 form-autocomplete.html: [fail, Unknown]
 form-elements-nameditem-01.html: [fail, Unknown]
 form-indexed-element-shadow.html: [fail, Depends on declarative shadow DOM]
 form-nameditem.html: [fail, Unknown]
 form-requestsubmit.html:
-  [timeout, form.elements doesn't include listed elements outside the form element]
+  [skip-times-out, form.elements doesn't include listed elements outside the form element]
 
 ---
 DIR: html/semantics/forms/the-input-element
 
-cloning-steps.html: [fail-slow, Uses JS modules]
+cloning-steps.html: [skip-fails-slowly, Uses JS modules]
 color-attributes.window.html: [fail, Unknown]
 color.html: [fail, Unknown]
 color.window.html: [fail, Unknown]
@@ -2950,19 +2998,20 @@ email.html:
   "When the multiple attribute is set, the user agent must run the value sanitization algorithm":
     [fail, Incorrectly strips inner whitespace]
 files.html: [fail, Needs DataTransfer]
-focus-dynamic-type-change-on-blur.html?*: [timeout, Input type changes do not perform focus fixup]
-focus-dynamic-type-change.html: [fail-slow, Not implemented]
-hidden-charset-case-sensitive.html: [timeout, Unknown]
-image-click-form-data.html: [timeout, Unknown]
-image-width-height.html: [timeout, Image input dimensions and loading are not implemented]
+focus-dynamic-type-change-on-blur.html?*:
+  [skip-times-out, Input type changes do not perform focus fixup]
+focus-dynamic-type-change.html: [skip-fails-slowly, Not implemented]
+hidden-charset-case-sensitive.html: [skip-times-out, Unknown]
+image-click-form-data.html: [skip-times-out, Unknown]
+image-width-height.html: [skip-times-out, Image input dimensions and loading are not implemented]
 input-stepdown-02.html:
   "stepDown() on input with no initial value and positive min value": [fail, Unknown]
-input-submit-remove-jssubmit.html: [fail-slow, We do not support form target yet]
+input-submit-remove-jssubmit.html: [skip-fails-slowly, We do not support form target yet]
 input-type-button.html: [fail, Depends on offsetWidth]
-input-type-change-submit.html: [timeout, Unknown]
+input-type-change-submit.html: [skip-times-out, Unknown]
 input-type-change-value.html: [fail, Unknown]
 input-type-checkbox-switch*.html: [fail, Checkbox switches are not implemented]
-input-untrusted-key-event.html: [fail-slow, Not implemented]
+input-untrusted-key-event.html: [skip-fails-slowly, Not implemented]
 input-valueasnumber.html:
   "valueAsNumber setter on type month (actual valueAsNumber: -1, expected value: 1969-12)":
     [fail, Unknown]
@@ -2972,10 +3021,10 @@ radio-form-owner-reset.html:
   "Disconnecting a subtree reassociates a radio with its ancestor form without joining the ownerless group":
     [fail, Radio groups are not updated correctly when form ownership changes]
 range-2.html: [fail, step attribute not yet implemented]
-range-restore-oninput-onchange-event.https.html: [fail-slow, Not implemented]
+range-restore-oninput-onchange-event.https.html: [skip-fails-slowly, Not implemented]
 range.html: [fail, step attribute and range semantics not yet implemented]
 reset.html: [fail, Reset semantics not yet implemented]
-show-picker-cross-origin-iframe.html: [fail-slow, Not implemented]
+show-picker-cross-origin-iframe.html: [skip-fails-slowly, Not implemented]
 
 ---
 DIR: html/semantics/forms/the-label-element
@@ -2991,7 +3040,7 @@ clicking-noninteractive-unlabelable-content.html:
     [fail, <input type=hidden> has activation behavior]
   'noninteractive unlabelable content <object usemap=""></object> as second child under <label>':
     [fail, <object usemap> treated as interactive content]
-forward-focus-to-associated-element.html: [fail-slow, focus label not implemented correctly]
+forward-focus-to-associated-element.html: [skip-fails-slowly, focus label not implemented correctly]
 label-attributes.sub.html:
   "A div element which contains labelable element is removed.":
     [fail, Retained labels list loses labels in the same detached tree]
@@ -3031,13 +3080,13 @@ select-validity.html: [fail, Unknown]
 select-value.html:
   "option is child of div": [fail, Unknown]
 select-willvalidate-readonly-attribute.html: [fail, Not implemented]
-show-picker-cross-origin-iframe.html: [fail-slow, Unknown]
+show-picker-cross-origin-iframe.html: [skip-fails-slowly, Unknown]
 
 ---
 DIR: html/semantics/forms/the-textarea-element
 
 textarea-placeholder-lineheight.html: [fail, getBoundingClientRect() is not implemented]
-wrap-enumerated-ascii-case-insensitive.html: [timeout, Unknown]
+wrap-enumerated-ascii-case-insensitive.html: [skip-times-out, Unknown]
 
 ---
 DIR: html/semantics/grouping-content
@@ -3050,9 +3099,9 @@ auto-expand-details-element-fragment.html:
 
 ---
 DIR: html/semantics/interactive-elements/the-summary-element
-anchor-with-inline-element.html: [timeout, Unknown]
+anchor-with-inline-element.html: [skip-times-out, Unknown]
 anchor-without-link.html: [fail, Unknown]
-summary-untrusted-key-event.html: [fail-slow, Unknown]
+summary-untrusted-key-event.html: [skip-fails-slowly, Unknown]
 
 ---
 DIR: html/semantics/links
@@ -3061,9 +3110,9 @@ downloading-resources/*: [fail, Depends on fetch]
 following-hyperlinks/activation-behavior.window.html:
   [fail, We don't support navigating to new locations]
 hyperlink-auditing/headers.optional.html: [fail, Depends on fetch]
-links-created-by-a-and-area-elements/anchor-src-encoding.html: [timeout, Unknown]
+links-created-by-a-and-area-elements/anchor-src-encoding.html: [skip-times-out, Unknown]
 links-created-by-a-and-area-elements/htmlanchorelement_noopener.html:
-  [timeout, noopener is not supported]
+  [skip-times-out, noopener is not supported]
 links-created-by-a-and-area-elements/rel-attribute-clearing.html: [fail, Unknown]
 links-created-by-a-and-area-elements/target_blank_implicit_noopener.html:
   [fail, Depends on BroadcastChannel]
@@ -3073,7 +3122,7 @@ links-created-by-a-and-area-elements/target_blank_implicit_noopener_base.html:
 ---
 DIR: html/semantics/popovers
 
-"!(toggleevent-interface.html)": [fail-slow, Popover is not implemented]
+"!(toggleevent-interface.html)": [skip-fails-slowly, Popover is not implemented]
 
 ---
 DIR: html/semantics/scripting-1/the-noscript-element
@@ -3082,18 +3131,18 @@ DIR: html/semantics/scripting-1/the-noscript-element
 DIR: html/semantics/scripting-1/the-script-element
 
 attr-script-fetchpriority.html: [fail, fetchPriority is not implemented]
-css-module/**: [fail-slow, Unimplemented]
-data-url.html: [timeout, Unknown]
+css-module/**: [skip-fails-slowly, Unimplemented]
+data-url.html: [skip-times-out, Unknown]
 execution-timing/040.html: [fail, Unknown]
-execution-timing/078.html: [fail-slow, Unknown]
-execution-timing/083.html: [fail-slow, Unknown]
+execution-timing/078.html: [skip-fails-slowly, Unknown]
+execution-timing/083.html: [skip-fails-slowly, Unknown]
 execution-timing/084.html: [fail, Unknown]
 execution-timing/094.html: [fail, Unknown]
 execution-timing/099.html: [fail, Unknown]
-execution-timing/106-external-module-import.html: [timeout, Modules not implemented]
-execution-timing/106-external-module-noimport.html: [timeout, Modules not implemented]
-execution-timing/106-module-import.html: [timeout, Modules not implemented]
-execution-timing/106-module-noimport.html: [timeout, Modules not implemented]
+execution-timing/106-external-module-import.html: [skip-times-out, Modules not implemented]
+execution-timing/106-external-module-noimport.html: [skip-times-out, Modules not implemented]
+execution-timing/106-module-import.html: [skip-times-out, Modules not implemented]
+execution-timing/106-module-noimport.html: [skip-times-out, Modules not implemented]
 execution-timing/108.html:
   [fail, Frame javascript URLs execute synchronously instead of queuing a navigation task]
 execution-timing/109.html: [fail, Unknown]
@@ -3113,36 +3162,37 @@ execution-timing/144.html: [fail, Unknown]
 execution-timing/145.html: [fail, Unknown]
 execution-timing/146-href.html: [fail, Unknown]
 execution-timing/non-external-no-import.html: [fail, Unknown]
-fetch-src/empty-set-while-connected.html: [timeout, Module scripts are not implemented]
-fetch-src/whitespace-with-base-module.html: [timeout, Module scripts are not implemented]
-import-attributes/**: [fail-slow, Not implemented]
-json-module/**: [fail-slow, Not implemented]
-load-error-events-1.html: [timeout, Unknown]
-load-error-events-2.html: [timeout, Unknown]
-load-error-events-3.html: [timeout, Unknown]
-microtasks/checkpoint-after-window-onerror-module.html: [timeout, Modules not implemented]
-microtasks/checkpoint-after-window-onerror.html: [fail-slow, Unknown]
+fetch-src/empty-set-while-connected.html: [skip-times-out, Module scripts are not implemented]
+fetch-src/whitespace-with-base-module.html: [skip-times-out, Module scripts are not implemented]
+import-attributes/**: [skip-fails-slowly, Not implemented]
+json-module/**: [skip-fails-slowly, Not implemented]
+load-error-events-1.html: [skip-times-out, Unknown]
+load-error-events-2.html: [skip-times-out, Unknown]
+load-error-events-3.html: [skip-times-out, Unknown]
+microtasks/checkpoint-after-window-onerror-module.html: [skip-times-out, Modules not implemented]
+microtasks/checkpoint-after-window-onerror.html: [skip-fails-slowly, Unknown]
 microtasks/checkpoint-after-workerglobalscope-onerror-module.html:
-  [timeout, Workers and modules not implemented]
-microtasks/checkpoint-after-workerglobalscope-onerror.html: [timeout, Workers not implemented]
+  [skip-times-out, Workers and modules not implemented]
+microtasks/checkpoint-after-workerglobalscope-onerror.html:
+  [skip-times-out, Workers not implemented]
 microtasks/evaluation-order-1-*.html: [fail, Workers and modules not implemented]
 microtasks/evaluation-order-2.any.*: [fail, Workers and modules not implemented]
-microtasks/evaluation-order-2.html: [fail-slow, Workers and modules not implemented]
+microtasks/evaluation-order-2.html: [skip-fails-slowly, Workers and modules not implemented]
 microtasks/evaluation-order-3.any.*: [fail, Workers and modules not implemented]
-microtasks/evaluation-order-3.html: [fail-slow, Workers and modules not implemented]
-microtasks/evaluation-order-4.html: [fail-slow, Workers and modules not implemented]
+microtasks/evaluation-order-3.html: [skip-fails-slowly, Workers and modules not implemented]
+microtasks/evaluation-order-4.html: [skip-fails-slowly, Workers and modules not implemented]
 module-script-disabled-scripting.html: [fail, Depends on iframe sandboxing and module scripts]
-module/**: [timeout, Not implemented]
+module/**: [skip-times-out, Not implemented]
 moving-between-documents-during-evaluation.html: [fail, Unknown]
-moving-between-documents/**-classic.html: [fail-slow, Unknown]
-moving-between-documents/**-module.html: [timeout, Modules not implemented]
-moving-between-documents/ordering/*: [fail-slow, Not implemented]
+moving-between-documents/**-classic.html: [skip-fails-slowly, Unknown]
+moving-between-documents/**-module.html: [skip-times-out, Modules not implemented]
+moving-between-documents/ordering/*: [skip-fails-slowly, Not implemented]
 muted-errors.sub.html: [fail, Muted errors not implemented]
-nomodule-**: [timeout, Not implemented]
+nomodule-**: [skip-times-out, Not implemented]
 script-crossorigin-network.sub.html:
   [fail, fix https://github.com/zjffun/jsdom/commits/feature/crossorigin-attr]
 script-crossorigin.html: [fail, Unknown]
-script-not-executed-after-shutdown.html: [fail-slow, Unknown]
+script-not-executed-after-shutdown.html: [skip-fails-slowly, Unknown]
 script-referrerpolicy-idl.html: [fail, Not implemented]
 script-supports.html: [fail, Not implemented]
 script-type-and-language-js-svg.svg:
@@ -3150,11 +3200,11 @@ script-type-and-language-js-svg.svg:
     fail,
     Our script execution timing is off; see discussion in https://github.com/jsdom/jsdom/pull/1406,
   ]
-src-empty-or-invalid-error-event-queued.html: [timeout, Module scripts are not implemented]
+src-empty-or-invalid-error-event-queued.html: [skip-times-out, Module scripts are not implemented]
 svg-script-fragment-parsed-not-executed-on-clone.html:
   "Sanity check: a normally-created SVG <script> runs when inserted":
     [fail, SVG scripts are not implemented]
-text-module/**: [fail-slow, Unknown]
+text-module/**: [skip-fails-slowly, Unknown]
 
 ---
 DIR: html/semantics/scripting-1/the-template-element
@@ -3169,7 +3219,7 @@ DIR: html/semantics/selectors
 pseudo-classes/disabled.html:
   "':disabled' should match elements that are appended to a disabled fieldset dynamically":
     [fail, Unknown]
-pseudo-classes/focus-autofocus.html: [timeout, Autofocus is not implemented]
+pseudo-classes/focus-autofocus.html: [skip-times-out, Autofocus is not implemented]
 pseudo-classes/input-checkbox-switch.window.html: [fail, Checkbox switches are not implemented]
 pseudo-classes/readwrite-readonly.html:
   "The :read-write pseudo-class must match elements that are editing hosts":
@@ -3185,20 +3235,20 @@ DIR: html/semantics/tabular-data
 processing-model-1/col-span-limits.html: [fail, depends on a working offsetWidth]
 processing-model-1/rowspan-0-quirks.html: [fail, Unknown]
 processing-model-1/rowspan-0.html: [fail, Unknown]
-the-table-element/caption-methods.html: [timeout, needs HTMLIframeElement#srcdoc]
+the-table-element/caption-methods.html: [skip-times-out, needs HTMLIframeElement#srcdoc]
 
 ---
 DIR: html/semantics/text-level-semantics
 
 the-a-element/a-download-click.html: [fail, needs URL.createObjectURL]
-the-a-element/a-type.historical.html: [fail-slow, Unknown]
+the-a-element/a-type.historical.html: [skip-fails-slowly, Unknown]
 
 ---
 DIR: html/syntax
 
 charset/inheritance-bogus-meta.html: [fail, Unknown]
 charset/with-inheritance.html: [fail, Unknown]
-charset/without-inheritance.html: [fail-slow, Unknown]
+charset/without-inheritance.html: [skip-fails-slowly, Unknown]
 charset/xhr.html: [fail, Unknown]
 parsing-html-fragments/fragment-parse-form-in-template-001.html:
   [fail, Fragment parsing inherits the form element pointer through a template]
@@ -3209,7 +3259,7 @@ parsing-html-fragments/fragment-parse-form-owner-001.html:
     [fail, Parser form pointers are not used to associate form controls]
 parsing-html-fragments/the-input-byte-stream-!(003|004).html: [fail, Layout not implemented]
 parsing-html-fragments/the-input-byte-stream-00[34].html:
-  [timeout, External scripts are incorrectly decoded using the document UTF-16 encoding]
+  [skip-times-out, External scripts are incorrectly decoded using the document UTF-16 encoding]
 parsing/DOMContentLoaded-defer.html: [fail, Script execution timing]
 parsing/adoption-agency-reparenting-cycle.html: [fail, srcdoc not implemented]
 parsing/adoption-agency-reparenting-document-target.html: [fail, srcdoc not implemented]
@@ -3234,7 +3284,7 @@ parsing/foster-parenting-moved-table.window.html:
     [fail, Scripts do not execute while parsing]
   "Table removed from the tree: the second foster-parented element follows it":
     [fail, Scripts do not execute while parsing]
-parsing/html5lib*: [timeout, Test runner requires fetch; URL variants also require blob URLs]
+parsing/html5lib*: [skip-times-out, Test runner requires fetch; URL variants also require blob URLs]
 parsing/inhead-noscript-head.html: [fail, Unknown iframe issue]
 parsing/insert-into-nonempty-document.html:
   [fail, document.write finishes parsing instead of leaving the parser open]
@@ -3264,23 +3314,23 @@ base64.any.html: [fail, Depends on fetch]
 ---
 DIR: html/webappapis/dynamic-markup-insertion/closing-the-input-stream
 
-document-close-with-pending-script.html: [timeout, Depends on srcdoc]
+document-close-with-pending-script.html: [skip-times-out, Depends on srcdoc]
 load-event-after-location-set-during-write.window.html:
   [fail, Depends on URL.createObjectURL and navigation]
 
 ---
 DIR: html/webappapis/dynamic-markup-insertion/document-write
 
-047.html: [timeout, Depends on window.open]
-module-delayed.html: [timeout, Module scripts are not implemented]
-module-dynamic-import.html: [timeout, Module scripts are not implemented]
-module-static-import-delayed.html: [timeout, Module scripts are not implemented]
+047.html: [skip-times-out, Depends on window.open]
+module-delayed.html: [skip-times-out, Module scripts are not implemented]
+module-dynamic-import.html: [skip-times-out, Module scripts are not implemented]
+module-static-import-delayed.html: [skip-times-out, Module scripts are not implemented]
 module-static-import.html: [fail, Module scripts are not implemented]
-module-tla-delayed.html: [timeout, Module scripts are not implemented]
-module-tla-immediate-promise.html: [timeout, Module scripts are not implemented]
-module-tla-import.html: [timeout, Module scripts are not implemented]
-mutation-observer.html: [timeout, Missing parser microtask checkpoints and module scripts]
-write-active-document.html: [timeout, Depends on navigation]
+module-tla-delayed.html: [skip-times-out, Module scripts are not implemented]
+module-tla-immediate-promise.html: [skip-times-out, Module scripts are not implemented]
+module-tla-import.html: [skip-times-out, Module scripts are not implemented]
+mutation-observer.html: [skip-times-out, Missing parser microtask checkpoints and module scripts]
+write-active-document.html: [skip-times-out, Depends on navigation]
 
 ---
 DIR: html/webappapis/dynamic-markup-insertion/document-writeln
@@ -3288,32 +3338,34 @@ DIR: html/webappapis/dynamic-markup-insertion/document-writeln
 ---
 DIR: html/webappapis/dynamic-markup-insertion/opening-the-input-stream
 
-abort-refresh-immediate.window.html: [fail-slow, Depends on fetch and refresh navigation]
-abort-refresh-multisecond-header.window.html: [fail-slow, Depends on fetch]
-abort-refresh-multisecond-meta.window.html: [fail-slow, Depends on fetch]
-abort-while-navigating.window.html: [fail-slow, Depends on fetch and navigation]
-abort.sub.window.html: [fail-slow, Depends on fetch]
+abort-refresh-immediate.window.html: [skip-fails-slowly, Depends on fetch and refresh navigation]
+abort-refresh-multisecond-header.window.html: [skip-fails-slowly, Depends on fetch]
+abort-refresh-multisecond-meta.window.html: [skip-fails-slowly, Depends on fetch]
+abort-while-navigating.window.html: [skip-fails-slowly, Depends on fetch and navigation]
+abort.sub.window.html: [skip-fails-slowly, Depends on fetch]
 bailout-exception-vs-return-origin.sub.window.html:
-  [fail-slow, document.open does not check the entry document's origin]
-bailout-exception-vs-return-xml.window.html: [timeout, Navigation does not fire unload events]
+  [skip-fails-slowly, document.open does not check the entry document's origin]
+bailout-exception-vs-return-xml.window.html:
+  [skip-times-out, Navigation does not fire unload events]
 bailout-side-effects-ignore-opens-during-unload.window.html:
-  [timeout, Navigation does not fire unload events]
+  [skip-times-out, Navigation does not fire unload events]
 bailout-side-effects-same-origin-domain.sub.window.html:
   [fail, document.open does not check the entry document's origin]
 bailout-side-effects-synchronous-script.window.html:
   [fail, document.open does not check the parser's script nesting level]
-crbug-583445-regression.window.html: [timeout, Depends on the fetch-based dispatcher and navigation]
+crbug-583445-regression.window.html:
+  [skip-times-out, Depends on the fetch-based dispatcher and navigation]
 document-open-cancels-javascript-url-navigation.html:
   [fail, document.open does not cancel pending JavaScript URL navigation]
 document.open-02.html: [fail, The three-argument document.open overload is not implemented]
-history.window.html: [timeout, Depends on navigation]
-ignore-opens-during-unload.window.html: [timeout, Navigation does not fire unload events]
-location-set-and-document-open.html: [timeout, Depends on navigation]
+history.window.html: [skip-times-out, Depends on navigation]
+ignore-opens-during-unload.window.html: [skip-times-out, Navigation does not fire unload events]
+location-set-and-document-open.html: [skip-times-out, Depends on navigation]
 origin-check-in-document-open-same-origin-domain.sub.html:
   [fail, document.open does not check the entry document's origin]
 quirks.window.html: [fail, document.open does not reset the document's mode]
 reload.window.html: [fail, Depends on navigation]
-tasks.window.html: [timeout, Depends on MessageChannel and unhandledrejection]
+tasks.window.html: [skip-times-out, Depends on MessageChannel and unhandledrejection]
 url-entry-document-sync-call.window.html:
   [fail, document.open does not copy the entry document's URL]
 url-entry-document.window.html: [fail, document.open does not copy the entry document's URL]
@@ -3328,7 +3380,7 @@ DIR: html/webappapis/microtask-queuing
 
 queue-microtask-cross-realm-callback-report-exception.html:
   [fail, No relevant realm support for callbacks in webidl2js]
-queue-microtask.window.html: [fail-slow, Unknown interaction with Mutation Observers]
+queue-microtask.window.html: [skip-fails-slowly, Unknown interaction with Mutation Observers]
 
 ---
 DIR: html/webappapis/scripting
@@ -3342,10 +3394,10 @@ event-loops/microtask_before_prepare_the_script_element-01.html: [fail, Unknown]
 event-loops/microtask_before_prepare_the_script_element-02.xhtml: [fail, Unknown]
 event-loops/new-scroll-event-dispatched-at-next-updating-rendering-time.html: [fail, Unknown]
 event-loops/opaque-origin-same-agent.window.html:
-  [timeout, iframe srcdoc and sandboxing are not implemented]
+  [skip-times-out, iframe srcdoc and sandboxing are not implemented]
 event-loops/raf-from-animation-event-serviced-in-same-rendering-update.html:
   [fail, CSS animations are not implemented]
-event-loops/update-the-rendering-resize-autofocus.html: [fail-slow, Unknown]
+event-loops/update-the-rendering-resize-autofocus.html: [skip-fails-slowly, Unknown]
 event-loops/worker_microtask_after_raf.html: [fail, Workers are not implemented]
 events/compile-event-handler-lexical-scopes-form-owner.html:
   "<img> has a form owner": [fail, Image element form association is not implemented]
@@ -3353,7 +3405,7 @@ events/compile-event-handler-lexical-scopes-form-owner.html:
     [fail, Custom element form association is not implemented]
 events/compile-event-handler-lexical-scopes.html:
   [fail, document.domain and formEl.encoding is not implemented]
-events/compile-event-handler-settings-objects.html: [timeout, Unknown]
+events/compile-event-handler-settings-objects.html: [skip-times-out, Unknown]
 events/event-handler-all-global-events.html: [fail, Depends on fetch]
 events/event-handler-attributes-body-alt.html: [fail, Depends on fetch]
 events/event-handler-attributes-body-window.html: [fail, Depends on fetch]
@@ -3365,7 +3417,7 @@ events/event-handler-attributes-windowless-body.html: [fail, Depends on fetch]
 events/event-handler-idl-attribute-realm.window.html: [fail, Unknown]
 events/event-handler-processing-algorithm-error/document-synthetic-errorevent.html:
   [fail, ErrorEvent.error can't be set to undefined]
-events/event-handler-processing-algorithm-error/script-element.html: [timeout, Unknown]
+events/event-handler-processing-algorithm-error/script-element.html: [skip-times-out, Unknown]
 events/event-handler-processing-algorithm-error/synthetic-errorevent-click.html:
   [fail, Needs Worker implementation]
 events/event-handler-processing-algorithm-error/worker.html: [fail, Needs Worker implementation]
@@ -3409,15 +3461,15 @@ processing-model-2/integration-with-the-javascript-agent-formalism/atomics-wait-
 processing-model-2/integration-with-the-javascript-agent-formalism/requires-failure.https.any.html:
   [fail, Script execution and error reporting differ from the browser]
 processing-model-2/integration-with-the-javascript-job-queue/promise-job-entry-different-function-realm.html:
-  [timeout, window.open not implemented]
+  [skip-times-out, window.open not implemented]
 processing-model-2/integration-with-the-javascript-job-queue/promise-job-entry.html:
-  [timeout, window.open not implemented]
+  [skip-times-out, window.open not implemented]
 processing-model-2/integration-with-the-javascript-job-queue/promise-job-incumbent.html:
-  [timeout, postMessage source not implemented]
+  [skip-times-out, postMessage source not implemented]
 processing-model-2/runtime-error-cross-origin.html:
   [fail, Script execution and error reporting differ from the browser]
 "processing-model-2/unhandled-promise-rejections/**/!(promise-rejection-event-constructor.html)":
-  [fail-slow, Not implemented]
+  [skip-fails-slowly, Not implemented]
 processing-model-2/window-onerror-parse-error.html:
   correct url passed to window.onerror:
     [fail, Script execution and error reporting differ from the browser]
@@ -3448,34 +3500,36 @@ setinterval-cross-realm-callback-report-exception.html:
   [fail, No relevant realm support for callbacks in webidl2js]
 settimeout-cross-realm-callback-report-exception.html:
   [fail, No relevant realm support for callbacks in webidl2js]
-timer-nesting-not-inherited-in-microtask.html: [flaky]
+timer-nesting-not-inherited-in-microtask.html: [skip-flaky]
 zero-settimeout.any.html: [fail, Node.js timers clamp zero delays to one millisecond]
 
 ---
 DIR: mediacapture-record
 
-"**/!(BlobEvent-constructor.html)": [fail-slow, Not implemented]
+"**/!(BlobEvent-constructor.html)": [skip-fails-slowly, Not implemented]
 
 ---
 DIR: orientation-event/motion
 
-"**/!(create-event.https.html|optional-event-properties.https.html)": [fail-slow, Not implemented]
+"**/!(create-event.https.html|optional-event-properties.https.html)":
+  [skip-fails-slowly, Not implemented]
 
 ---
 DIR: orientation-event/orientation
 
-"**/!(create-event.https.html|optional-event-properties.https.html)": [fail-slow, Not implemented]
+"**/!(create-event.https.html|optional-event-properties.https.html)":
+  [skip-fails-slowly, Not implemented]
 
 ---
 DIR: pointerevents
 
 "**/!(pointerevent_constructor.https.html|pointerevent_on_event_handlers.html)":
-  [fail-slow, Not implemented]
+  [skip-fails-slowly, Not implemented]
 
 ---
 DIR: pointerlock
 
-"**/!(constructor.html)": [fail-slow, Not implemented]
+"**/!(constructor.html)": [skip-fails-slowly, Not implemented]
 
 ---
 DIR: selection
@@ -3506,11 +3560,11 @@ script-and-style-elements.html: [
 selection-content-visibility-hidden.html: [fail, Unknown]
 selection-modify-across-*.html?*: [fail, Selection modification is not implemented]
 selection-modify-extend-word-generated-content.html: [fail, Unknown]
-selection-nested-video.html: [fail-slow, Unknown]
+selection-nested-video.html: [skip-fails-slowly, Unknown]
 shadow-dom/cross-shadow-boundary-extend.html: [fail, Declarative shadow DOM not implemented]
 shadow-dom/selection-at-nodes-not-part-of-flattened-tree.html: [fail, Unknown]
-textcontrols/onselectionchange-content-attribute.html: [fail-slow, Unknown]
-textcontrols/selectionchange-bubble.html: [timeout, Unknown]
+textcontrols/onselectionchange-content-attribute.html: [skip-fails-slowly, Unknown]
+textcontrols/selectionchange-bubble.html: [skip-times-out, Unknown]
 textcontrols/selectionchange-on-shadow-dom.html: [fail, Unknown]
 textcontrols/selectionchange.html:
   [fail, selectionchange events are not dispatched on text controls]
@@ -3523,9 +3577,9 @@ DocumentOrShadowRoot-prototype-elementFromPoint.html: [fail, offsetTop not imple
 HighlightRegistry-highlightsFromPoint.html: [fail, Not implemented]
 MouseEvent-prototype-offsetX-offsetY.html: [fail, offsetTop not implemented]
 declarative/declarative-after-attachshadow.html: [fail, Not implemented]
-declarative/declarative-shadow-dom-*.html: [fail-slow, Not implemented]
+declarative/declarative-shadow-dom-*.html: [skip-fails-slowly, Not implemented]
 declarative/gethtml-ordering.html: [fail, Not implemented]
-declarative/gethtml.html: [fail-slow, Not implemented]
+declarative/gethtml.html: [skip-fails-slowly, Not implemented]
 declarative/innerhtml-before-closing-tag.html: [fail, Not implemented]
 declarative/innerhtml-on-ordinary-template.html: [fail, Not implemented]
 declarative/move-template-before-closing-tag.html: [fail, Not implemented]
@@ -3533,7 +3587,7 @@ declarative/script-access.html: [fail, Not implemented]
 focus-within-shadow.html: [fail, Unknown]
 focus/ShadowRoot-delegatesFocus.html: [fail, DelegatesFocus is not implemented]
 focus/delegatesFocus-tabindex-change.html: [fail, DelegatesFocus is not implemented]
-focus/focus-pseudo-matches-on-shadow-host.html: [timeout, Seems to depend on autofocus]
+focus/focus-pseudo-matches-on-shadow-host.html: [skip-times-out, Seems to depend on autofocus]
 form-control-form-attribute.html: [fail, Form association doesn't respect the spec]
 imperative-slot-**.html: [fail, Imperative slot API is not implemented]
 leaktests/html-collection.html: [fail, Document.all is not implemented]
@@ -3546,16 +3600,16 @@ scroll-to-the-fragment-in-shadow-tree.html: [fail, Requires a layout engine]
 shadow-root-clonable.html: [fail, Unknown]
 slotchange-customelements.html:
   [fail, Missing parser microtask checkpoints before slotchange assertions]
-slotchange.html: [fail-slow, Unknown]
+slotchange.html: [skip-fails-slowly, Unknown]
 untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-methods/test-004.html:
   [fail, https://github.com/w3c/selection-api/issues/114]
 untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-methods/test-006.html:
   [fail, DocumentOrShadowRoot.elementFromPoint() is not implemented. Needs layout engine]
 untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-methods/test-007.html:
   [fail, DocumentOrShadowRoot.elementFromPoint() is not implemented. Needs layout engine]
-untriaged/events/event-dispatch/test-003.html: [timeout, Iframe related timeout issue]
+untriaged/events/event-dispatch/test-003.html: [skip-times-out, Iframe related timeout issue]
 untriaged/html-elements-in-shadow-trees/html-forms/test-003.html:
-  [timeout, HTMLFormElement.submit is not implemented]
+  [skip-times-out, HTMLFormElement.submit is not implemented]
 untriaged/html-elements-in-shadow-trees/inert-html-elements/test-001.html: [fail, Unknown]
 untriaged/shadow-trees/upper-boundary-encapsulation/dom-tree-accessors-001.html:
   [fail, Document.all is not implemented]
@@ -3570,23 +3624,23 @@ untriaged/user-interaction/ranges-and-selections/test-002.html:
 ---
 DIR: svg/painting
 
-"**/!(paint-stroke.html)": [fail-slow, SVG rendering not implemented]
+"**/!(paint-stroke.html)": [skip-fails-slowly, SVG rendering not implemented]
 
 ---
 DIR: svg/struct/scripted
 
-"*.svg": [timeout, SVG WPT scripts do not run]
+"*.svg": [skip-times-out, SVG WPT scripts do not run]
 SVGSVGElement-currentTranslate.html: [fail, SVG interfaces and layout are incomplete]
 currentScale-outermost.html: [fail, SVG interfaces and layout are incomplete]
 switch_reentrant_removal.html: [fail, SVG getBBox() is not implemented]
-use-external-reload-in-iframe.html: [timeout, SVG interfaces and layout are incomplete]
+use-external-reload-in-iframe.html: [skip-times-out, SVG interfaces and layout are incomplete]
 use-script-not-executed.html:
   [fail, SVG use cloning and declarative shadow roots are not implemented]
 
 ---
 DIR: svg/types
 
-"**/*.svg": [timeout, We do not yet support running SVG WPTs]
+"**/*.svg": [skip-times-out, We do not yet support running SVG WPTs]
 SVGElement.ownerSVGElement-01.html: [fail, Unknown]
 SameObject-identity.html: [fail, Not implemented]
 scripted/SVGAngle-valueAsString.html: [fail, SVGAngle is not implemented]
@@ -3723,7 +3777,7 @@ current-realm.html:
     fail,
     "Cross-realm factory results are incomplete; Fetch, FontFace and iframe srcdoc are not implemented",
   ]
-ecmascript-binding/allow-resizable.html: [timeout, "Module scripts are not implemented"]
+ecmascript-binding/allow-resizable.html: [skip-times-out, "Module scripts are not implemented"]
 ecmascript-binding/allow-shared.https.html:
   [fail, "ImageDecoder and MIDIMessageEvent are not implemented"]
 ecmascript-binding/constructors.html:
@@ -3800,58 +3854,58 @@ idlharness.any.html: [fail, "fetch is not implemented"]
 ---
 DIR: webmessaging
 
-Channel_postMessage_Blob.any.html: [timeout, MessageChannel not implemented]
+Channel_postMessage_Blob.any.html: [skip-times-out, MessageChannel not implemented]
 Channel_postMessage_DataCloneErr.any.html: [fail, MessageChannel not implemented]
-Channel_postMessage_clone_port.any.html: [timeout, MessageChannel not implemented]
+Channel_postMessage_clone_port.any.html: [skip-times-out, MessageChannel not implemented]
 Channel_postMessage_clone_port_error.any.html: [fail, MessageChannel not implemented]
-Channel_postMessage_event_properties.any.html: [timeout, MessageChannel not implemented]
-Channel_postMessage_ports_readonly_array.any.html: [timeout, MessageChannel not implemented]
-Channel_postMessage_target_source.any.html: [timeout, MessageChannel not implemented]
+Channel_postMessage_event_properties.any.html: [skip-times-out, MessageChannel not implemented]
+Channel_postMessage_ports_readonly_array.any.html: [skip-times-out, MessageChannel not implemented]
+Channel_postMessage_target_source.any.html: [skip-times-out, MessageChannel not implemented]
 Channel_postMessage_transfer_target_port.any.html: [fail, MessageChannel is not implemented]
 Channel_postMessage_transfer_xsite_incoming_messages.window.html:
   [fail, MessageChannel not implemented]
 Channel_postMessage_with_transfer_*.any.html: [fail, MessageChannel not implemented]
 MessageEvent-trusted.any.html: [fail, BroadcastChannel not implemented]
 MessageEvent_onmessage_postMessage_infinite_loop.html: [fail, Cross-document postMessage]
-MessageEvent_properties.htm: [fail-slow, Cross-document postMessage]
+MessageEvent_properties.htm: [skip-fails-slowly, Cross-document postMessage]
 MessagePort_initial_disabled.any.html: [fail, MessageChannel not implemented]
 MessagePort_onmessage_start.any.html: [fail, MessageChannel not implemented]
-Transferred_objects_unusable.sub.htm: [fail-slow, Cross-document postMessage]
+Transferred_objects_unusable.sub.htm: [skip-fails-slowly, Cross-document postMessage]
 broadcastchannel/basics.any.html: [fail, BroadcastChannel not implemented]
 broadcastchannel/blobs.html: [fail, BroadcastChannel not implemented]
 broadcastchannel/cross-origin.html: [fail, BroadcastChannel not implemented]
 broadcastchannel/detached-iframe.html: [fail, BroadcastChannel not implemented]
 broadcastchannel/interface.any.html: [fail, BroadcastChannel not implemented]
 broadcastchannel/messageerror-listener-gc.html: [fail, SharedWorker is not implemented]
-broadcastchannel/opaque-origin.html: [timeout, BroadcastChannel not implemented]
+broadcastchannel/opaque-origin.html: [skip-times-out, BroadcastChannel not implemented]
 broadcastchannel/ordering.html: [fail, BroadcastChannel not implemented]
-broadcastchannel/origin.window.html: [timeout, BroadcastChannel not implemented]
+broadcastchannel/origin.window.html: [skip-times-out, BroadcastChannel not implemented]
 broadcastchannel/sandbox.html: [fail, BroadcastChannel not implemented]
 broadcastchannel/service-worker.https.html: [fail, BroadcastChannel not implemented]
 broadcastchannel/workers.html: [fail, BroadcastChannel not implemented]
-event.data.sub.htm: [timeout, Cross-document postMessage]
-"event.{origin,ports,source}*": [fail-slow, Cross-document postMessage]
+event.data.sub.htm: [skip-times-out, Cross-document postMessage]
+"event.{origin,ports,source}*": [skip-fails-slowly, Cross-document postMessage]
 message-channels/*.any.html: [fail, MessageChannel not implemented]
 message-channels/cross-document.html: [fail, MessageChannel not implemented]
 message-channels/detached-iframe.window.html: [fail, MessageChannel not implemented]
 message-channels/messageerror-listener-gc.html: [fail, SharedWorker is not implemented]
 multi-globals/**: [fail, MessageChannel/BroadcastChannel not implemented]
-postMessage-to-target-not-fully-active-on-reload.html: [timeout, Unknown]
-postMessage_ArrayBuffer.sub.htm: [fail-slow, Cross-document postMessage]
-postMessage_CryptoKey_insecure.sub.html: [timeout, Cross-document postMessage]
-postMessage_Date.sub.htm: [fail-slow, Cross-document postMessage]
+postMessage-to-target-not-fully-active-on-reload.html: [skip-times-out, Unknown]
+postMessage_ArrayBuffer.sub.htm: [skip-fails-slowly, Cross-document postMessage]
+postMessage_CryptoKey_insecure.sub.html: [skip-times-out, Cross-document postMessage]
+postMessage_Date.sub.htm: [skip-fails-slowly, Cross-document postMessage]
 postMessage_Document.htm: [fail, Cross-document postMessage]
 postMessage_Function.htm: [fail, Cross-document postMessage]
-postMessage_MessagePorts_sorigin.htm: [fail-slow, Cross-document postMessage]
-postMessage_MessagePorts_xorigin.sub.htm: [fail-slow, Cross-document postMessage]
+postMessage_MessagePorts_sorigin.htm: [skip-fails-slowly, Cross-document postMessage]
+postMessage_MessagePorts_xorigin.sub.htm: [skip-fails-slowly, Cross-document postMessage]
 postMessage_MessagePorts_xsite.sub.window.html: [fail, Cross-document postMessage]
-postMessage_arrays.sub.htm: [fail-slow, Cross-document postMessage]
-postMessage_asterisk_xorigin.sub.htm: [timeout, Cross-document postMessage]
+postMessage_arrays.sub.htm: [skip-fails-slowly, Cross-document postMessage]
+postMessage_asterisk_xorigin.sub.htm: [skip-times-out, Cross-document postMessage]
 postMessage_cross_domain_image_transfer_2d.sub.htm: [fail, Cross-document postMessage]
 postMessage_dup_transfer_objects.htm: [fail, Cross-document postMessage]
-postMessage_objects.sub.htm: [fail-slow, Cross-document postMessage]
-postMessage_origin_mismatch*: [fail-slow, Cross-document postMessage]
-postMessage_solidus_*: [fail-slow, Cross-document postMessage]
+postMessage_objects.sub.htm: [skip-fails-slowly, Cross-document postMessage]
+postMessage_origin_mismatch*: [skip-fails-slowly, Cross-document postMessage]
+postMessage_solidus_*: [skip-fails-slowly, Cross-document postMessage]
 with-options/host-specific-origin.html: [fail, Cross-document postMessage]
 with-options/message-channel-transferable.html: [fail, MessageChannel not implemented]
 with-options/no-target-origin.html: [fail, Cross-document postMessage]
@@ -3861,80 +3915,81 @@ with-options/slash-origin.html: [fail, Cross-document postMessage]
 with-options/undefined-transferable.html: [fail, Cross-document postMessage]
 with-options/unknown-parameter.html: [fail, Cross-document postMessage]
 with-ports/002.html: [fail, Cross-document postMessage]
-with-ports/004.html: [timeout, Cross-document postMessage]
-with-ports/011.html: [needs-canvas]
+with-ports/004.html: [skip-times-out, Cross-document postMessage]
+with-ports/011.html: [skip-without-canvas]
 with-ports/014.html: [fail, Cross-document postMessage]
 with-ports/023.html: [fail, Cross-document postMessage]
 "with-ports/{016..021}.html": [fail, Cross-document postMessage]
 "with-ports/{025..027}.html": [fail, Cross-document postMessage]
 without-ports/002.html: [fail, Cross-document postMessage]
-without-ports/004.html: [timeout, Cross-document postMessage]
-without-ports/011.html: [needs-canvas]
+without-ports/004.html: [skip-times-out, Cross-document postMessage]
+without-ports/011.html: [skip-without-canvas]
 without-ports/014.html: [fail, Cross-document postMessage]
-without-ports/028.html: [needs-canvas]
+without-ports/028.html: [skip-without-canvas]
 "without-ports/{016..021}.html": [fail, Cross-document postMessage]
 "without-ports/{023..026}.html": [fail, Cross-document postMessage]
 
 ---
 DIR: websockets
 
-"**/**?wpt_flags=h2": [fail-slow, HTTP/2 web sockets not implemented]
-"**/**?wpt_flags=websocket-h3": [fail-slow, HTTP/3 web sockets not implemented]
-Create-blocked-port.any.html: [fail-slow, Requires a proxy auto-configuration script]
+"**/**?wpt_flags=h2": [skip-fails-slowly, HTTP/2 web sockets not implemented]
+"**/**?wpt_flags=websocket-h3": [skip-fails-slowly, HTTP/3 web sockets not implemented]
+Create-blocked-port.any.html: [skip-fails-slowly, Requires a proxy auto-configuration script]
 Create-http-urls.any.html: [fail, Unknown]
 Create-non-absolute-url.any.html: [fail, Unknown]
 Create-on-worker-shutdown.any.html: [fail, Needs Worker implementation]
 Create-url-with-windows-1252-encoding.html: [fail, Unknown]
 Send-binary-arraybufferview-float16.any.html?default: [fail-node:<24, Float16Array not implemented]
 Send-binary-arraybufferview-float16.any.html?wss: [fail-node:<24, Float16Array not implemented]
-back-forward-cache-with-closed-websocket-connection.window.html: [timeout, Unknown]
+back-forward-cache-with-closed-websocket-connection.window.html: [skip-times-out, Unknown]
 back-forward-cache-with-open-websocket-connection-and-close-it-in-pagehide.window.html:
-  [timeout, Unknown]
-back-forward-cache-with-open-websocket-connection.window.html: [timeout, Unknown]
+  [skip-times-out, Unknown]
+back-forward-cache-with-open-websocket-connection.window.html: [skip-times-out, Unknown]
 constructor/014.html?default: [fail, "https://github.com/nodejs/undici/issues/4743"]
 constructor/014.html?wss: [fail, "https://github.com/nodejs/undici/issues/4743"]
 constructor/option-bag.any.html?*: [fail, WebSocket options dictionaries not implemented]
 constructor/target-address-space.any.html?*: [fail, WebSocket options dictionaries not implemented]
 constructor/third-param-ignored.any.html?*:
-  [flaky, Intermittent error event when closing a connection opened without a subprotocol]
+  [skip-flaky, Intermittent error event when closing a connection opened without a subprotocol]
 cookies/007.html?wss&wpt_flags=https:
   [fail, sync XHR to self-signed https server fails cert validation in the worker]
 cookies/third-party-cookie-accepted.https.html:
   [fail, "https://github.com/salesforce/tough-cookie/issues/80"]
 idlharness.any.html: [fail, Depends on fetch]
-keeping-connection-open/001.html?default: [pass-slow]
-keeping-connection-open/001.html?wss: [pass-slow]
+keeping-connection-open/001.html?default: [skip-passes-slowly]
+keeping-connection-open/001.html?wss: [skip-passes-slowly]
 mixed-content.https.any.html: [fail, Unknown]
 multi-globals/url-parsing/url-parsing.html: [fail, Unknown]
 opening-handshake/005.html?default:
   [
-    timeout,
+    skip-times-out,
     Undici does not echo the close reason expected by the server; https://github.com/whatwg/websockets/issues/80,
   ]
 opening-handshake/005.html?wss:
   [
-    timeout,
+    skip-times-out,
     Undici does not echo the close reason expected by the server; https://github.com/whatwg/websockets/issues/80,
   ]
 opening-handshake/received-301-code.html: [fail, Unknown]
-remove-own-iframe-during-onerror.window.html?default: [timeout, iframe.srcdoc not implemented]
-remove-own-iframe-during-onerror.window.html?wss: [timeout, iframe.srcdoc not implemented]
-unload-a-document/*: [timeout, Requires window.open]
+remove-own-iframe-during-onerror.window.html?default:
+  [skip-times-out, iframe.srcdoc not implemented]
+remove-own-iframe-during-onerror.window.html?wss: [skip-times-out, iframe.srcdoc not implemented]
+unload-a-document/*: [skip-times-out, Requires window.open]
 
 ---
 DIR: webstorage
 
-event_local_window_open_oldvalue.html: [timeout, Unknown]
+event_local_window_open_oldvalue.html: [skip-times-out, Unknown]
 event_no_duplicates.html: [fail, Unknown]
-event_session_window_open_scope.html: [timeout, Unknown]
-localstorage-about-blank-3P-iframe-opens-3P-window.partitioned.html: [fail-slow, Unknown]
-localstorage-basic-partitioned.sub.html: [fail-slow, Unknown]
-localstorage-cross-origin-iframe.https.window.html: [fail-slow, Unknown]
-localstorage-share-data-unrelated-origins.html: [timeout, Unknown]
-sessionStorage-basic-partitioned.sub.html: [fail-slow, Unknown]
-storage_local_window_open.window.html: [timeout, Depends on window.open()]
+event_session_window_open_scope.html: [skip-times-out, Unknown]
+localstorage-about-blank-3P-iframe-opens-3P-window.partitioned.html: [skip-fails-slowly, Unknown]
+localstorage-basic-partitioned.sub.html: [skip-fails-slowly, Unknown]
+localstorage-cross-origin-iframe.https.window.html: [skip-fails-slowly, Unknown]
+localstorage-share-data-unrelated-origins.html: [skip-times-out, Unknown]
+sessionStorage-basic-partitioned.sub.html: [skip-fails-slowly, Unknown]
+storage_local_window_open.window.html: [skip-times-out, Depends on window.open()]
 storage_session_window_noopener.window.html: [fail, Depends on BroadcastChannel]
-storage_session_window_open.window.html: [timeout, Depends on window.open()]
+storage_session_window_open.window.html: [skip-times-out, Depends on window.open()]
 storage_session_window_reopen.window.html: [fail, Depends on window.open()]
 
 ---
@@ -3988,13 +4043,13 @@ open-url-encoding.htm:
     fail,
     URL parser should use the encoding of the document - https://bugzilla.mozilla.org/show_bug.cgi?id=1405696,
   ]
-open-url-multi-window-4.htm: [timeout, https://github.com/web-platform-tests/wpt/issues/6941]
-open-url-multi-window-5.htm: [fail-slow, location.reload is not implemented]
-open-url-multi-window-6.htm: [timeout, Unknown]
+open-url-multi-window-4.htm: [skip-times-out, https://github.com/web-platform-tests/wpt/issues/6941]
+open-url-multi-window-5.htm: [skip-fails-slowly, location.reload is not implemented]
+open-url-multi-window-6.htm: [skip-times-out, Unknown]
 open-url-redirected-sharedworker-origin.htm: [fail, Needs Shared Worker implementation]
 open-url-redirected-worker-origin.htm: [fail, Needs Worker implementation]
 open-url-worker-origin.htm: [fail, Needs Worker implementation]
-open-url-worker-simple.htm: [fail-slow, Needs Worker implementation]
+open-url-worker-simple.htm: [skip-fails-slowly, Needs Worker implementation]
 overridemimetype-blob.html: [fail, Unknown]
 overridemimetype-edge-cases.window.html: [fail, Unknown]
 progressevent-constructor.any.html:
@@ -4004,7 +4059,7 @@ progressevent-constructor.any.html:
 request-content-length.any.html: [fail, needs URL.createObjectURL]
 response-method.htm:
   [
-    flaky,
+    skip-flaky,
     Usually fails with a parse error in Node.js v12 but occasionally passes as it did in previous versions,
   ]
 responseType-document-in-worker.html: [fail, Needs Worker implementation]
@@ -4027,7 +4082,7 @@ responseurl-after-abort.any.html:
   abort() during DONE clears responseURL (async):
     [fail, Aborting a request does not clear responseURL]
 responsexml-document-properties.htm: [fail, https://github.com/web-platform-tests/wpt/issues/2668]
-send-after-setting-document-domain.htm: [timeout, document.domain not implemented]
+send-after-setting-document-domain.htm: [skip-times-out, document.domain not implemented]
 send-authentication-competing-names-passwords.htm: [fail, Unknown]
 send-authentication-cors-setrequestheader-no-cred.htm: [fail, Unknown]
 send-data-es-object.any.html: [fail, Unknown]
@@ -4044,8 +4099,8 @@ setrequestheader-content-type.htm:
 status-error.htm: [fail, needs URL.createObjectURL]
 status.h2.window.html: [fail, Unknown]
 sync-no-progress.any.html: [fail, Unknown]
-sync-no-timeout.any.html: [pass-slow]
+sync-no-timeout.any.html: [skip-passes-slowly]
 xhr-timeout-longtask.any.html:
   [fail, This is probably impossible to get right in Node.js (without threads)]
 xmlhttprequest-timeout-**:
-  [fail-slow, Some need Worker; some pass but take ~7 seconds which we can't spend]
+  [skip-fails-slowly, Some need Worker; some pass but take ~7 seconds which we can't spend]

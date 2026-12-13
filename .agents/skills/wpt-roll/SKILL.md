@@ -72,7 +72,7 @@ The appropriate scope can differ between directories. Broad basic-sizing parsing
 Understand the current runner's semantics before choosing an expectation:
 
 - A whole-file `[fail, reason]` still runs the file, but no longer protects each previously passing subtest independently. Prefer subtest expectations for valuable implemented behavior when the list is manageable.
-- Skip statuses such as `fail-slow` and `timeout` do not run the file. Group unsupported feature families where appropriate, using an honest reason. Do not label unexamined cases as timeouts or failures.
+- Skip statuses such as `skip-fails-slowly` and `skip-times-out` do not run the file. Group unsupported feature families where appropriate, using an honest reason. Do not label unexamined cases as timeouts or failures.
 - Preserve a useful parsing file rather than automatically discarding it for a few failing edge cases. Conversely, hundreds of exceptions for mostly unsupported behavior are usually a reason to narrow scope or exclude the file. Optimize neither raw passing counts nor line counts in isolation.
 - Use short comments to explain which behavior a negative glob preserves when that is not obvious. Avoid repeated explanations on every entry.
 

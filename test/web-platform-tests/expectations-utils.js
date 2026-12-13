@@ -10,14 +10,13 @@ const hasCanvas = Boolean(Canvas);
 
 const validInnerReasons = new Set(["fail", "fail-with-canvas", "fail-without-canvas"]);
 
-const validReasons = new Set([
-  ...validInnerReasons,
-  "fail-slow",
-  "timeout",
-  "flaky",
-  "needs-canvas",
-  "pass-slow",
+const unconditionalSkips = new Set([
+  "skip-fails-slowly",
+  "skip-passes-slowly",
+  "skip-times-out",
+  "skip-flaky",
 ]);
+const validReasons = new Set([...validInnerReasons, ...unconditionalSkips, "skip-without-canvas"]);
 
 const nodeVersionReasonPattern = /^(fail|skip)-node:(.+)$/;
 
@@ -114,11 +113,6 @@ exports.runTestWithExpectations = (
       // but others fail, and testharness status is OK.
       data = expectationData;
     }
-  } else if (
-    prefix.startsWith("html/canvas/") ||
-    prefix === "html/semantics/embedded-content/the-canvas-element/"
-  ) {
-    reason = "needs-canvas";
   }
 
   switch (resolveReason(reason)) {
@@ -229,12 +223,12 @@ exports.prepareExpectations = (expectations, possibleTestFilePaths, { prefix = "
 };
 
 function resolveReason(reason) {
-  if (["fail-slow", "pass-slow", "timeout", "flaky"].includes(reason)) {
+  if (unconditionalSkips.has(reason) || (reason === "skip-without-canvas" && !hasCanvas)) {
     return "skip";
   }
 
-  if (["fail-with-canvas", "needs-canvas"].includes(reason) && !hasCanvas) {
-    return "skip";
+  if (reason === "fail-with-canvas") {
+    return hasCanvas ? "expect-fail" : "skip";
   }
 
   const parsed = parseNodeVersionReason(reason);
@@ -245,11 +239,7 @@ function resolveReason(reason) {
     return "run";
   }
 
-  if (
-    reason === "fail" ||
-    (reason === "fail-with-canvas" && hasCanvas) ||
-    (reason === "fail-without-canvas" && !hasCanvas)
-  ) {
+  if (reason === "fail" || (reason === "fail-without-canvas" && !hasCanvas)) {
     return "expect-fail";
   }
 

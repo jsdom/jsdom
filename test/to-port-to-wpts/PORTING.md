@@ -84,7 +84,7 @@ depends on fetch.
 
 ### current-script.js (27 lines, 1 test)
 
-Upstream `Document.currentScript.html` is fail-slow (complex async subtests
+Upstream `Document.currentScript.html` is marked `skip-fails-slowly` (complex async subtests
 involving iframes, XHR, cross-origin scripts). Original tested external
 script loading with instanceof, .src, and null-after-load checks.
 
@@ -113,7 +113,7 @@ null, proxied event handlers null without a window, iframe not loading.
 ### location.js (109 lines, 8 tests)
 
 DIR `html/browsers/history/the-location-interface` enabled in to-run.yaml
-(~36 tests passing, ~33 fail/fail-slow/timeout). Per-behavior coverage:
+(~36 tests passing, ~33 expected to fail or skipped). Per-behavior coverage:
 
 - `document.location === window.location`: `document_location.html`
   (passing).
@@ -135,8 +135,8 @@ DIR `html/browsers/history/the-location-interface` enabled in to-run.yaml
 ### history.js (202 lines, 5 tests)
 
 DIR `html/browsers/history/the-history-interface` enabled (~70 passing,
-~35 fail/fail-slow/timeout). Note: `001.html` and `002.html` are fail-slow
-(SKIPPED), `004.html` is fail. Per-behavior coverage:
+~35 expected to fail or skipped). `001.html` and `002.html` are marked
+`skip-fails-slowly`, and `004.html` is marked `fail`. Per-behavior coverage:
 
 - Default state/length: `008.html` (passing).
 - pushState with URL/state/length: `history_pushstate.html`,
@@ -266,14 +266,12 @@ cannot be a WPT (WPTs run over http).
 
 ### htmlcanvaselement.js (169 lines, 8 tests)
 
-Enabled `html/semantics/embedded-content/the-canvas-element` upstream. Its
-PNG serialization tests pass with the optional canvas package. Recorded
-failures for unsupported context options, tainting, image-data interfaces,
-and JPEG quality handling; skipped tests requiring srcdoc or video loading
-and `toBlob.null.html`, whose zero-sized JPEG encoding aborts node-canvas.
+Enabled `html/semantics/embedded-content/the-canvas-element` upstream. Tests
+for focus, fallback content, and dimensions run without the optional canvas
+package. Serialization tests, including `toBlob.null.html`, run with it.
 
 The general interface test (`html/semantics/interfaces.html`) is not enabled,
-and `html/dom/reflection-embedded.html` is skipped as fail-slow. The generated
+and `html/dom/reflection-embedded.html` is marked `skip-fails-slowly`. The generated
 `2d.canvas.host.size.attributes.default.html` currently sets explicit 100 by
 50 attributes, so it does not check the 300 by 150 defaults. Similarly,
 `toDataURL.nocontext.html` uses a helper that creates a context before running

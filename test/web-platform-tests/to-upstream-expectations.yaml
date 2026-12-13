@@ -8,29 +8,33 @@ css/geometry/DOMMatrix-typed-array-intrinsics.html:
 custom-elements/parser-insertion-reactions.html:
   "Markup written from a parser-inserted connectedCallback is immediately visible":
     [fail, parse5 cannot synchronously tokenize input from tree-builder callbacks]
-html/canvas/element/manual/transformations/getTransform-realm.html: [needs-canvas]
-html/semantics/embedded-content/the-canvas-element/canvas-context-canvas.html: [needs-canvas]
-html/semantics/embedded-content/the-canvas-element/canvas-image-exception-realm.html: [needs-canvas]
-html/semantics/embedded-content/the-canvas-element/canvas-image-readiness.html: [needs-canvas]
-html/semantics/embedded-content/the-canvas-element/canvas-serialization-formats.html: [needs-canvas]
-html/semantics/embedded-content/the-canvas-element/canvas-serialization.html: [needs-canvas]
+html/canvas/element/manual/transformations/getTransform-realm.html: [skip-without-canvas]
+html/semantics/embedded-content/the-canvas-element/canvas-context-canvas.html: [skip-without-canvas]
+html/semantics/embedded-content/the-canvas-element/canvas-image-exception-realm.html:
+  [skip-without-canvas]
+html/semantics/embedded-content/the-canvas-element/canvas-image-readiness.html:
+  [skip-without-canvas]
+html/semantics/embedded-content/the-canvas-element/canvas-serialization-formats.html:
+  [skip-without-canvas]
+html/semantics/embedded-content/the-canvas-element/canvas-serialization.html: [skip-without-canvas]
 html/semantics/embedded-content/the-canvas-element/canvas-toBlob-encoding-failure.html:
-  [needs-canvas]
+  [skip-without-canvas]
 html/semantics/embedded-content/the-img-element/dimension-attributes-natural-size.html:
-  [needs-canvas]
+  [skip-without-canvas]
 html/semantics/embedded-content/the-img-element/dimension-attributes-overflow.tentative.html?loaded:
-  [needs-canvas]
-html/semantics/embedded-content/the-img-element/image-dimension-request-count.html: [needs-canvas]
-html/semantics/embedded-content/the-img-element/image-src-empty.html: [needs-canvas]
-html/semantics/embedded-content/the-img-element/image-src-replacement.html: [needs-canvas]
-html/semantics/embedded-content/the-img-element/svg-zero-dimensions.html: [needs-canvas]
+  [skip-without-canvas]
+html/semantics/embedded-content/the-img-element/image-dimension-request-count.html:
+  [skip-without-canvas]
+html/semantics/embedded-content/the-img-element/image-src-empty.html: [skip-without-canvas]
+html/semantics/embedded-content/the-img-element/image-src-replacement.html: [skip-without-canvas]
+html/semantics/embedded-content/the-img-element/svg-zero-dimensions.html: [skip-without-canvas]
 html/semantics/forms/the-option-element/option-ask-for-a-reset.html:
   "Setting an already-present selected attribute does not change selectedness":
     [fail, A no-op defaultSelected assignment incorrectly changes selectedness]
 html/semantics/scripting-1/the-script-element/parser-created-resources-while-blocked.html?img:
-  [needs-canvas, Image loading requires canvas]
+  [skip-without-canvas, Image loading requires canvas]
 html/semantics/scripting-1/the-script-element/parser-resource-order.html:
-  [needs-canvas, Image loading requires canvas]
+  [skip-without-canvas, Image loading requires canvas]
 jsdom-only/failure-example-1.html: [fail, https://github.com/jsdom/jsdom/issues/3835]
 jsdom-only/failure-example-2.html:
   "failing test": [fail, https://github.com/jsdom/jsdom/issues/3835]
