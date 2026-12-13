@@ -151,7 +151,7 @@ describe("API: runScripts constructor option", () => {
 
       const dom = new JSDOM();
       for (const globalName of jsGlobals) {
-        assertAliasedGlobal(dom.window, globalName);
+        assertGlobal(dom.window, globalName, { fresh: false });
       }
     });
 
@@ -159,7 +159,10 @@ describe("API: runScripts constructor option", () => {
       it(`should include fresh globals when set to "${optionValue}"`, () => {
         const dom = new JSDOM(undefined, { runScripts: optionValue });
         for (const globalName of jsGlobals) {
-          assertFreshGlobal(dom.window, globalName);
+          assertGlobal(dom.window, globalName, { fresh: true });
+        }
+        if ("Temporal" in dom.window) {
+          assert(new dom.window.Date(0).toTemporalInstant() instanceof dom.window.Temporal.Instant);
         }
       });
     }
@@ -571,42 +574,17 @@ function isObject(value) {
   return typeof value === "function" || (typeof value === "object" && value !== null);
 }
 
-function assertAliasedGlobal(window, globalName) {
-  const windowPropDesc = Object.getOwnPropertyDescriptor(window);
-  const globalPropDesc = Object.getOwnPropertyDescriptor(global);
-
-  assert.equal(Object.is(windowPropDesc.value, globalPropDesc.value), true, `${globalName} value`);
-  assert.equal(
-    windowPropDesc.configurable,
-    globalPropDesc.configurable,
-    `${globalName} configurable`,
+function assertGlobal(window, globalName, { fresh }) {
+  const { value, ...attributes } = Object.getOwnPropertyDescriptor(window, globalName);
+  const { value: globalValue, ...globalAttributes } = Object.getOwnPropertyDescriptor(
+    global,
+    globalName,
   );
-  assert.equal(windowPropDesc.enumerable, globalPropDesc.enumerable, `${globalName} enumerable`);
-  assert.equal(windowPropDesc.writable, globalPropDesc.writable, `${globalName} writable`);
-}
 
-function assertFreshGlobal(window, globalName) {
-  const windowPropDesc = Object.getOwnPropertyDescriptor(window);
-  const globalPropDesc = Object.getOwnPropertyDescriptor(global);
-
-  if (isObject(globalPropDesc.value)) {
-    assert.equal(
-      Object.is(windowPropDesc.value, globalPropDesc.value),
-      false,
-      `${globalName} value inequality`,
-    );
+  assert.deepEqual(attributes, globalAttributes, `${globalName} attributes`);
+  if (fresh && isObject(globalValue)) {
+    assert.notEqual(value, globalValue, `${globalName} value`);
   } else {
-    assert.equal(
-      Object.is(windowPropDesc.value, globalPropDesc.value),
-      true,
-      `${globalName} value equality`,
-    );
+    assert.equal(value, globalValue, `${globalName} value`);
   }
-  assert.equal(
-    windowPropDesc.configurable,
-    globalPropDesc.configurable,
-    `${globalName} configurable`,
-  );
-  assert.equal(windowPropDesc.enumerable, globalPropDesc.enumerable, `${globalName} enumerable`);
-  assert.equal(windowPropDesc.writable, globalPropDesc.writable, `${globalName} writable`);
 }
