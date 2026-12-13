@@ -21,6 +21,14 @@ describe("Test cases only possible to test from the outside", () => {
 
         assert(window instanceof window.Window);
       });
+
+      it("should list HTMLElement among window's own properties (GH-3688)", () => {
+        const { window } = new JSDOM(undefined, { runScripts });
+
+        assert(Object.getOwnPropertyNames(window).includes("HTMLElement"));
+        assert(Reflect.ownKeys(window).includes("HTMLElement"));
+        assert(Object.hasOwn(Object.getOwnPropertyDescriptors(window), "HTMLElement"));
+      });
     });
   }
 
