@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>NodeIterator removal after adoption of the root's ancestor</title>
+<!-- Regression test for https://github.com/jsdom/jsdom/issues/3040 -->
+<link rel="help" href="https://dom.spec.whatwg.org/#concept-node-adopt">
+<link rel="help" href="https://dom.spec.whatwg.org/#concept-node-remove">
+<link rel="help" href="https://dom.spec.whatwg.org/#concept-nodeiterator-pre-remove">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+test(() => {
+  const parent = document.createElement("div");
+  parent.innerHTML = "<section><b></b><i></i></section>";
+  const root = parent.firstChild;
+  const iterator = document.createNodeIterator(root);
+  iterator.nextNode();
+  const child = iterator.nextNode();
+
+  document.implementation.createHTMLDocument().adoptNode(parent);
+  child.remove();
+
+  assert_equals(iterator.referenceNode, root);
+  assert_equals(iterator.nextNode(), root.firstChild);
+}, "Removing the reference node after an ancestor of the iterator root is adopted");
+</script>
