@@ -344,9 +344,10 @@ bytes or blob length. Removed `files/expected-canvas.png` and the now-unused
   Basic Image constructor is WPT-convertible; loading tests depend on
   `canvas`.
 
-- **node-iterator.js** (720 lines, ~28 tests) —
-  Upstream `NodeIterator.html` passes (basics) but `NodeIterator-removal.html`
-  fails. The ~15 removal step tests need a to-upstream WPT. Large effort.
+- **node-iterator.js** (739 lines, 33 tests) —
+  Upstream `NodeIterator.html`, `NodeIterator-removal.html`, and
+  `NodeIterator-removal-during-filtering.html` pass. Check for overlap
+  before porting the remaining removal tests.
 
 - **misc.js** (439 lines) — needs per-test triage.
 
