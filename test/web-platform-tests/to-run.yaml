@@ -603,7 +603,9 @@ parsing/clip-path-shape-parsing.html:
   [fail, Equal absolute arc radii are shortened; https://github.com/w3c/csswg-drafts/issues/5642]
 parsing/mask-computed.html: [fail, Masking computed values are incomplete]
 parsing/mask-image-computed.html: [fail, Masking computed values are incomplete]
-parsing/mask-invalid.html: [fail, Masking parsing and serialization are incomplete]
+parsing/mask-invalid.html:
+  'e.style[''mask''] = "margin-box" should not set the property value':
+    [fail, The mask shorthand accepts margin-box]
 # WPT correction: https://github.com/web-platform-tests/wpt/pull/65701
 parsing/mask-shorthand.html:
   "e.style['mask'] = \"url(\\\"https://example.com/\\\") repeat-x top left\" should not set unrelated longhands":
