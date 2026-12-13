@@ -3252,6 +3252,11 @@ serializing-html-fragments/serializing.html:
   [fail, Scripting isn't properly inherited for sub-documents]
 
 ---
+DIR: html/the-xhtml-syntax/parsing-xhtml-documents
+
+xml-stylesheet-blocking.xhtml: [fail, xml-stylesheet processing instructions are not implemented]
+
+---
 DIR: html/webappapis/animation-frames
 
 callback-cross-realm-report-exception.html: [fail, Unknown]
