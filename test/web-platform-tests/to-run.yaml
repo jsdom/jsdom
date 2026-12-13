@@ -1756,9 +1756,15 @@ DOMTokenList-coverage-for-attributes.html:
 DIR: dom/nodes
 
 Document-URL.html: [fail, Unknown]
-Document-base-url-not-live.window.html: [fail, Inherited document base URLs are not snapshotted]
-Document-cloneNode-*base-url*.window.html:
-  [fail, Document base URL cloning and iframe srcdoc are incomplete]
+Document-cloneNode-base-url.window.html:
+  "Clone of a blob: URL document": [fail, URL.createObjectURL is not implemented]
+Document-cloneNode-srcdoc-base-url.window.html:
+  "A relative <base> in an about:srcdoc document resolves against the inherited base URL":
+    [fail, iframe srcdoc is not implemented]
+  "Clone of an about:srcdoc document with a relative <base>":
+    [fail, iframe srcdoc is not implemented]
+  "A data: <base> in an about:srcdoc document and its clone falls back to the inherited base URL":
+    [fail, iframe srcdoc is not implemented]
 Document-createEvent.https.html:
   "DragEvent should be an alias for DragEvent.": [fail, Interface not implemented]
   "createEvent('DragEvent') should be initialized correctly.": [fail, Interface not implemented]
@@ -2322,8 +2328,6 @@ nested-browsing-contexts/frameElement.sub.html:
     Nested browsing contexts for embed/object; cross-origin handling; MessageEvent' source...,
   ]
 nested-browsing-contexts/name-attribute.window.html: [timeout, Unknown]
-nested-browsing-contexts/window-parent-null.html: [fail, Unknown]
-nested-browsing-contexts/window-top-null.html: [fail, Unknown]
 noreferrer-null-opener.html: [timeout, Unknown]
 noreferrer-window-name.html: [timeout, Depends on URL.createObjectURL]
 opener-string.window.html: [fail, Unknown]
@@ -2438,6 +2442,20 @@ historical.html: [fail, document.all not implemented]
 htmlallcollection.html: [fail, Not implemented]
 htmloptionscollection.html:
   "Insert <p><option>6</option></p> into <select>": [fail, Unknown]
+
+---
+DIR: html/infrastructure/urls/base-url
+
+document-base-url-changes-about-srcdoc-2.https.html: [timeout, iframe srcdoc is not implemented]
+document-base-url-changes-after-nav-about-srcdoc.https.window.html:
+  [timeout, iframe srcdoc is not implemented]
+document-base-url-initiated-grand-parent.https.window.html:
+  [timeout, The WPT dispatcher requires fetch()]
+document-base-url-window-initiator-is-not-opener.https.window.html:
+  [timeout, window.open() is not implemented]
+document-base-url-window-open-about-blank.https.window.html:
+  [fail, window.open() is not implemented]
+initial-about-blank-baseURI.window.html: [timeout, Requires window.open() and iframe srcdoc]
 
 ---
 DIR: html/infrastructure/urls/terminology-0
@@ -2694,7 +2712,6 @@ iframe-allow*:
     fail-slow,
     "Iframe sandboxing, cross-origin restrictions, lazy loading, and srcdoc not implemented",
   ]
-iframe-append-to-child-document.html: [fail, Iframe navigation is incomplete]
 iframe-load-event.html:
   load event of blob URL: [fail, URL.createObjectURL not implemented]
 iframe-loading-lazy*:
@@ -2704,7 +2721,6 @@ iframe-loading-lazy*:
   ]
 iframe-network-error.sub.html: [timeout, Iframe navigation is incomplete]
 iframe-src-encoding.html: [fail, Iframe URLs always use UTF-8 encoding]
-iframe-synchronously-discard.html: [fail, Iframe navigation is incomplete]
 iframe_javascript_url_01.htm: [timeout, Iframe navigation is incomplete]
 iframe_javascript_url_form_submission.html: [fail, Iframe navigation is incomplete]
 iframe_javascript_url_in_src.htm: [fail, Iframe navigation is incomplete]
