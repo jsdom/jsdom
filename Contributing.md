@@ -94,6 +94,16 @@ To control what tests we run against jsdom, we use [the `to-run.yaml` file](http
 
 So if you've found a tests in the [`web-platform-tests/wpt`](https://github.com/web-platform-tests/wpt) repository which covers the feature you're implementing, the usual procedure is to find the section of `to-run.yaml` that covers it, and remove the lines disabling those tests. Or, if there's no section in `to-run.yaml` for the directory you're working on, then add that section.
 
+For test files that depend on the optional `@napi-rs/canvas` package, choose the expectation based on what happens in each configuration.
+
+| File expectation      | Without canvas   | With canvas      |
+| --------------------- | ---------------- | ---------------- |
+| `skip-without-canvas` | Skip             | Expect a pass    |
+| `fail-with-canvas`    | Skip             | Expect a failure |
+| `fail-without-canvas` | Expect a failure | Expect a pass    |
+
+If only some subtests fail without canvas, mark those subtests with `fail-without-canvas` so the others still run in both configurations. See `webidl/ecmascript-binding/sequence-conversion.html` in `to-run.yaml` for an example. If the file would time out waiting for an image to load, use `skip-without-canvas` on the file instead.
+
 **To run all web-platform-tests:** `npm run test:wpt`
 
 **To run specific web-platform-tests already enabled via `to-run.yaml`**: `npm run test:wpt -- --fgrep dom/events`
