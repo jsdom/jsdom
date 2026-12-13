@@ -1,5 +1,7 @@
 "use strict";
 const assert = require("node:assert/strict");
+const { execFileSync } = require("node:child_process");
+const path = require("node:path");
 const { describe, it } = require("mocha-sugar-free");
 
 const { JSDOM } = require("../..");
@@ -16,6 +18,10 @@ describe("JSDOM instances: basics", () => {
     const { document } = new JSDOM().window;
 
     assert.equal(document.documentElement.localName, "html");
+  });
+
+  it("should work when the optional canvas binding fails to load (GH-2410)", () => {
+    execFileSync(process.execPath, [path.resolve(__dirname, "fixtures/broken-canvas.mjs")]);
   });
 });
 

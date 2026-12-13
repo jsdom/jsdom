@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Parsing SVG markup in a template using innerHTML</title>
+<!-- Regression test for https://github.com/jsdom/jsdom/issues/1919 -->
+<link rel="help" href="https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inforeign">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+test(() => {
+  const container = document.createElement("template");
+  container.innerHTML = `<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+    <!-- Created with Inkscape (http://www.inkscape.org/) -->
+    <svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#"
+         xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg"
+         xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+         xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+         xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+         width="744.09448819" height="1052.3622047" id="svg2" sodipodi:version="0.32"
+         inkscape:version="0.46" sodipodi:docname="drawing.svg" inkscape:output_extension="org.inkscape.output.svg.inkscape">
+      <defs>
+        <filter inkscape:collect="always" id="filter1">
+          <feGaussianBlur inkscape:collect="always" stdDeviation="2" id="feGaussianBlur1" />
+        </filter>
+        <clipPath id="clipPath1"> <rect id="clipPath1rect1" x="100" y="100" width="25" height="25" /> </clipPath>
+        <clipPath id="clip1">
+          <polygon id="clip1Shape" points="100,10 40,180 190,60 10,60 160,180 100,10" stroke="blue" />
+        </clipPath>
+        <clipPath id="clip2">
+          <circle id="clip2Shape" cx="100" cy="100" r="65" />
+        </clipPath>
+        <!-- Union -->
+        <clipPath id="clipUnion">
+          <use x="0" y="0" width="200" height="200" xlink:href="#clip1Shape" />
+          <use x="0" y="0" width="200" height="200" xlink:href="#clip2Shape" />
+        </clipPath>
+        <!-- Intersection -->
+        <clipPath id="clipIntersection" clip-path="url(#clip1)">
+          <use x="0" y="0" width="200" height="200" xlink:href="#clip2Shape" />
+        </clipPath>
+      </defs>
+      <g inkscape:label="Layer 1" inkscape:groupmode="layer" id="layer1">
+        <rect x="10" y="10" width="180" height="180" fill="red" clip-path="url(#clipIntersection)" transform="translate(200)" />
+        <rect x="10" y="10" width="180" height="180" fill="red" clip-path="url(#clipUnion)" transform="translate(400)" />
+        <rect style="fill:red;filter:url(#filter1);" clip-path="url(#clipPath1)" id="rect1" width="50" height="50" x="100" y="100" />
+        <rect style="stroke:black;fill:none" id="rect101" width="50" height="50" x="100" y="100" />
+      </g>
+    </svg>`;
+  const frag = container.content;
+
+  assert_equals(Object.getPrototypeOf(frag.childNodes[4]), SVGSVGElement.prototype);
+  assert_equals(
+    frag.childNodes[4].childNodes[1].childNodes[3].outerHTML,
+    '<clipPath id="clipPath1"> <rect id="clipPath1rect1" x="100" y="100" width="25" height="25"></rect> </clipPath>'
+  );
+}, "Template fragment parsing creates an SVG root and preserves the case of clipPath when serialized");
+</script>
