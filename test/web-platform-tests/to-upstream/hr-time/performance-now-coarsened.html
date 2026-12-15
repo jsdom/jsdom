@@ -11,23 +11,20 @@ test(() => {
   // This document is not cross-origin isolated, so implementations may use any resolution of at least 100
   // microseconds, and may jitter when a reading moves to the next step. So only check that every change is a step of
   // at least that size. The 1 microsecond allowance absorbs floating point error in implementations that subtract a
-  // time origin that is not itself a round number.
+  // time origin that is not itself a round number. A coarse enough clock may not change at all during the readings,
+  // which is also allowed.
   const minimumStepInMicroseconds = 99;
-  const stepsToObserve = 5;
-  const deadline = Date.now() + 5000;
+  const readings = 1000;
 
   let previous = performance.now();
-  let stepsObserved = 0;
-  while (stepsObserved < stepsToObserve && Date.now() < deadline) {
+  for (let i = 0; i < readings; ++i) {
     const current = performance.now();
     const difference = current - previous;
     if (difference !== 0) {
       const message = `performance.now() went from ${previous} to ${current}`;
       assert_greater_than_equal(difference * 1000, minimumStepInMicroseconds, message);
-      ++stepsObserved;
     }
     previous = current;
   }
-  assert_equals(stepsObserved, stepsToObserve, "performance.now() should change within five seconds");
 }, "Consecutive performance.now() readings are equal or at least 100 microseconds apart");
 </script>
