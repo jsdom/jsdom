@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Replacing performance.now does not change animation frame timestamps</title>
+<link rel="help" href="https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+"use strict";
+
+promise_test(async t => {
+  t.add_cleanup(() => { delete performance.now; });
+  performance.now = () => -123;
+
+  const timestamp = await new Promise(resolve => {
+    requestAnimationFrame(resolve);
+  });
+  assert_not_equals(timestamp, -123);
+}, "Replacing performance.now does not change animation frame timestamps");
+</script>
