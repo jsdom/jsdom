@@ -3,9 +3,13 @@
     jsdom
 </h1>
 
-jsdom is a pure-JavaScript implementation of many web standards, notably the WHATWG [DOM](https://dom.spec.whatwg.org/) and [HTML](https://html.spec.whatwg.org/multipage/) Standards, for use with Node.js. In general, the goal of the project is to emulate enough of a subset of a web browser to be useful for testing and scraping real-world web applications.
+jsdom is a pure-JavaScript implementation of many parts of a web browser engine, for use with Node.js.
 
-The latest versions of jsdom require newer Node.js versions; see the `package.json` `"engines"` field for details.
+Although it can be used for testing and scraping real-world web applications, it is mostly a [passion project](https://domenic.me/jsdom-claude-code/) by which contributors can learn about and contribute to web standards. The process of reimplementing the web platform in JavaScript has led to many bug fixes in web standards, and improvements to [web platform tests](https://github.com/web-platform-tests/wpt). These in turn help improve real browsers.
+
+jsdom has serious [limitations](#unimplemented-parts-of-the-web-platform), a [security model](https://github.com/jsdom/jsdom/security/policy) which can be surprising for users, and [many gaps](https://github.com/jsdom/jsdom/issues?q=is%3Aissue+state%3Aopen+type%3AFeature) compared to modern web browsers in its implementation of the web platform. Although we sometimes spend time on performance, especially in response to community contributions, it's not a primary goal of the project like it is for a commercial browser. For any serious use cases that would benefit from a browser engine—for example, [testing](#using-jsdom-for-testing) of production web applications—we suggest using an actual headless browser engine through software like [Playwright](https://playwright.dev/) or [Puppeteer](https://pptr.dev/). (Back when jsdom was first created in 2010, headless browsers were much harder to use, but that is no longer an issue.)
+
+That said, jsdom's in-process and pure-JavaScript nature can be convenient, so sometimes it can be worth trying out, as long as you keep your expectations low.
 
 ## Basic usage
 
@@ -90,13 +94,13 @@ console.log(dom.window.document.getElementById("content").children.length); // 1
 
 Again we emphasize to only use this when feeding jsdom code you know is safe. If you use it on arbitrary user-supplied code, or code from the Internet, you are effectively running untrusted Node.js code, and your machine could be compromised.
 
-If you want to execute _external_ scripts, included via `<script src="">`, you'll also need to ensure that they load them. To do this, add the option `resources: "usable"` [as described below](#loading-subresources). (You'll likely also want to set the `url` option, for the reasons discussed there.)
+If you want to execute _external_ scripts, included via `<script src="">`, you'll also need to ensure that they are loaded. To do this, add the option `resources: "usable"` [as described below](#loading-subresources). (You'll likely also want to set the `url` option, for the reasons discussed there.)
 
 When an HTML or XML document encounters a blocking script that needs to wait for a resource, parsing pauses. The `JSDOM` constructor can therefore return with a partially built document; later elements are not available until parsing resumes. This also applies to documents returned by `JSDOM.fromURL()` and `JSDOM.fromFile()`. Wait for `DOMContentLoaded` to inspect the finished tree, or `load` to also wait for load-delaying resources, checking `document.readyState` first in case the event has already fired.
 
 Event handler attributes, like `<div onclick="">`, are also governed by this setting; they will not function unless `runScripts` is set to `"dangerously"`. (However, event handler _properties_, like `div.onclick = ...`, will function regardless of `runScripts`.) Note that this guarantee covers the web content being processed by jsdom. It does not cover scenarios where the host Node.js environment itself has been compromised (e.g. through prototype pollution). See the [security policy](https://github.com/jsdom/jsdom/security/policy) for more details.
 
-If you are simply trying to execute script "from the outside", instead of letting `<script>` elements and event handlers attributes run "from the inside", you can use the `runScripts: "outside-only"` option, which enables fresh copies of all the JavaScript spec-provided globals to be installed on `window`. This includes things like `window.Array`, `window.Promise`, etc. It also, notably, includes `window.eval`, which allows running scripts, but with the jsdom `window` as the global:
+If you are simply trying to execute script "from the outside", instead of letting `<script>` elements and event handler attributes run "from the inside", you can use the `runScripts: "outside-only"` option, which enables fresh copies of all the JavaScript spec-provided globals to be installed on `window`. This includes things like `window.Array`, `window.Promise`, etc. It also, notably, includes `window.eval`, which allows running scripts, but with the jsdom `window` as the global:
 
 ```js
 const dom = new JSDOM(
@@ -107,7 +111,7 @@ const dom = new JSDOM(
   { runScripts: "outside-only" },
 );
 
-// run a script outside of JSDOM:
+// run a script from outside of JSDOM:
 dom.window.eval('document.getElementById("content").append(document.createElement("p"));');
 
 console.log(dom.window.document.getElementById("content").children.length); // 1
@@ -125,7 +129,7 @@ Finally, for advanced use cases you can use the `dom.getInternalVMContext()` met
 
 ### Pretending to be a visual browser
 
-jsdom does not have the capability to render visual content, and will act like a headless browser by default. It provides hints to web pages through APIs such as `document.hidden` that their content is not visible.
+jsdom does not have the capability to render visual content, and will reflect this in a few APIs (or lack thereof). It provides hints to web pages through APIs such as `document.hidden` that their content is not visible.
 
 When the `pretendToBeVisual` option is set to `true`, jsdom will pretend that it is rendering and displaying content. It does this by:
 
@@ -546,23 +550,54 @@ For more details, see the discussion in [#640](https://github.com/jsdom/jsdom/is
 
 ### Unimplemented parts of the web platform
 
-Although we enjoy adding new features to jsdom and keeping it up to date with the latest web specs, it has many missing APIs. Please feel free to file an issue for anything missing, but we're a small and busy team, so a pull request might work even better.
+Although we enjoy adding new features to jsdom and keeping it up to date with the latest web specs, it has many missing APIs. Please feel free to file an issue for anything missing, but we're a small and busy team, so a pull request might work even better, as long as it follows the [contribution guidelines](./Contributing.md).
 
 Beyond just features that we haven't gotten to yet, there are two major features that are currently outside the scope of jsdom. These are:
 
 - **Navigation**: the ability to change the global object, and all other objects, when clicking a link or assigning `location.href` or similar.
-- **Layout**: the ability to calculate where elements will be visually laid out as a result of CSS, which impacts methods like `getBoundingClientRects()` or properties like `offsetTop`.
+- **Layout**: the ability to calculate where elements will be visually laid out as a result of CSS, which impacts methods like `getBoundingClientRect()` or properties like `offsetTop`.
 
 Each window uses a virtual screen of 1024 × 768 CSS pixels. The top-level viewport fills that screen. In an iframe, `innerWidth`, `innerHeight`, media queries, and viewport units use the iframe's content-box size. jsdom honors the `width` and `height` attributes and CSS sizes and constraints that resolve to lengths. An unresolved width defaults to 300px and an unresolved height to 150px, for example when a percentage needs the size of the containing block. An iframe hidden by `display: none` has a 0 × 0 viewport.
 
 Currently jsdom has dummy behaviors for some aspects of these features, such as sending a "not implemented" `"jsdomError"` to the virtual console for navigation, or returning zeros for many layout-related properties. Often you can work around these limitations in your code, e.g. by creating new `JSDOM` instances for each page you "navigate" to during a crawl, or using `Object.defineProperty()` to change what various layout-related getters and methods return.
 
-Note that other tools in the same space, such as PhantomJS, do support these features. On the wiki, we have a more complete writeup about [jsdom vs. PhantomJS](https://github.com/jsdom/jsdom/wiki/jsdom-vs.-PhantomJS).
+### Using jsdom for testing
 
-## Getting help
+If you want to know whether your web application works in a browser, we suggest testing it in a browser. Modern frameworks like [Playwright](https://playwright.dev/) or [Vitest's browser mode](https://vitest.dev/guide/browser/why) work well.
 
-If you need help with jsdom, please feel free to use any of the following venues:
+If you do decide to use jsdom, **run both your application code and your tests inside the jsdom `window`**. You can still use a Node.js test runner to create a fresh window for each test and report the results.
 
-- The [mailing list](https://groups.google.com/group/jsdom) (best for "how do I" questions)
-- The [issue tracker](https://github.com/jsdom/jsdom/issues) (best for bug reports)
-- The Matrix room: [#jsdom:matrix.org](https://matrix.to/#/#jsdom:matrix.org)
+For example, suppose you're testing a script that shows a message when you click a button. Here's how you could do that using `node:test`.
+
+```js
+const { test } = require("node:test");
+const { JSDOM } = require("jsdom");
+
+const script = `
+  document.querySelector("button").addEventListener("click", () => {
+    document.querySelector("p").hidden = false;
+  });
+`;
+
+test("clicking the button removes the hidden attribute", (t) => {
+  const { window } = new JSDOM(`<button>Show message</button><p hidden>Hello!</p>`, {
+    runScripts: "outside-only",
+  });
+  t.after(() => window.close());
+
+  window.eval(script);
+
+  window.eval(`
+    document.querySelector("button").click();
+    if (document.querySelector("p").hasAttribute("hidden")) {
+      throw new Error("The paragraph still has a hidden attribute");
+    }
+  `);
+});
+```
+
+Here we [use `window.eval()`](#executing-scripts) to run both scripts in the same window. If the test throws, the exception propagates out of `window.eval()` and `node:test` reports a failure. In practice you'd probably read in the script or bundle you serve to browsers, e.g. using `fs.readFileSync("app.js", "utf-8")`. You'd also typically bundle a unit testing framework with your tests so you could use its assertions in place of the `if` and `throw` above.
+
+**Don't copy properties of the jsdom `window` onto the Node.js global object.** Besides sharing state between tests, you end up mixing two different implementations of the web platform. For example, if you set `global.document = window.document`, then `document.dispatchEvent(new Event("change"))` will throw, since you're passing a Node.js `Event` to a jsdom `Document`. Inside the jsdom `window`, both `document` and `Event` come from jsdom.
+
+Note that the above test would pass even if your style sheet positioned another element on top of the button. Calling `button.click()` still works in that case. Since jsdom [doesn't do layout](#unimplemented-parts-of-the-web-platform), it can't tell you whether a user could actually click the button.
