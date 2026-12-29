@@ -400,7 +400,7 @@ describe("API: resources interceptors option", () => {
         },
       };
       try {
-        await Promise.all([JSDOM.fromURL(mainHost + "/html", options), done.promise]);
+        await Promise.all([JSDOM.fromURL(`${mainHost}/html`, options), done.promise]);
       } finally {
         await mainServer.destroy();
       }

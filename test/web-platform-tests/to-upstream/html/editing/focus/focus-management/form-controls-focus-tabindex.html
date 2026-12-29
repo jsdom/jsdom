@@ -38,7 +38,7 @@ for (const [markup, description, focusable] of cases) {
   for (const tabIndex of [-1, 0]) {
     promise_test(async t => {
       const container = document.createElement("div");
-      container.innerHTML = "<input id='previous'>" + markup;
+      container.innerHTML = `<input id='previous'>${markup}`;
       document.body.append(container);
       t.add_cleanup(() => container.remove());
 

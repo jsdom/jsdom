@@ -23,9 +23,9 @@ for (const endTag of [
       const events = [];
       child.record = value => events.push(value);
       child.document.open();
-      child.document.write("<script>record(document.getElementById('after') === null);" + endTag.slice(0, split));
+      child.document.write(`<script>record(document.getElementById('after') === null);${endTag.slice(0, split)}`);
       assert_array_equals(events, [], `The incomplete end tag at split ${split} must not execute the script`);
-      child.document.write(endTag.slice(split) + "<p id='after'></p><script>record('second');\x3C/script>");
+      child.document.write(`${endTag.slice(split)}<p id='after'></p><script>record('second');\x3C/script>`);
       child.document.close();
       assert_array_equals(events, [true, "second"], `Split at ${split}`);
     }

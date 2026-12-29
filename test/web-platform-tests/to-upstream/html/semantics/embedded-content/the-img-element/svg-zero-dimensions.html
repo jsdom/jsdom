@@ -14,9 +14,8 @@ for (const [width, height] of [[0, 100], [100, 0], [0, 0]]) {
       image.onload = () => resolve("load");
       image.onerror = () => resolve("error");
     });
-    image.src = "data:image/svg+xml," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"></svg>`
-    );
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"></svg>`;
+    image.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
     assert_equals(await result, "load");
     assert_true(image.complete);
     assert_equals(image.naturalWidth, width);

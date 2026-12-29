@@ -24,7 +24,7 @@ async function loadFixture(t, fixture, params) {
     delete window.documentReady;
   });
   const loaded = new EventWatcher(t, frame, "load").wait_for("load");
-  frame.src = `resources/${fixture}?` + new URLSearchParams(params);
+  frame.src = `resources/${fixture}?${new URLSearchParams(params)}`;
   document.body.append(frame);
   await ready;
   // Let the child reach its pending script before inspecting it.

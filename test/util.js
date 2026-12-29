@@ -14,7 +14,7 @@ exports.load = (dirname) => {
   const fileCache = Object.create(null);
 
   return function loadDocument(name, options = {}) {
-    const file = path.resolve(dirname, "files/" + name + ".html");
+    const file = path.resolve(dirname, `files/${name}.html`);
 
     if (!options.url) {
       options.url = pathToFileURL(path.resolve(dirname, file)).href;
@@ -35,7 +35,7 @@ exports.load = (dirname) => {
 exports.todo = (test, fn) => {
   fn({
     ok(value, message) {
-      test.ok(!value, "Marked as TODO: " + message);
+      test.ok(!value, `Marked as TODO: ${message}`);
     },
     // add more as needed
   });

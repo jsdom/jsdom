@@ -19,7 +19,7 @@ function target(t) {
 }
 
 function assertColor(element, source, expected) {
-  assert_true(CSS.supports("color", source), source + " is supported");
+  assert_true(CSS.supports("color", source), `${source} is supported`);
   element.style.color = "rebeccapurple";
   element.style.color = source;
   assert_equals(getComputedStyle(element).color, expected, source);
@@ -27,9 +27,9 @@ function assertColor(element, source, expected) {
 
 function assertRejectedColor(element, source) {
   element.style.color = "rebeccapurple";
-  assert_false(CSS.supports("color", source), source + " is unsupported");
+  assert_false(CSS.supports("color", source), `${source} is unsupported`);
   element.style.color = source;
-  assert_equals(element.style.color, "rebeccapurple", source + " preserves the previous declaration");
+  assert_equals(element.style.color, "rebeccapurple", `${source} preserves the previous declaration`);
 }
 
 test(t => {

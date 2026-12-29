@@ -261,13 +261,13 @@ async function main() {
 
   // Regenerate the manifest (cheap since we have few files) and read test paths from it.
   const manifest = regenerateManifest(toUpstreamDir, resolve(wptDir, "tuwpt-manifest.json"));
-  const testPaths = getPossibleTestFilePaths(manifest).map((p) => "/" + p);
+  const testPaths = getPossibleTestFilePaths(manifest).map((p) => `/${p}`);
   const filters = fgrep ?? [];
   const filtered =
     filters.length > 0 ? testPaths.filter((p) => filters.some((f) => p.includes(f))) : testPaths;
 
   if (filtered.length === 0) {
-    console.error("No tests found" + (filters.length ? ` matching: ${filters.join(", ")}` : ""));
+    console.error(`No tests found${filters.length ? ` matching: ${filters.join(", ")}` : ""}`);
     process.exit(1);
   }
 
@@ -323,9 +323,7 @@ async function main() {
       }
     }
     const missing = filtered.length - results.size;
-    console.log(
-      `${passCount} passed, ${failCount} failed` + (missing ? `, ${missing} not run` : ""),
-    );
+    console.log(`${passCount} passed, ${failCount} failed${missing ? `, ${missing} not run` : ""}`);
     return failCount === 0 && missing === 0;
   }
 
@@ -417,7 +415,7 @@ async function main() {
         serveFile(res, content, url.pathname);
       } else {
         res.writeHead(404, { "Content-Type": "text/plain" });
-        res.end("Not found: " + url.pathname);
+        res.end(`Not found: ${url.pathname}`);
       }
       return;
     }
@@ -439,7 +437,7 @@ async function main() {
         } else {
           console.error(`  404: ${url.pathname}`);
           res.writeHead(404, { "Content-Type": "text/plain" });
-          res.end("Not found: " + url.pathname);
+          res.end(`Not found: ${url.pathname}`);
         }
       } else {
         res.writeHead(proxyRes.statusCode, proxyRes.headers);
@@ -451,7 +449,7 @@ async function main() {
       }
       console.error(`  Proxy error for ${url.pathname}: ${e.message}`);
       res.writeHead(502, { "Content-Type": "text/plain" });
-      res.end("Proxy error: " + e.message);
+      res.end(`Proxy error: ${e.message}`);
     }
   });
 

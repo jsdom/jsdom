@@ -381,5 +381,5 @@ export default (transformer, idl, implObj) => {
     };
   }
 
-  throw new Error("Unrecognized reflection type " + idl.idlType.idlType);
+  throw new Error(`Unrecognized reflection type ${idl.idlType.idlType}`);
 };

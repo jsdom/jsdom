@@ -93,7 +93,7 @@ describe("htmlimageelement", () => {
         ++requestsSoFar;
       });
 
-      JSDOM.fromURL(serverURL(server) + "/test.html", { resources: "usable" });
+      JSDOM.fromURL(`${serverURL(server)}/test.html`, { resources: "usable" });
       await donePromise;
     });
 

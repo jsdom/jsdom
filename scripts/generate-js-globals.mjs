@@ -32,4 +32,4 @@ for (const [key, global] of Object.entries(globals)) {
   delete global.value;
 }
 
-fs.writeFileSync(dest, JSON.stringify(globals, undefined, 2) + "\n");
+fs.writeFileSync(dest, `${JSON.stringify(globals, undefined, 2)}\n`);

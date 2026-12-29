@@ -11,6 +11,6 @@
 window.blockingRan = false;
 const blockingURL = new URLSearchParams(location.search).get("blocking").replaceAll("&", "&amp;");
 // eslint-disable-next-line no-useless-escape -- Keep the HTML parser from ending this script.
-document.write('<script src="' + blockingURL + '"><\/script>');
+document.write(`<script src="${blockingURL}"><\/script>`);
 parent.documentReady();
 </script>

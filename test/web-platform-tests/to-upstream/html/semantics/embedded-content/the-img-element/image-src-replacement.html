@@ -25,7 +25,8 @@ for (const valid of [true, false]) {
         delete window.imageDocumentReady;
       });
       const loaded = new EventWatcher(t, frame, "load").wait_for("load");
-      frame.src = "resources/image-src-replacement.html?" + new URLSearchParams({ src: response.url });
+      const params = new URLSearchParams({ src: response.url });
+      frame.src = `resources/image-src-replacement.html?${params}`;
       document.body.append(frame);
       const child = await ready;
       const image = child.document.querySelector("img");

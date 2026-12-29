@@ -56,7 +56,7 @@ function createWPTInterceptor() {
       // The path replacement accounts for a rewrite performed by the WPT server:
       // https://github.com/web-platform-tests/wpt/blob/master/tools/serve/serve.py#L271
       const filePath = path
-        .resolve(__dirname, "tests" + url.pathname)
+        .resolve(__dirname, `tests${url.pathname}`)
         .replace("/resources/WebIDLParser.js", "/resources/webidl2/lib/webidl2.js");
 
       return new Response(await readFile(filePath));
@@ -70,7 +70,7 @@ function createWPTInterceptor() {
         "/dom/nodes/selectors.js",
       ];
       if (extraResources.includes(url.pathname)) {
-        const filePath = path.resolve(__dirname, "tests" + url.pathname);
+        const filePath = path.resolve(__dirname, `tests${url.pathname}`);
         return new Response(await readFile(filePath));
       }
     }
@@ -81,12 +81,10 @@ function createWPTInterceptor() {
 
 function formatFailedTest(test, expectationsFilenameForErrorMessage) {
   switch (test.status) {
-    case test.PASS:
-      return (
-        "Unexpected passing test: " +
-        JSON.stringify(test.name) +
-        unexpectedPassingTestMessage(expectationsFilenameForErrorMessage)
-      );
+    case test.PASS: {
+      const message = unexpectedPassingTestMessage(expectationsFilenameForErrorMessage);
+      return `Unexpected passing test: ${JSON.stringify(test.name)}${message}`;
+    }
     case test.FAIL:
     case test.PRECONDITION_FAILED:
       return `Failed in ${JSON.stringify(test.name)}:\n${test.message}\n\n${test.stack}`;
@@ -203,7 +201,7 @@ async function createJSDOM(urlPrefix, testPath, expectFail, expectationsFilename
       // eslint-disable-next-line camelcase
       window.promise_rejects_js = (test, expected, promise, description) => {
         return promise
-          .then(test.unreached_func("Should have rejected: " + description))
+          .then(test.unreached_func(`Should have rejected: ${description}`))
           .catch((e) => {
             assertThrowsJSImpl(
               expected,

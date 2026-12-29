@@ -22,7 +22,8 @@ promise_test(async t => {
     delete window.documentReady;
   });
   const loaded = new EventWatcher(t, frame, "load").wait_for("load");
-  frame.src = "resources/parser-resource-order.html?" + new URLSearchParams({ blocking: blocking.url });
+  const params = new URLSearchParams({ blocking: blocking.url });
+  frame.src = `resources/parser-resource-order.html?${params}`;
   document.body.append(frame);
   await ready;
   await blocking.release();

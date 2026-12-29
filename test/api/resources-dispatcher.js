@@ -37,7 +37,7 @@ describe("JSDOMDispatcher unit tests", () => {
         origin: serverURL(redirect),
         path: "/",
         method: "GET",
-        opaque: { url: serverURL(redirect) + "/" },
+        opaque: { url: `${serverURL(redirect)}/` },
       };
 
       try {

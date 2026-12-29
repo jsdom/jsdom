@@ -10,13 +10,11 @@ for (let i = 0; i < 1000; ++i) {
 }
 html += `\n</body></html>\n`;
 
-const nestedBlocks =
-  "<!doctype html>" +
-  "<section><article><h2>Heading</h2><p>Text <strong>inside</strong>.</p></article></section>".repeat(
-    5000,
-  );
-const textHeavy =
-  "<!doctype html>" + `<p>${"Some ordinary document text. ".repeat(20)}</p>`.repeat(1000);
+const section =
+  "<section><article><h2>Heading</h2><p>Text <strong>inside</strong>.</p></article></section>";
+const paragraph = `<p>${"Some ordinary document text. ".repeat(20)}</p>`;
+const nestedBlocks = `<!doctype html>${section.repeat(5000)}`;
+const textHeavy = `<!doctype html>${paragraph.repeat(1000)}`;
 
 module.exports = () => {
   const bench = new Bench();

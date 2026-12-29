@@ -24,8 +24,8 @@ promise_test(async t => {
   t.add_cleanup(() => {
     delete window.documentReady;
   });
-  frame.src = "resources/dynamic-stylesheet-does-not-block-script.html?" +
-    new URLSearchParams({ sheet: sheet.url, parserCreated });
+  const params = new URLSearchParams({ sheet: sheet.url, parserCreated });
+  frame.src = `resources/dynamic-stylesheet-does-not-block-script.html?${params}`;
   const loaded = new EventWatcher(t, frame, "load").wait_for("load");
   document.body.append(frame);
   await scriptRan;

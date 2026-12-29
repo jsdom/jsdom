@@ -11,7 +11,7 @@ function targetWithRules(t, rules) {
   const target = document.createElement("span");
   target.className = "target";
   const style = document.createElement("style");
-  style.textContent = ".target { color: black } " + rules;
+  style.textContent = `.target { color: black } ${rules}`;
   document.head.append(style);
   document.body.append(target);
   t.add_cleanup(() => {

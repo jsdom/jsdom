@@ -58,7 +58,7 @@ describe("API: HTTP/2 resource loading", () => {
   });
 
   it("should load and serialize a document from an HTTP/2-only server (GH-2899)", async () => {
-    const url = serverURL(server, { scheme: "https" }) + "/document.html";
+    const url = `${serverURL(server, { scheme: "https" })}/document.html`;
     const dom = await JSDOM.fromURL(url, { resources: { dispatcher } });
 
     assert.equal(dom.serialize(), "<html><head></head><body><p>Héllo</p></body></html>");
@@ -68,7 +68,7 @@ describe("API: HTTP/2 resource loading", () => {
   });
 
   it("should load relative scripts and stylesheets from an HTTP/2-only server", async () => {
-    const dom = await JSDOM.fromURL(serverURL(server, { scheme: "https" }) + "/page/index.html", {
+    const dom = await JSDOM.fromURL(`${serverURL(server, { scheme: "https" })}/page/index.html`, {
       resources: { dispatcher },
       runScripts: "dangerously",
     });

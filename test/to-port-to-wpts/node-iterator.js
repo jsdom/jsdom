@@ -134,10 +134,10 @@ describe("node-contains", () => {
         case "whatToShow":
         case "filter":
         case "toString":
-          assert.ok(!Object.hasOwn(it, key), key + " should not be an 'own' property");
+          assert.ok(!Object.hasOwn(it, key), `${key} should not be an 'own' property`);
           break;
         default:
-          assert.ok(false, key + " is not a valid NodeIterator property");
+          assert.ok(false, `${key} is not a valid NodeIterator property`);
       }
     }
   });

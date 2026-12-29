@@ -25,7 +25,7 @@ for (const [name, parse] of [
     style.cssText = declarations;
     return style;
   }],
-  ["style rule", declarations => parseRule("p { " + declarations + " }").style],
+  ["style rule", declarations => parseRule(`p { ${declarations} }`).style],
 ]) {
   for (const tail of ["!important", "! important", "!IMPORTANT", "!important !important", "!", "!imp"]) {
     test(() => {
@@ -50,7 +50,7 @@ for (const [name, parse] of [
     assert_equals(style.getPropertyPriority("--x"), "");
     assert_equals(style.getPropertyValue("--y"), "f([!important])");
     assert_equals(style.getPropertyPriority("--y"), "important");
-  }, name + ": nested priority tokens are part of the value");
+  }, `${name}: nested priority tokens are part of the value`);
 }
 
 test(() => {

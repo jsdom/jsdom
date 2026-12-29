@@ -56,7 +56,6 @@ export default [
       "no-implied-eval": "off",
       "no-invalid-this": "off",
       "require-unicode-regexp": ["error", { requireFlag: "v" }],
-      "prefer-template": "off",
       "new-cap": ["error", { capIsNewExceptions: ["ByteString", "USVString", "DOMString"] }],
 
       // Custom rules

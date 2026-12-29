@@ -28,8 +28,8 @@ promise_test(async t => {
     delete window.documentReady;
   });
   const loaded = new EventWatcher(t, frame, "load").wait_for("load");
-  frame.src = "resources/parser-created-resources-while-blocked.html?" +
-    new URLSearchParams({ blocking: blocking.url });
+  const params = new URLSearchParams({ blocking: blocking.url });
+  frame.src = `resources/parser-created-resources-while-blocked.html?${params}`;
   document.body.append(frame);
   await ready;
 

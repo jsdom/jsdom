@@ -37,8 +37,7 @@ module.exports = () => {
             }).join("\n")}
           }`);
           }
-          sheet.textContent =
-            rules.join("\n") + ".changing { color: red; } .changing.active { color: blue; }";
+          sheet.textContent = `${rules.join("\n")}.changing { color: red; } .changing.active { color: blue; }`;
           document.head.append(sheet);
           changing = document.createElement("div");
           changing.className = "changing";

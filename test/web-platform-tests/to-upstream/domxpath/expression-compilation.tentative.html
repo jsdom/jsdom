@@ -69,7 +69,7 @@ test(() => {
   const calls = [];
   document.createExpression("p:item[@q:id]/p:child", prefix => {
     calls.push(prefix);
-    return "urn:" + prefix;
+    return `urn:${prefix}`;
   });
   assert_array_equals(calls, ["q", "p", "p"]);
 }, "A predicate's prefixes are resolved before the enclosing step's prefix");
