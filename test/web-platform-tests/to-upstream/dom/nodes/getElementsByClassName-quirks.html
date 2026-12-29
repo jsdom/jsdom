@@ -1,0 +1,19 @@
+<!-- Omit the doctype to trigger quirks mode. -->
+<meta charset="utf-8">
+<title>getElementsByClassName() in quirks mode</title>
+<link rel="help" href="https://dom.spec.whatwg.org/#concept-getelementsbyclassname">
+<link rel="help" href="https://infra.spec.whatwg.org/#ascii-case-insensitive">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<div id="target" class="A [ À 😀"></div>
+<script>
+"use strict";
+
+test(() => {
+  const target = document.getElementById("target");
+  assert_array_equals(document.getElementsByClassName("a"), [target]);
+  assert_equals(document.getElementsByClassName("{").length, 0);
+  assert_equals(document.getElementsByClassName("à").length, 0);
+  assert_equals(document.getElementsByClassName("😠").length, 0);
+}, "getElementsByClassName() ignores case only for ASCII letters in quirks mode");
+</script>
