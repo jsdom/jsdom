@@ -1,5 +1,5 @@
 "use strict";
-const documentBench = require("../document-bench");
+const documentBench = require("../document-bench.js");
 
 const ITEM_COUNT = 100;
 const REPLACEMENT_COUNT = 25;

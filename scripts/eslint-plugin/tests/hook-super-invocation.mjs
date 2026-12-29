@@ -50,7 +50,7 @@ tester.run("hook-super-invocation", rule, {
     {
       filename,
       code: `
-        const DocumentFragment = require("./DocumentFragment-impl").implementation;
+        const DocumentFragment = require("./DocumentFragment-impl.js").implementation;
         class ShadowRootImpl extends DocumentFragment { _adoptingSteps() {} }
       `,
       options,
@@ -58,7 +58,7 @@ tester.run("hook-super-invocation", rule, {
     {
       filename,
       code: `
-        const fragment = require("./DocumentFragment-impl");
+        const fragment = require("./DocumentFragment-impl.js");
         class ShadowRootImpl extends fragment.implementation { _adoptingSteps() {} }
       `,
       options,
@@ -70,7 +70,7 @@ tester.run("hook-super-invocation", rule, {
     ].map((invocation) => ({
       filename,
       code: `
-          const Parent = require("./HTMLElement-impl").implementation;
+          const Parent = require("./HTMLElement-impl.js").implementation;
           class Child extends Parent { _adoptingSteps() { ${invocation} } }
         `,
       options,
@@ -94,7 +94,7 @@ tester.run("hook-super-invocation", rule, {
     {
       filename,
       code: `
-        const Parent = require("./Element-impl").implementation;
+        const Parent = require("./Element-impl.js").implementation;
         class Child extends Parent { _adoptingSteps() {} }
       `,
       options,
@@ -103,7 +103,7 @@ tester.run("hook-super-invocation", rule, {
     {
       filename,
       code: `
-        const Parent = require("./HTMLElement-impl").implementation;
+        const Parent = require("./HTMLElement-impl.js").implementation;
         class Child extends Parent { _adoptingSteps() {} }
       `,
       options,
@@ -112,7 +112,7 @@ tester.run("hook-super-invocation", rule, {
     {
       filename,
       code: `
-        const Parent = require("./HTMLElement-impl").implementation;
+        const Parent = require("./HTMLElement-impl.js").implementation;
         const Alias = Parent;
         class Child extends Alias { _adoptingSteps() {} }
       `,
@@ -121,14 +121,14 @@ tester.run("hook-super-invocation", rule, {
     },
     {
       filename,
-      code: 'class Child extends require("./HTMLElement-impl").implementation { _adoptingSteps() {} }',
+      code: 'class Child extends require("./HTMLElement-impl.js").implementation { _adoptingSteps() {} }',
       options,
       errors,
     },
     {
       filename,
       code: `
-        const parent = require("./HTMLElement-impl");
+        const parent = require("./HTMLElement-impl.js");
         const Child = class extends parent.implementation { _adoptingSteps() {} };
       `,
       options,
@@ -137,7 +137,7 @@ tester.run("hook-super-invocation", rule, {
     {
       filename,
       code: `
-        const DocumentFragment = require("./DocumentFragment-impl").implementation;
+        const DocumentFragment = require("./DocumentFragment-impl.js").implementation;
         class ShadowRootImpl extends DocumentFragment { _childrenChangedSteps() {} }
       `,
       options: [{ ancestor: "NodeImpl", hook: "_childrenChangedSteps" }],

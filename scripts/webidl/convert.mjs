@@ -12,11 +12,11 @@ const transformer = new WebIDL2JS({
   suppressErrors: true,
   processCEReactions(code) {
     const preSteps = this.addImport(
-      "../../jsdom/living/helpers/custom-elements",
+      "../../jsdom/living/helpers/custom-elements.js",
       "ceReactionsPreSteps",
     );
     const postSteps = this.addImport(
-      "../../jsdom/living/helpers/custom-elements",
+      "../../jsdom/living/helpers/custom-elements.js",
       "ceReactionsPostSteps",
     );
 
@@ -31,7 +31,7 @@ const transformer = new WebIDL2JS({
   },
   processHTMLConstructor() {
     const identifier = this.addImport(
-      "../../jsdom/living/helpers/html-constructor",
+      "../../jsdom/living/helpers/html-constructor.js",
       "HTMLConstructor",
     );
 

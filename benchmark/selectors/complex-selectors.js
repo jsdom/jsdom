@@ -1,5 +1,5 @@
 "use strict";
-const documentBench = require("../document-bench");
+const documentBench = require("../document-bench.js");
 
 const SELECTOR = ".box:first-child ~ .box:nth-of-type(4n) + .box .block.inner > .content";
 

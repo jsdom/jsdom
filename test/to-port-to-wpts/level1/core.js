@@ -2,11 +2,11 @@
 const assert = require("node:assert/strict");
 const { describe, specify } = require("mocha-sugar-free");
 
-const staff = require("./core/files/staff.xml");
-const hc_staff = require("./core/files/hc_staff.xml");
-const hc_nodtdstaff = require("./core/files/hc_nodtdstaff.xml");
-const extra = require("./core/files/extra.xml");
-const domTestHelper = require("../files/DOMTestCase");
+const staff = require("./core/files/staff.xml.js");
+const hc_staff = require("./core/files/hc_staff.xml.js");
+const hc_nodtdstaff = require("./core/files/hc_nodtdstaff.xml.js");
+const extra = require("./core/files/extra.xml.js");
+const domTestHelper = require("../files/DOMTestCase.js");
 
 // NB: these tests have been modified to be compliant with the modern DOM, instead of the "DOM Level 1" they were
 // written for. Check the revision history.

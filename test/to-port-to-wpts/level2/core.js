@@ -11,7 +11,7 @@ describe("level2/core", () => {
   // @see http://www.w3.org/TR/DOM-Level-2-Core/core#Attr-ownerElement
   describe('attrgetownerelement', () => {
     beforeEach(() => {
-      this.doc = require('./core/files/staffNS.xml').staffNS();
+      this.doc = require('./core/files/staffNS.xml.js').staffNS();
     });
 
     afterEach(() => {
@@ -67,7 +67,7 @@ describe("level2/core", () => {
       var newAttr;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
 
       {
         success = false;
@@ -106,7 +106,7 @@ describe("level2/core", () => {
       var newAttr;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
 
       {
         success = false;
@@ -141,7 +141,7 @@ describe("level2/core", () => {
       var attrName;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       newAttr = doc.createAttributeNS(namespaceURI,qualifiedName);
       attrName = newAttr.name;
 
@@ -162,7 +162,7 @@ describe("level2/core", () => {
       var newAttr;
 
 
-      var doc = require('../level1/core/files/hc_staff.xml').hc_staff();
+      var doc = require('../level1/core/files/hc_staff.xml.js').hc_staff();
 
       {
         success = false;
@@ -205,7 +205,7 @@ describe("level2/core", () => {
       var aNewDoc;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
 
       {
@@ -275,7 +275,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       for(var indexN1009A = 0;indexN1009A < illegalQNames.length; indexN1009A++) {
         qualifiedName = illegalQNames[indexN1009A];
         domImpl = doc.implementation;
@@ -323,7 +323,7 @@ describe("level2/core", () => {
       var aNewDoc;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
 
       {
@@ -365,7 +365,7 @@ describe("level2/core", () => {
       var nodeValue;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
       aNewDoc = domImpl.createDocument(namespaceURI,qualifiedName,docType);
       nodeName = aNewDoc.nodeName;
@@ -391,7 +391,7 @@ describe("level2/core", () => {
       var domImpl;
       var aNewDoc;
       var charact;
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
 
       aNewDoc = domImpl.createDocument(namespaceURI,"",docType);
@@ -428,7 +428,7 @@ describe("level2/core", () => {
       var nodeValue;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
       newType = domImpl.createDocumentType(qualifiedName,publicId,systemId);
       nodeName = newType.nodeName;
@@ -465,7 +465,7 @@ describe("level2/core", () => {
       var newElement;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
 
       {
         success = false;
@@ -532,7 +532,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       for(var indexN10098 = 0;indexN10098 < illegalQNames.length; indexN10098++) {
         qualifiedName = illegalQNames[indexN10098];
 
@@ -575,7 +575,7 @@ describe("level2/core", () => {
       var newElement;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
 
       {
         success = false;
@@ -610,7 +610,7 @@ describe("level2/core", () => {
       var elementName;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       newElement = doc.createElementNS(namespaceURI,qualifiedName);
       elementName = newElement.tagName;
 
@@ -634,7 +634,7 @@ describe("level2/core", () => {
       var charact;
 
 
-      var doc = require('../level1/core/files/hc_staff.xml').hc_staff();
+      var doc = require('../level1/core/files/hc_staff.xml.js').hc_staff();
 
       {
         success = false;
@@ -674,7 +674,7 @@ describe("level2/core", () => {
       var nodeValue;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       attribute = doc.createAttributeNS(namespaceURI,qualifiedName);
       nodeName = attribute.name;
 
@@ -705,7 +705,7 @@ describe("level2/core", () => {
       var namespaceURI;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       attribute1 = doc.createAttributeNS("http://www.w3.org/XML/1998/namespace","xml:xml");
       name = attribute1.name;
 
@@ -757,7 +757,7 @@ describe("level2/core", () => {
       var qualifiedName = "abc:def";
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
       newDoc = domImpl.createDocument("http://www.w3.org/DOM/Test","dom:doc",docType);
 
@@ -797,7 +797,7 @@ describe("level2/core", () => {
       var qualifiedName = "xml:root";
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
       newDoc = domImpl.createDocument("http://www.w3.org/DOM/Test","dom:doc",docType);
 
@@ -840,7 +840,7 @@ describe("level2/core", () => {
       var qualifiedName = "xmlns";
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
 
       {
         success = false;
@@ -885,7 +885,7 @@ describe("level2/core", () => {
       var tagName;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       element = doc.createElementNS(namespaceURI,qualifiedName);
       nodeName = element.nodeName;
 
@@ -928,7 +928,7 @@ describe("level2/core", () => {
       var qualifiedName = "^^";
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
 
       {
         success = false;
@@ -968,7 +968,7 @@ describe("level2/core", () => {
       var qualifiedName = "null:xml";
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
 
       {
         success = false;
@@ -1007,7 +1007,7 @@ describe("level2/core", () => {
       var qualifiedName = "xml:root";
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
       newDoc = domImpl.createDocument("http://www.w3.org/DOM/Test","dom:doc",docType);
 
@@ -1050,7 +1050,7 @@ describe("level2/core", () => {
       var elementId = "---";
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       element = doc.getElementById(elementId);
       assert.equal(element, null, 'element should not be null');
     });
@@ -1080,7 +1080,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
       newDoc = domImpl.createDocument(nullNS,"root",docType);
       childList = newDoc.getElementsByTagNameNS("*","*");
@@ -1111,7 +1111,7 @@ describe("level2/core", () => {
       var appendedChild;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       docElem = doc.documentElement;
 
       element = doc.createElementNS("test","employeeId");
@@ -1138,7 +1138,7 @@ describe("level2/core", () => {
       var childList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       childList = doc.getElementsByTagNameNS("**","*");
       assert.equal(childList.length, 0, "documentgetelementsbytagnameNS03");
     });
@@ -1164,7 +1164,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       childList = doc.getElementsByTagNameNS(nullNS,"0");
       assert.equal(childList.length, 0, "documentgetelementsbytagnameNS04");
     });
@@ -1189,7 +1189,7 @@ describe("level2/core", () => {
       var childList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       childList = doc.getElementsByTagNameNS("null","elementId");
       assert.equal(childList.length, 0, "documentgetelementsbytagnameNS05");
     });
@@ -1215,7 +1215,7 @@ describe("level2/core", () => {
       var docImported;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
 
       {
         success = false;
@@ -1254,7 +1254,7 @@ describe("level2/core", () => {
       var importedDocFrag;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       docFragment = doc.createDocumentFragment();
       childList = doc.getElementsByTagNameNS("*","address");
       addressNode = childList.item(0);
@@ -1289,7 +1289,7 @@ describe("level2/core", () => {
       var importedDocFrag;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       docFragment = doc.createDocumentFragment();
       childList = doc.getElementsByTagNameNS("*","address");
       addressNode = childList.item(0);
@@ -1323,7 +1323,7 @@ describe("level2/core", () => {
       var nodeNameImported;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       docElement = doc.documentElement;
 
       imported = doc.importNode(docElement,false);
@@ -1362,7 +1362,7 @@ describe("level2/core", () => {
       var importedLen;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       childList = doc.getElementsByTagNameNS("*","address");
       addressElem = childList.item(0);
       imported = doc.importNode(addressElem,true);
@@ -1401,7 +1401,7 @@ describe("level2/core", () => {
       var importedLen;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       childList = doc.getElementsByTagNameNS("*","employee");
       employeeElem = childList.item(0);
       imported = doc.importNode(employeeElem,false);
@@ -1434,8 +1434,8 @@ describe("level2/core", () => {
       var nodeValue;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
-      var docImp = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
+      var docImp = require('./core/files/staffNS.xml.js').staffNS();
       textToImport = doc.createTextNode("Document.importNode test for a TEXT_NODE");
       textImport = doc.importNode(textToImport,true);
       nodeValue = textImport.nodeValue;
@@ -1465,8 +1465,8 @@ describe("level2/core", () => {
       var nodeValue;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
-      var docImp = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
+      var docImp = require('./core/files/staffNS.xml.js').staffNS();
       commentToImport = doc.createComment("Document.importNode test for a COMMENT_NODE");
       commentImport = doc.importNode(commentToImport,true);
       nodeValue = commentImport.nodeValue;
@@ -1497,8 +1497,8 @@ describe("level2/core", () => {
       var piTarget;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
-      var docImp = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
+      var docImp = require('./core/files/staffNS.xml.js').staffNS();
       piToImport = doc.createProcessingInstruction("Target","Data");
       piImport = doc.importNode(piToImport,false);
       piTarget = piImport.target;
@@ -1532,7 +1532,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
       docType = domImpl.createDocumentType("l2:root","PUB",nullNS);
       publicId = docType.publicId;
@@ -1561,7 +1561,7 @@ describe("level2/core", () => {
       var systemId;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
       docType = domImpl.createDocumentType("l2:root","PUB","SYS");
       publicId = docType.publicId;
@@ -1616,7 +1616,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
       for(var indexN1006B = 0;indexN1006B < qualifiedNames.length; indexN1006B++) {
         qualifiedName = qualifiedNames[indexN1006B];
@@ -1657,7 +1657,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
 
       {
@@ -1703,7 +1703,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
 
       {
@@ -1744,7 +1744,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
 
       {
@@ -1788,7 +1788,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
       for(var indexN1005D = 0;indexN1005D < publicIds.length; indexN1005D++) {
         publicId = publicIds[indexN1005D];
@@ -1850,7 +1850,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
       for(var indexN10077 = 0;indexN10077 < qualifiedNames.length; indexN10077++) {
         qualifiedName = qualifiedNames[indexN10077];
@@ -1899,7 +1899,7 @@ describe("level2/core", () => {
       var state;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       domImpl = doc.implementation;
       state = domImpl.hasFeature("core","2.0");
       assert.ok(state, 'domimplementationFeaturecore');
@@ -1941,7 +1941,7 @@ describe("level2/core", () => {
       var state;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       domImpl = doc.implementation;
       state = domImpl.hasFeature("xml","2.0");
       assert.ok(state, 'domimplementationFeaturexmlVersion2');
@@ -1976,7 +1976,7 @@ describe("level2/core", () => {
       var attrNS;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       element = doc.createElementNS("namespaceURI","root");
       attribute1 = doc.createAttributeNS("http://www.w3.org/DOM/Level2","l2:att");
       newAttribute1 = element.setAttributeNodeNS(attribute1);
@@ -2017,7 +2017,7 @@ describe("level2/core", () => {
       var attrValue;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       element = doc.createElementNS("namespaceURI","root");
       attribute = doc.createAttributeNS("http://www.w3.org/DOM/Level2","l2:att");
       newAttribute1 = element.setAttributeNodeNS(attribute);
@@ -2053,7 +2053,7 @@ describe("level2/core", () => {
       var elementList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       element = doc.documentElement;
 
       elementList = element.getElementsByTagNameNS("**","*");
@@ -2086,7 +2086,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       element = doc.createElementNS("http://www.w3.org/DOM","root");
       child1 = doc.createElementNS("http://www.w3.org/DOM/Level1","dom:child");
       child2 = doc.createElementNS(nullNS,"child");
@@ -2125,7 +2125,7 @@ describe("level2/core", () => {
       var elementList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       element = doc.documentElement;
 
       elementList = element.getElementsByTagNameNS("http://www.altavista.com","*");
@@ -2154,7 +2154,7 @@ describe("level2/core", () => {
       var state;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       element = doc.documentElement;
 
       state = element.hasAttribute("");
@@ -2181,7 +2181,7 @@ describe("level2/core", () => {
       var newAttribute;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       element = doc.createElement("address");
       attribute = doc.createAttribute("domestic");
       state = element.hasAttribute("domestic");
@@ -2210,7 +2210,7 @@ describe("level2/core", () => {
       var newAttribute;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       element = doc.createElement("address");
       attribute = doc.createAttribute("domestic");
       newAttribute = element.setAttributeNode(attribute);
@@ -2240,7 +2240,7 @@ describe("level2/core", () => {
       var elementList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("*","employee");
       element = elementList.item(0);
       state = element.hasAttributeNS("http://www.w3.org/2000/xmlns/","xmlns");
@@ -2269,7 +2269,7 @@ describe("level2/core", () => {
       var newAttribute;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       element = doc.createElementNS("http://www.w3.org/DOM","address");
       attribute = doc.createAttributeNS("http://www.w3.org/DOM","domestic");
       newAttribute = element.setAttributeNode(attribute);
@@ -2302,7 +2302,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       element = doc.createElementNS("http://www.w3.org/DOM","address");
       assert.notEqual(element, null, 'element should be null');
       attribute = doc.createAttributeNS(nullNS,"domestic");
@@ -2332,7 +2332,7 @@ describe("level2/core", () => {
       var attribute;
       var newAttribute;
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       element = doc.createElementNS("http://www.w3.org/DOM","elem");
       attribute = doc.createAttributeNS("http://www.w3.org/DOM/Test/createAttributeNS","attr");
       newAttribute = element.setAttributeNodeNS(attribute);
@@ -2373,7 +2373,7 @@ describe("level2/core", () => {
       var length;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       element = doc.createElementNS("http://www.w3.org/DOM/Test/Level2","new:element");
       attribute1 = doc.createAttributeNS("http://www.w3.org/DOM/Test/att1","p1:att");
       attribute2 = doc.createAttributeNS("http://www.w3.org/DOM/Test/att1","p2:att");
@@ -2418,7 +2418,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("http://www.nist.gov","address");
       element1 = elementList.item(1);
       attribute = element1.getAttributeNodeNS(nullNS,"street");
@@ -2456,7 +2456,7 @@ describe("level2/core", () => {
       var newAttribute;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       element1 = doc.createElementNS("http://www.w3.org/DOM/Test","elem1");
       element2 = doc.createElementNS("http://www.w3.org/DOM/Test","elem2");
       attribute = doc.createAttributeNS("http://www.w3.org/DOM/Test","attr");
@@ -2495,7 +2495,7 @@ describe("level2/core", () => {
       var attrValue;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       element = doc.createElementNS("http://www.w3.org/DOM","dom:elem");
       element.setAttributeNS("http://www.w3.org/DOM/Test/setAttributeNS","attr","value");
       attribute = element.getAttributeNodeNS("http://www.w3.org/DOM/Test/setAttributeNS","attr");
@@ -2527,7 +2527,7 @@ describe("level2/core", () => {
       var attrValue;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       elementList = doc.getElementsByTagNameNS("*","address");
       element = elementList.item(0);
       element.setAttributeNS("http://www.w3.org/DOM/Test/setAttributeNS","this:street","Silver Street");
@@ -2561,7 +2561,7 @@ describe("level2/core", () => {
       var attrValue;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("emp:employee");
       element = elementList.item(0);
       assert.notEqual(element, null, 'element should be null');
@@ -2594,7 +2594,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       element = doc.createElementNS("http://www.w3.org/DOM/Test/L2","dom:elem");
 
       {
@@ -2628,7 +2628,7 @@ describe("level2/core", () => {
       var element;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       element = doc.createElementNS("http://www.w3.org/DOMTest/level2","dom:elem");
 
       {
@@ -2665,7 +2665,7 @@ describe("level2/core", () => {
     specify('elementsetattributens09', () => {
       var element;
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       element = doc.createElement("elem");
 
       element.setAttributeNS("","x","test");
@@ -2699,7 +2699,7 @@ describe("level2/core", () => {
       var testAddr;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       elementList = doc.getElementsByTagName("employee");
       testAddr = elementList.item(0);
 
@@ -2741,7 +2741,7 @@ describe("level2/core", () => {
       var attrValue;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("emp:address");
       testAddr = elementList.item(0);
       attrValue = testAddr.getAttributeNS(namespaceURI,localName);
@@ -2774,7 +2774,7 @@ describe("level2/core", () => {
       var attrValue;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       newAttribute = doc.createAttributeNS(namespaceURI,qualifiedName);
       elementList = doc.getElementsByTagName("emp:address");
       testAddr = elementList.item(0);
@@ -2808,7 +2808,7 @@ describe("level2/core", () => {
       var attrValue;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("emp:address");
       testAddr = elementList.item(0);
       assert.notEqual(testAddr, null, 'testAddr should be null');
@@ -2847,7 +2847,7 @@ describe("level2/core", () => {
       var attrValue;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       newAttribute = doc.createAttributeNS(namespaceURI,qualifiedName);
       elementList = doc.getElementsByTagName("emp:address");
       testAddr = elementList.item(0);
@@ -2877,7 +2877,7 @@ describe("level2/core", () => {
       var attrValue;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("emp:address");
       testAddr = elementList.item(0);
       assert.notEqual(testAddr, null, 'testAddr should be null');
@@ -2911,7 +2911,7 @@ describe("level2/core", () => {
       var attribute;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("emp:address");
       testAddr = elementList.item(0);
       assert.notEqual(testAddr, null, 'testAddr should be null');
@@ -2940,7 +2940,7 @@ describe("level2/core", () => {
       var attrName;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("emp:address");
       testAddr = elementList.item(0);
       assert.notEqual(testAddr, null, 'testAddr should be null');
@@ -2972,7 +2972,7 @@ describe("level2/core", () => {
       var tagname;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       element = doc.getElementById("CANADA");
       tagname = element.tagName;
 
@@ -2997,7 +2997,7 @@ describe("level2/core", () => {
       var element;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       element = doc.getElementById("Cancun");
       assert.equal(element, null, 'element should not be null');
     });
@@ -3025,7 +3025,7 @@ describe("level2/core", () => {
       var newList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       newList = doc.getElementsByTagNameNS(namespaceURI,localName);
 
       // adjusted for lack of entity expansion support
@@ -3055,7 +3055,7 @@ describe("level2/core", () => {
       var lname;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       newList = doc.getElementsByTagNameNS("*","employee");
       assert.equal(newList.length, 5, "employeeCount");
       newElement = newList.item(3);
@@ -3107,7 +3107,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("http://www.nist.gov","*");
       for(var indexN10076 = 0;indexN10076 < elementList.length; indexN10076++) {
         child = elementList.item(indexN10076);
@@ -3150,7 +3150,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("*","address");
       for(var indexN10059 = 0;indexN10059 < elementList.length; indexN10059++) {
         child = elementList.item(indexN10059);
@@ -3184,7 +3184,7 @@ describe("level2/core", () => {
       var elementList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS(namespaceURI,localName);
       assert.equal(elementList.length, 0, "throw_Size");
     });
@@ -3209,7 +3209,7 @@ describe("level2/core", () => {
       var elementList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("http://www.nomatch.com","address");
       assert.equal(elementList.length, 0, "matchSize");
     });
@@ -3234,7 +3234,7 @@ describe("level2/core", () => {
       var elementList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("http://www.nist.gov","address");
       assert.equal(elementList.length, 3, "addresses");
     });
@@ -3257,7 +3257,7 @@ describe("level2/core", () => {
       var newList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       docElem = doc.documentElement;
 
       newList = docElem.getElementsByTagNameNS("*","*");
@@ -3293,7 +3293,7 @@ describe("level2/core", () => {
       var docElem;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       docElem = doc.documentElement;
 
       newList = docElem.getElementsByTagNameNS("*","employee");
@@ -3350,7 +3350,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       docElem = doc.documentElement;
 
       elementList = docElem.getElementsByTagNameNS("http://www.nist.gov","*");
@@ -3397,7 +3397,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       docElem = doc.documentElement;
 
       elementList = docElem.getElementsByTagNameNS("*","address");
@@ -3432,7 +3432,7 @@ describe("level2/core", () => {
       var elementList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       docElem = doc.documentElement;
 
       elementList = docElem.getElementsByTagNameNS("http://www.nist.gov","nomatch");
@@ -3459,7 +3459,7 @@ describe("level2/core", () => {
       var elementList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       docElem = doc.documentElement;
 
       elementList = docElem.getElementsByTagNameNS("http://www.nomatch.com","address");
@@ -3486,7 +3486,7 @@ describe("level2/core", () => {
       var elementList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       docElem = doc.documentElement;
 
       elementList = docElem.getElementsByTagNameNS("http://www.nist.gov","address");
@@ -3519,7 +3519,7 @@ describe("level2/core", () => {
       var attrName;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("address");
       testEmployee = elementList.item(1);
       attributes = testEmployee.attributes;
@@ -3556,7 +3556,7 @@ describe("level2/core", () => {
       var newAttr;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("address");
       testEmployee = elementList.item(1);
       attributes = testEmployee.attributes;
@@ -3586,7 +3586,7 @@ describe("level2/core", () => {
       var state;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       elementList = doc.getElementsByTagName("address");
       testNode = elementList.item(4);
       state = testNode.hasAttribute("domestic");
@@ -3611,7 +3611,7 @@ describe("level2/core", () => {
       var state;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       elementList = doc.getElementsByTagName("address");
       testNode = elementList.item(0);
       state = testNode.hasAttribute("nomatch");
@@ -3637,7 +3637,7 @@ describe("level2/core", () => {
       var state;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("address");
       testNode = elementList.item(0);
       state = testNode.hasAttribute("dmstc:domestic");
@@ -3670,7 +3670,7 @@ describe("level2/core", () => {
       var state;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("address");
       testNode = elementList.item(0);
       state = testNode.hasAttributeNS(namespaceURI,localName);
@@ -3699,7 +3699,7 @@ describe("level2/core", () => {
       var state;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("address");
       testNode = elementList.item(0);
       state = testNode.hasAttributeNS(namespaceURI,localName);
@@ -3728,7 +3728,7 @@ describe("level2/core", () => {
       var state;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("emp:address");
       testNode = elementList.item(0);
       assert.notEqual(testNode, null, 'testNode should be null');
@@ -3758,7 +3758,7 @@ describe("level2/core", () => {
       var state;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("address");
       testNode = elementList.item(0);
       state = testNode.hasAttributeNS(namespaceURI,localName);
@@ -3776,7 +3776,7 @@ describe("level2/core", () => {
     specify('hasAttributeNS06', () => {
       var element;
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       element = doc.createElement("elem");
 
       element.setAttribute("x","test");
@@ -3805,7 +3805,7 @@ describe("level2/core", () => {
       var state;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       addrList = doc.getElementsByTagName("name");
       addrNode = addrList.item(0);
       state = addrNode.hasAttributes();
@@ -3830,7 +3830,7 @@ describe("level2/core", () => {
       var state;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       addrList = doc.getElementsByTagName("address");
       addrNode = addrList.item(0);
       state = addrNode.hasAttributes();
@@ -3859,8 +3859,8 @@ describe("level2/core", () => {
       var comment;
       var aNode;
       var ownerDocument;
-      var doc = require('./core/files/staffNS.xml').staffNS();
-      var aNewDoc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
+      var aNewDoc = require('./core/files/staffNS.xml.js').staffNS();
       comment = aNewDoc.createComment("this is a comment");
       aNode = doc.importNode(comment,false);
       ownerDocument = aNode.ownerDocument;
@@ -3893,8 +3893,8 @@ describe("level2/core", () => {
       var children;
       var child;
       var childValue;
-      var doc = require('../level1/core/files/staff.xml').staff();
-      var aNewDoc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
+      var aNewDoc = require('../level1/core/files/staff.xml.js').staff();
       docFrag = aNewDoc.createDocumentFragment();
       comment = aNewDoc.createComment("descendant1");
       aNode = docFrag.appendChild(comment);
@@ -3931,8 +3931,8 @@ describe("level2/core", () => {
       var hasChild;
       var ownerDocument;
       var addresses;
-      var doc = require('./core/files/staffNS.xml').staffNS();
-      var aNewDoc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
+      var aNewDoc = require('./core/files/staffNS.xml.js').staffNS();
       addresses = aNewDoc.getElementsByTagName("emp:address");
       element = addresses.item(0);
       assert.notEqual(element, null, 'element should be null');
@@ -3970,8 +3970,8 @@ describe("level2/core", () => {
       var addresses;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
-      var aNewDoc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
+      var aNewDoc = require('./core/files/staffNS.xml.js').staffNS();
       addresses = aNewDoc.getElementsByTagName("emp:address");
       element = addresses.item(0);
       assert.notEqual(element, null, 'element should be null');
@@ -4009,8 +4009,8 @@ describe("level2/core", () => {
       var aNode;
       var hasChild;
       var ownerDocument;
-      var doc = require('./core/files/staffNS.xml').staffNS();
-      var aNewDoc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
+      var aNewDoc = require('./core/files/staffNS.xml.js').staffNS();
       docFrag = aNewDoc.createDocumentFragment();
       aNode = doc.importNode(docFrag,false);
       hasChild = aNode.hasChildNodes();
@@ -4034,8 +4034,8 @@ describe("level2/core", () => {
     * @see http://www.w3.org/TR/DOM-Level-2-Core/core#Core-Document-importNode
     */
     specify('importNode14', () => {
-      var doc = require('./core/files/staffNS.xml').staffNS();
-      var aNewDoc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
+      var aNewDoc = require('./core/files/staffNS.xml.js').staffNS();
       var pi = aNewDoc.createProcessingInstruction("target1","data1");
       var aNode = doc.importNode(pi,false);
       assert.notEqual(aNode.ownerDocument, null, 'ownerDocument should be null');
@@ -4062,8 +4062,8 @@ describe("level2/core", () => {
     * @see http://www.w3.org/TR/DOM-Level-2-Core/core#Core-Document-importNode
     */
     specify('importNode15', () => {
-      var doc = require('./core/files/staffNS.xml').staffNS();
-      var aNewDoc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
+      var aNewDoc = require('./core/files/staffNS.xml.js').staffNS();
       var text = aNewDoc.createTextNode("this is text data");
       var aNode = doc.importNode(text,false);
       assert.notEqual(aNode.ownerDocument, null, 'ownerDocument should be null');
@@ -4092,8 +4092,8 @@ describe("level2/core", () => {
       var node;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
-      var anotherDoc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
+      var anotherDoc = require('./core/files/staffNS.xml.js').staffNS();
 
       {
         success = false;
@@ -4132,7 +4132,7 @@ describe("level2/core", () => {
       var localName;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("emp:address");
       testAddr = elementList.item(0);
       assert.notEqual(testAddr, null, 'testAddr should be null');
@@ -4162,7 +4162,7 @@ describe("level2/core", () => {
       var localName;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       createdNode = doc.createElement("test:employee");
       localName = createdNode.localName;
 
@@ -4189,7 +4189,7 @@ describe("level2/core", () => {
       var employeeLocalName;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("employee");
       testEmployee = elementList.item(0);
       employeeLocalName = testEmployee.localName;
@@ -4221,7 +4221,7 @@ describe("level2/core", () => {
       var attrName;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("http://www.nist.gov","address");
       element = elementList.item(1);
       attributes = element.attributes;
@@ -4254,7 +4254,7 @@ describe("level2/core", () => {
       var attrName;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       element = doc.createElementNS("http://www.w3.org/DOM/Test","root");
       newAttr1 = doc.createAttributeNS("http://www.w3.org/DOM/L1","L1:att");
       newAttribute = element.setAttributeNodeNS(newAttr1);
@@ -4292,7 +4292,7 @@ describe("level2/core", () => {
       var attrName;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("*","address");
       element = elementList.item(1);
       newAttr1 = doc.createAttributeNS("http://www.w3.org/DOM/L1","street");
@@ -4325,7 +4325,7 @@ describe("level2/core", () => {
       var elementList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("*","address");
       element = elementList.item(1);
       attributes = element.attributes;
@@ -4357,7 +4357,7 @@ describe("level2/core", () => {
       var attrName;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("*","address");
       element = elementList.item(1);
       attributesMap1 = element.attributes;
@@ -4397,7 +4397,7 @@ describe("level2/core", () => {
       var elementList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("http://www.nist.gov","address");
       element = elementList.item(1);
       attributes = element.attributes;
@@ -4429,7 +4429,7 @@ describe("level2/core", () => {
       var nodeName;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       element = doc.createElementNS("http://www.w3.org/DOM/Test","root");
       attribute1 = doc.createAttributeNS("http://www.w3.org/DOM/L1","L1:att");
       newAttribute = element.setAttributeNodeNS(attribute1);
@@ -4463,7 +4463,7 @@ describe("level2/core", () => {
       var elementList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("*","employee");
       element = elementList.item(0);
       attributes = element.attributes;
@@ -4496,7 +4496,7 @@ describe("level2/core", () => {
       var elementList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("http://www.nist.gov","employee");
       element = elementList.item(1);
       attributes = element.attributes;
@@ -4534,7 +4534,7 @@ describe("level2/core", () => {
       var elementList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("http://www.nist.gov","employee");
       element = elementList.item(1);
       attributes = element.attributes;
@@ -4573,7 +4573,7 @@ describe("level2/core", () => {
       var elementList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("http://www.nist.gov","address");
       element = elementList.item(1);
       attributes = element.attributes;
@@ -4613,7 +4613,7 @@ describe("level2/core", () => {
       var elementList;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("http://www.nist.gov","address");
       element = elementList.item(1);
       attributes = element.attributes;
@@ -4652,7 +4652,7 @@ describe("level2/core", () => {
       var attrName;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("http://www.nist.gov","address");
       element = elementList.item(0);
       attributes = element.attributes;
@@ -4689,7 +4689,7 @@ describe("level2/core", () => {
       var attrName;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       element = doc.createElementNS("http://www.w3.org/DOM/Test","root");
       attribute1 = doc.createAttributeNS("http://www.w3.org/DOM/L1","L1:att");
       attributes = element.attributes;
@@ -4721,7 +4721,7 @@ describe("level2/core", () => {
       var newNode;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("*","address");
       element = elementList.item(0);
       attributes = element.attributes;
@@ -4769,7 +4769,7 @@ describe("level2/core", () => {
       var newNode;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("*","address");
       element = elementList.item(0);
       attributes = element.attributes;
@@ -4814,7 +4814,7 @@ describe("level2/core", () => {
       var newNode;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagNameNS("*","address");
       element = elementList.item(0);
       attributes = element.attributes;
@@ -4861,7 +4861,7 @@ describe("level2/core", () => {
       var attrNamespaceURI;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("emp:address");
       testAddr = elementList.item(0);
       addrAttr = testAddr.getAttributeNodeNS("http://www.nist.gov","district");
@@ -4890,7 +4890,7 @@ describe("level2/core", () => {
       var attrNamespaceURI;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("emp:address");
       testAddr = elementList.item(0);
       assert.notEqual(testAddr, null, 'testAddr should be null');
@@ -4918,7 +4918,7 @@ describe("level2/core", () => {
       var employeeNamespace;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("employee");
       testEmployee = elementList.item(0);
       assert.notEqual(testEmployee, null, 'testEmployee should be null');
@@ -4945,7 +4945,7 @@ describe("level2/core", () => {
       var employeeNamespace;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("employee");
       testEmployee = elementList.item(1);
       employeeNamespace = testEmployee.namespaceURI;
@@ -4979,7 +4979,7 @@ describe("level2/core", () => {
       var localQAttrName;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       element = doc.createElementNS("http://www.w3.org/DOM/Test/elem","elem");
       qelement = doc.createElementNS("http://www.w3.org/DOM/Test/elem","qual:qelem");
       attr = doc.createAttributeNS("http://www.w3.org/DOM/Test/attr","attr");
@@ -5025,7 +5025,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       element = doc.createElementNS(nullNS,"elem");
       elementNS = doc.createElementNS("http://www.w3.org/DOM/Test/elem","qual:qelem");
       attr = doc.createAttributeNS(nullNS,"attr");
@@ -5063,7 +5063,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       domImpl = doc.implementation;
       docType = domImpl.createDocumentType("mydoc",nullID,nullID);
       ownerDoc = docType.ownerDocument;
@@ -5095,7 +5095,7 @@ describe("level2/core", () => {
 
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       domImpl = doc.implementation;
       docType = domImpl.createDocumentType("mydoc",nullNS,nullNS);
       newDoc = domImpl.createDocument("http://www.w3.org/DOM/Test","mydoc",docType);
@@ -5131,7 +5131,7 @@ describe("level2/core", () => {
       var attrPrefix;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       element = doc.createElementNS("http://www.w3.org/DOM/Test/elem","elem");
       qelement = doc.createElementNS("http://www.w3.org/DOM/Test/elem","qual:qelem");
       attr = doc.createAttributeNS("http://www.w3.org/DOM/Test/attr","attr");
@@ -5170,7 +5170,7 @@ describe("level2/core", () => {
       var hasAttributes;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       elementList = doc.getElementsByTagName("employee");
       element = elementList.item(0);
       hasAttributes = element.hasAttributes();
@@ -5208,7 +5208,7 @@ describe("level2/core", () => {
       var hasAttributes;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       domImpl = doc.implementation;
       newDoc = domImpl.createDocument("http://www.w3.org/DOM/Test","test",docType);
       element = newDoc.createElementNS("http://www.w3.org/DOM/Test","dom:elem");
@@ -5253,7 +5253,7 @@ describe("level2/core", () => {
       var data;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       root = doc.documentElement;
 
       root.normalize();
@@ -5286,7 +5286,7 @@ describe("level2/core", () => {
       var ownerDocument;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       ownerDocument = doc.ownerDocument;
 
       assert.equal(ownerDocument, null, 'ownerDocument should not be null');
@@ -5313,7 +5313,7 @@ describe("level2/core", () => {
       var name;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       addressList = doc.getElementsByTagName("address");
       testNode = addressList.item(0);
       attributes = testNode.attributes;
@@ -5344,7 +5344,7 @@ describe("level2/core", () => {
       var elementNode;
 
 
-      var doc = require('../level1/core/files/staff.xml').staff();
+      var doc = require('../level1/core/files/staff.xml.js').staff();
       newAttr = doc.createAttribute("newAttribute");
       elementNode = newAttr.ownerElement;
 
@@ -5374,7 +5374,7 @@ describe("level2/core", () => {
       var prefix;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       createdNode = doc.createElement("test:employee");
       prefix = createdNode.prefix;
 
@@ -5400,7 +5400,7 @@ describe("level2/core", () => {
       var prefix;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("emp:employee");
       testEmployee = elementList.item(0);
       assert.notEqual(testEmployee, null, 'testEmployee should be null');
@@ -5427,7 +5427,7 @@ describe("level2/core", () => {
       var prefix;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("employee");
       testEmployee = elementList.item(0);
       prefix = testEmployee.prefix;
@@ -5453,7 +5453,7 @@ describe("level2/core", () => {
       var publicId;
 
 
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       docType = doc.doctype;
 
       publicId = docType.publicId;
@@ -5479,7 +5479,7 @@ describe("level2/core", () => {
     * @see http://dom.spec.whatwg.org/#dom-element-removeattributens
     */
     specify('removeAttributeNS03', () => {
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       var elementList = doc.getElementsByTagName("emp:address");
       var testAddr = elementList.item(0);
       assert.equal(testAddr.removeAttributeNS("http://nonexistent","nonexistent"), undefined, "should be undefined");
@@ -5501,7 +5501,7 @@ describe("level2/core", () => {
     * @see http://www.w3.org/TR/DOM-Level-2-Core/core#ID-1074577549
     */
     specify('removeNamedItemNS01', () => {
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       var testAddress = doc.getElementsByTagName("address").item(1);
       var attributes = testAddress.attributes;
       var removedNode = attributes.removeNamedItemNS("http://www.usa.com","domestic");
@@ -5529,7 +5529,7 @@ describe("level2/core", () => {
     * @see http://www.w3.org/TR/DOM-Level-2-Core/core#xpointer(id('ID-removeNamedItemNS')/raises/exception[@name='DOMException']/descr/p[substring-before(.,':')='NOT_FOUND_ERR'])
     */
     specify('removeNamedItemNS02', () => {
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       var success;
       var namespaceURI = "http://www.usa.com";
       var localName = "domest";
@@ -5568,7 +5568,7 @@ describe("level2/core", () => {
     * @see http://www.w3.org/TR/DOM-Level-2-Core/core#xpointer(id('ID-ElSetAttrNS')/raises/exception[@name='DOMException']/descr/p[substring-before(.,':')='NAMESPACE_ERR'])
     */
     specify('setAttributeNS02', () => {
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       var success;
       var namespaceURI = "http://www.nist.gov";
       var qualifiedName = "emp:";
@@ -5610,7 +5610,7 @@ describe("level2/core", () => {
     * @see http://www.w3.org/TR/DOM-Level-2-Core/core#
     */
     specify('setAttributeNS04_modified', () => {
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       var resultNamespaceURI;
       var resultLocalName;
       var resultPrefix;
@@ -5643,7 +5643,7 @@ describe("level2/core", () => {
     * @see http://www.w3.org/TR/DOM-Level-2-Core/core#ID-ElGetAttrNS
     */
     specify('setAttributeNS05', () => {
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       var localName = "newAttr";
       var namespaceURI = "http://www.newattr.com";
       var qualifiedName = "emp:newAttr";
@@ -5671,7 +5671,7 @@ describe("level2/core", () => {
     * @see http://www.w3.org/TR/DOM-Level-2-Core/core#xpointer(id('ID-ElSetAttrNS')/raises/exception[@name='DOMException']/descr/p[substring-before(.,':')='NAMESPACE_ERR'])
     */
     specify('setAttributeNS06', () => {
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       var success;
       var namespaceURI = "http://www.nist.gov";
       var qualifiedName = "xml:qualifiedName";
@@ -5709,7 +5709,7 @@ describe("level2/core", () => {
     * @see http://www.w3.org/TR/DOM-Level-2-Core/core#xpointer(id('ID-ElSetAttrNS')/raises/exception[@name='DOMException']/descr/p[substring-before(.,':')='NAMESPACE_ERR'])
     */
     specify('setAttributeNS07', () => {
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       var success;
       var namespaceURI = "http://www.nist.gov";
       var qualifiedName = "xmlns";
@@ -5746,7 +5746,7 @@ describe("level2/core", () => {
     * @see http://www.w3.org/TR/DOM-Level-2-Core/core#ID-ElSetAttrNS
     */
     specify('setAttributeNS09', () => {
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       var localName = "newAttr";
       var namespaceURI = "http://www.newattr.com";
       var qualifiedName = "emp:newAttr";
@@ -5779,7 +5779,7 @@ describe("level2/core", () => {
     * @see http://www.w3.org/Bugs/Public/show_bug.cgi?id=525
     */
     specify('setAttributeNS10', () => {
-      var doc = require('../level1/core/files/hc_staff.xml').hc_staff();
+      var doc = require('../level1/core/files/hc_staff.xml.js').hc_staff();
       var success;
       var namespaceURI = "http://www.example.gov";
       var elementList;
@@ -5832,7 +5832,7 @@ describe("level2/core", () => {
       var appendedChild;
       var setAttr1;
       var setAttr2;
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("emp:address");
       testAddr = elementList.item(0);
       assert.notEqual(testAddr, null, 'empAddrNotNull');
@@ -5869,7 +5869,7 @@ describe("level2/core", () => {
     * @see http://www.w3.org/TR/DOM-Level-2-Core/core#ID-ElSetAtNodeNS
     */
     specify('setAttributeNodeNS03', () => {
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       var testAddr = doc.getElementsByTagName("emp:address").item(0);
       assert.notEqual(testAddr, null, 'testAddr should not be null');
       var newAttr = doc.createAttributeNS('http://www.newattr.com', 'emp:newAttr');
@@ -5894,7 +5894,7 @@ describe("level2/core", () => {
     * @see http://www.w3.org/TR/DOM-Level-2-Core/core#ID-F68D095
     */
     specify('setAttributeNodeNS04', () => {
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       var testAddr = doc.getElementsByTagName("emp:address").item(0);
       assert.notEqual(testAddr, null, 'testAddr should not be null');
       var newAttr = doc.createAttributeNS("http://www.nist.gov","xxx:domestic");
@@ -5927,7 +5927,7 @@ describe("level2/core", () => {
       var testAddress;
       var map;
       var setNode;
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       elementList = doc.getElementsByTagName("address");
       anotherElement = elementList.item(2);
       anotherMap = anotherElement.attributes;
@@ -5961,7 +5961,7 @@ describe("level2/core", () => {
     */
     specify('setNamedItemNS03', () => {
       var namespaceURI = "http://www.nist.gov";
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       var arg = doc.createAttributeNS(namespaceURI, "prefix:newAttr");
       arg.nodeValue = "newValue";
       var attributes = doc.getElementsByTagName("address").item(0).attributes;
@@ -5988,7 +5988,7 @@ describe("level2/core", () => {
     * @see http://www.w3.org/TR/DOM-Level-2-Core/core#ID-ElSetAtNodeNS
     */
     specify('setNamedItemNS05', () => {
-      var doc = require('./core/files/staffNS.xml').staffNS();
+      var doc = require('./core/files/staffNS.xml.js').staffNS();
       var arg = doc.createAttributeNS("http://www.usa.com", "dmstc:domestic");
       arg.nodeValue = "newValue";
       var attributes = doc.getElementsByTagName("address").item(0).attributes;
@@ -6004,7 +6004,7 @@ describe("level2/core", () => {
   // @author Mary Brady
   // @see http://www.w3.org/TR/DOM-Level-2-Core/core#ID-Core-DocType-systemId
   specify('systemId01', () => {
-    var doc = require('./core/files/staffNS.xml').staffNS();
+    var doc = require('./core/files/staffNS.xml.js').staffNS();
     assert.equal(doc.doctype.systemId, 'staffNS.dtd');
   });
 
@@ -6015,7 +6015,7 @@ describe("level2/core", () => {
    * @author Chris Carpita
    */
   specify('memoizationQueriesCleared', () => {
-    var doc = require('./core/files/staffNS.xml').staffNS();
+    var doc = require('./core/files/staffNS.xml.js').staffNS();
     var oldCount = doc.getElementsByTagNameNS("http://www.nist.gov", "address").length;
     var address = doc.createElementNS("http://www.nist.gov", "address");
     doc.getElementsByTagName('employee')[0].appendChild(address);

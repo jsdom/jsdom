@@ -1,5 +1,5 @@
 "use strict";
-const documentBench = require("../document-bench");
+const documentBench = require("../document-bench.js");
 
 const READ_COUNT = 100;
 const COLLECTIONS = [

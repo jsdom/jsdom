@@ -1,5 +1,5 @@
 "use strict";
-const documentBench = require("../document-bench");
+const documentBench = require("../document-bench.js");
 
 // Measures the lazy resolution path: accessing individual computed style
 // properties via getPropertyValue after getComputedStyle.

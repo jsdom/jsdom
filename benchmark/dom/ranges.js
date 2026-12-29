@@ -1,5 +1,5 @@
 "use strict";
-const documentBench = require("../document-bench");
+const documentBench = require("../document-bench.js");
 
 // Range mutation, sized along the two axes that matter for it: how much the
 // range covers, and how large the surrounding tree is. The second axis is the

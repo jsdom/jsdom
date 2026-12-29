@@ -167,7 +167,7 @@ export default (transformer, idl, implObj) => {
   if (isSimpleIDLType(idl.idlType, "long")) {
     const convertLong = transformer.addImport("webidl-conversions", "long");
     const parser = transformer.addImport(
-      "../../jsdom/living/helpers/strings",
+      "../../jsdom/living/helpers/strings.js",
       reflectAttr.name === "ReflectNonNegative" ? "parseNonNegativeInteger" : "parseInteger",
     );
 
@@ -182,7 +182,7 @@ export default (transformer, idl, implObj) => {
 
     let setterPrefix = "";
     if (reflectAttr.name === "ReflectNonNegative") {
-      const createDOMException = transformer.addImport("./DOMException", "create");
+      const createDOMException = transformer.addImport("./DOMException.js", "create");
       setterPrefix = `
         if (V < 0) {
           throw ${createDOMException}(
@@ -212,7 +212,7 @@ export default (transformer, idl, implObj) => {
   }
 
   if (isSimpleIDLType(idl.idlType, "unsigned long")) {
-    const helpers = "../../jsdom/living/helpers/strings";
+    const helpers = "../../jsdom/living/helpers/strings.js";
     const parseNonNegativeInteger = transformer.addImport(helpers, "parseNonNegativeInteger");
 
     const minimum =
@@ -224,7 +224,7 @@ export default (transformer, idl, implObj) => {
 
     let setterPrefix = "";
     if (reflectAttr.name === "ReflectPositive") {
-      const createDOMException = transformer.addImport("./DOMException", "create");
+      const createDOMException = transformer.addImport("./DOMException.js", "create");
       setterPrefix = `
         if (V === 0) {
           throw ${createDOMException}(
@@ -280,7 +280,7 @@ export default (transformer, idl, implObj) => {
   }
 
   if (isSimpleIDLType(idl.idlType, "double")) {
-    const helpers = "../../jsdom/living/helpers/strings";
+    const helpers = "../../jsdom/living/helpers/strings.js";
     const parseFloatingPointNumber = transformer.addImport(helpers, "parseFloatingPointNumber");
     const defaultValue = reflectDefault !== undefined ? reflectDefault : 0;
 
@@ -322,7 +322,7 @@ export default (transformer, idl, implObj) => {
   }
 
   if (isSimpleIDLType(idl.idlType, "SVGAnimatedString")) {
-    const createSVGAnimatedString = transformer.addImport("./SVGAnimatedString", "create");
+    const createSVGAnimatedString = transformer.addImport("./SVGAnimatedString.js", "create");
     checkAttributeNamespace(attrName);
     const deprecatedAttr = extractAttributeInfo(getExtAttrValue(idl, "ReflectDeprecated"));
     const initialValue = getExtAttrValue(idl, "ReflectInitial");
@@ -349,7 +349,7 @@ export default (transformer, idl, implObj) => {
 
   if (isSimpleIDLType(idl.idlType, "SVGAnimatedPreserveAspectRatio")) {
     const createSVGAnimatedPreserveAspectRatio = transformer.addImport(
-      "./SVGAnimatedPreserveAspectRatio",
+      "./SVGAnimatedPreserveAspectRatio.js",
       "create",
     );
     if (attrName !== "preserveAspectRatio") {
@@ -368,7 +368,7 @@ export default (transformer, idl, implObj) => {
   }
 
   if (isSimpleIDLType(idl.idlType, "SVGAnimatedRect")) {
-    const createSVGAnimatedRect = transformer.addImport("./SVGAnimatedRect", "create");
+    const createSVGAnimatedRect = transformer.addImport("./SVGAnimatedRect.js", "create");
     checkAttributeNamespace(attrName);
 
     return {
