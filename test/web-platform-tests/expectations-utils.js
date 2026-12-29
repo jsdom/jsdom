@@ -18,7 +18,7 @@ const unconditionalSkips = new Set([
 ]);
 const validReasons = new Set([...validInnerReasons, ...unconditionalSkips, "skip-without-canvas"]);
 
-const nodeVersionReasonPattern = /^(fail|skip)-node:(.+)$/;
+const nodeVersionReasonPattern = /^(fail|skip)-node:(.+)$/v;
 
 function parseNodeVersionReason(reason) {
   const match = nodeVersionReasonPattern.exec(reason);

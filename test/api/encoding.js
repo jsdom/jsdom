@@ -236,7 +236,7 @@ describe("API: encoding detection", () => {
     let server, host;
     before(() => {
       return createServer((req, res) => {
-        const [, fixture, query] = /^\/([^?]+)(\?.*)?$/.exec(req.url);
+        const [, fixture, query] = /^\/([^?]+)(\?.*)?$/v.exec(req.url);
 
         const headers = { "Content-Type": "text/html" };
         if (query === "?charset=csiso88598e") {
@@ -379,7 +379,7 @@ describe("API: encoding detection", () => {
     let server, host;
     before(() => {
       return createServer((req, res) => {
-        const [, fixture, query] = /^\/([^?]+)(\?.*)?$/.exec(req.url);
+        const [, fixture, query] = /^\/([^?]+)(\?.*)?$/v.exec(req.url);
 
         const headers = { "Content-Type": "application/xhtml+xml" };
         if (query === "?charset=csiso88598e") {

@@ -378,7 +378,7 @@ describe("jsdom/miscellaneous", () => {
   specify("issues_230_259", () => {
     const instr = `<html><body style="color: #ffffff; foo: bar"></body></html>`;
     const dom = new JSDOM(instr);
-    assert.ok(dom.serialize().match(/0: *color/) === null);
+    assert.ok(dom.serialize().match(/0: *color/v) === null);
   });
 
   // see: https://github.com/jsdom/jsdom/issues/262
@@ -388,7 +388,7 @@ describe("jsdom/miscellaneous", () => {
     a.setAttribute("style", "color:blue");
     a.style.setProperty("color", "red");
     assert.equal(
-      a.outerHTML.match(/style="/g).length,
+      a.outerHTML.match(/style="/gv).length,
       1,
       "style attribute must not be serialized twice",
     );
@@ -400,7 +400,7 @@ describe("jsdom/miscellaneous", () => {
     const a = document.createElement("a");
     a.style.width = "100%";
     assert.ok(
-      a.getAttribute("style").match(/^\s*width\s*:\s*100%\s*;?\s*$/),
+      a.getAttribute("style").match(/^\s*width\s*:\s*100%\s*;?\s*$/v),
       "style attribute must contain width",
     );
   });

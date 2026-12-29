@@ -119,7 +119,7 @@ test(() => {
     const { style } = reparsed.firstChild;
 
     // This regression concerns losing the declaration, independently of zero-length serialization.
-    assert_regexp_match(style.transform, /^translate\(0(?:px)?,\s*-50%\)$/);
+    assert_regexp_match(style.transform, /^translate\(0(?:px)?,\s*-50%\)$/v);
     assert_equals(style.fontSize, "10px");
     assert_equals(style.fontWeight, "bold");
   }

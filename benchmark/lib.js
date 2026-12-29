@@ -63,7 +63,7 @@ function renderTerminalTable(headers, rows) {
 }
 
 function escapeMarkdownCell(value) {
-  return String(value).replace(/\|/g, "\\|");
+  return String(value).replace(/\|/gv, "\\|");
 }
 
 function renderMarkdownTable(headers, rows) {

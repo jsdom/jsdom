@@ -12,7 +12,7 @@ function randomNames(property, value) {
   element.style.setProperty(property, value);
   const serialized = element.style.getPropertyValue(property);
   assert_not_equals(serialized, "", "The declaration parses");
-  return serialized.match(/\bua-[a-zA-Z0-9_-]+/g) || [];
+  return serialized.match(/\bua-[a-zA-Z0-9_\-]+/gv) || [];
 }
 
 test(() => {
@@ -68,8 +68,8 @@ test(() => {
   element.style.width = "random(1px, 2px)";
   element.style.height = "random(1px, 2px)";
   element.style.width = "random(3px, 4px)";
-  assert_array_equals(element.style.width.match(/\bua-[a-zA-Z0-9_-]+/g), ["ua-width-1"]);
-  assert_array_equals(element.style.height.match(/\bua-[a-zA-Z0-9_-]+/g), ["ua-height-1"]);
+  assert_array_equals(element.style.width.match(/\bua-[a-zA-Z0-9_\-]+/gv), ["ua-width-1"]);
+  assert_array_equals(element.style.height.match(/\bua-[a-zA-Z0-9_\-]+/gv), ["ua-height-1"]);
 }, "Occurrence numbering is local to each declaration parse");
 
 </script>

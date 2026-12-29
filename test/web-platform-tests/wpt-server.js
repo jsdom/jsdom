@@ -100,7 +100,7 @@ function nonSpammyWPTLog(buffer) {
 
   // Probing / on the ws and wss ports will cause a fallback, and log some messages about it.
   // Those are expected and are uninteresting.
-  if (/wss? on port \d+\] INFO - (No handler|Fallback to|"HEAD \/ HTTP)/.test(string)) {
+  if (/wss? on port \d+\] INFO - (No handler|Fallback to|"HEAD \/ HTTP)/v.test(string)) {
     return false;
   }
 
@@ -123,7 +123,7 @@ function quietWPTLog(buffer) {
 
 function terminateWPTOnKeyError(buffer) {
   const string = buffer.toString("utf-8");
-  const regKeyError = /KeyError:\s"(.+)"/;
+  const regKeyError = /KeyError:\s"(.+)"/v;
   if (regKeyError.test(string)) {
     const [, message] = regKeyError.exec(string);
     const err = new Error(message);

@@ -22,7 +22,7 @@ test(t => {
   t.add_cleanup(() => element.remove());
   const computed = getComputedStyle(element);
   assert_equals(computed.marginLeft, computed.marginRight);
-  assert_true(/^\d+(\.\d+)?px$/.test(computed.marginLeft));
+  assert_true(/^\d+(\.\d+)?px$/v.test(computed.marginLeft));
 }, "Nested random functions resolve using the same scoped base as top-level functions");
 
 test(t => {

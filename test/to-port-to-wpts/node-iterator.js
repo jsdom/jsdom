@@ -92,6 +92,8 @@ describe("node-contains", () => {
   specify("new NodeIterator() is not allowed", () => {
     const doc = load("test");
 
+    // Unicode case folding would also match `Illegal conſtructor`.
+    // eslint-disable-next-line require-unicode-regexp
     assert.throws(() => new doc.defaultView.NodeIterator(), /Illegal constructor/i);
   });
 

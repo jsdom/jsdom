@@ -242,7 +242,7 @@ describe("API: JSDOM class's methods", () => {
 
       assert.throws(
         () => script.runInContext(dom.getInternalVMContext(), { timeout: 50 }),
-        /Script execution timed out(?: after 50ms|\.)/,
+        /Script execution timed out(?: after 50ms|\.)/v,
       );
     });
   });
