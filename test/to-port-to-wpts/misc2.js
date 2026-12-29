@@ -263,11 +263,11 @@ describe("jsdom/miscellaneous", () => {
     );
 
     assert.ok(
-      anchor.outerHTML.indexOf("http://example.com/?a=b&amp;c=d") !== -1,
+      anchor.outerHTML.includes("http://example.com/?a=b&amp;c=d"),
       "outerHTML of anchor href should be entitified",
     );
 
-    assert.ok(anchor.innerHTML.indexOf("&lt;") === 0, "innerHTML of anchor should begin with &lt;");
+    assert.ok(anchor.innerHTML.startsWith("&lt;"), "innerHTML of anchor should begin with &lt;");
   });
 
   specify("parsing_and_serializing_unknown_entities", () => {
@@ -461,7 +461,7 @@ describe("jsdom/miscellaneous", () => {
     const onclick = a.getAttribute("onclick");
     assert.notEqual(onclick, null);
     assert.equal(onclick, "somefunction()");
-    assert.ok(dom.serialize().indexOf("onclick") > -1);
+    assert.ok(dom.serialize().includes("onclick"));
   });
 
   specify("issue_338_internal_nodelist_props", () => {
@@ -538,12 +538,9 @@ describe("jsdom/miscellaneous", () => {
       meta,
       "last element should be the new meta tag",
     );
-    assert.ok(dom.serialize().indexOf("<meta>") > -1, "meta should have open tag");
-    assert.equal(
-      dom.serialize().indexOf("</meta>"),
-      -1,
-      "meta should not be stringified with a closing tag",
-    );
+    const serialized = dom.serialize();
+    assert.ok(serialized.includes("<meta>"), "meta should have open tag");
+    assert.ok(!serialized.includes("</meta>"), "meta should not be stringified with a closing tag");
   });
 
   // these tests require file system access or they start a http server

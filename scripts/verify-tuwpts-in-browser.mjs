@@ -267,7 +267,7 @@ async function main() {
     filters.length > 0 ? testPaths.filter((p) => filters.some((f) => p.includes(f))) : testPaths;
 
   if (filtered.length === 0) {
-    console.error(`No tests found${filters.length ? ` matching: ${filters.join(", ")}` : ""}`);
+    console.error(`No tests found${filters.length > 0 ? ` matching: ${filters.join(", ")}` : ""}`);
     process.exit(1);
   }
 
