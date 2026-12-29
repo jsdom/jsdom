@@ -9,9 +9,9 @@
 "use strict";
 
 function assertConnected(expected, nodes, description) {
-  nodes.forEach((node, index) => {
+  for (const [index, node] of nodes.entries()) {
     assert_equals(node.isConnected, expected, `${description} (node ${index})`);
-  });
+  }
 }
 
 function chain(depth) {
@@ -48,7 +48,11 @@ test((t) => {
   const grandchild = children[0].appendChild(document.createElement("i"));
 
   document.body.append(fragment);
-  t.add_cleanup(() => children.forEach((child) => child.remove()));
+  t.add_cleanup(() => {
+    for (const child of children) {
+      child.remove();
+    }
+  });
   assert_false(fragment.isConnected, "the fragment itself");
   assertConnected(true, [...children, grandchild], "the fragment's former children");
 }, "Inserting a fragment connects its children but not the fragment");
