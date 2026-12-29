@@ -41,7 +41,7 @@ after(async () => {
 function enablePromisifiedServerDestroy(server) {
   enableDestroy(server);
   const originalDestroy = server.destroy;
-  server.destroy = function () {
+  server.destroy = function destroy() {
     activeServers.delete(this);
     return new Promise((resolve, reject) => {
       originalDestroy.call(this, (err) => {

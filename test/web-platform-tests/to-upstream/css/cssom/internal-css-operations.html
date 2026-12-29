@@ -51,7 +51,7 @@ test(t => {
   t.add_cleanup(() => {
     window.DOMException = OriginalDOMException;
   });
-  window.DOMException = function () {
+  window.DOMException = function DOMException() {
     throw new Error("Public constructor called");
   };
   assert_throws_dom("IndexSizeError", OriginalDOMException, () => sheet.deleteRule(2));

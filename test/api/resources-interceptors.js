@@ -1188,14 +1188,14 @@ describe("API: resources interceptors option", () => {
         const callOrder = [];
 
         function firstInterceptor(dispatch) {
-          return function (opts, handler) {
+          return function firstDispatch(opts, handler) {
             callOrder.push("first");
             return dispatch(opts, handler);
           };
         }
 
         function secondInterceptor(dispatch) {
-          return function (opts, handler) {
+          return function secondDispatch(opts, handler) {
             callOrder.push("second");
             return dispatch(opts, handler);
           };
@@ -1216,14 +1216,14 @@ describe("API: resources interceptors option", () => {
         let secondSawCustomData = false;
 
         function firstInterceptor(dispatch) {
-          return function (opts, handler) {
+          return function firstDispatch(opts, handler) {
             opts.opaque = { ...opts.opaque, customData: "from first interceptor" };
             return dispatch(opts, handler);
           };
         }
 
         function secondInterceptor(dispatch) {
-          return function (opts, handler) {
+          return function secondDispatch(opts, handler) {
             secondSawCustomData = opts.opaque?.customData === "from first interceptor";
             return dispatch(opts, handler);
           };
@@ -1244,7 +1244,7 @@ describe("API: resources interceptors option", () => {
         const callOrder = [];
 
         function rawInterceptor(dispatch) {
-          return function (opts, handler) {
+          return function rawDispatch(opts, handler) {
             callOrder.push("raw");
             return dispatch(opts, handler);
           };
@@ -1271,14 +1271,14 @@ describe("API: resources interceptors option", () => {
         const callOrder = [];
 
         function firstInterceptor(dispatch) {
-          return function (opts, handler) {
+          return function firstDispatch(opts, handler) {
             callOrder.push("first");
             return dispatch(opts, handler);
           };
         }
 
         function secondInterceptor(dispatch) {
-          return function (opts, handler) {
+          return function secondDispatch(opts, handler) {
             callOrder.push("second");
             return dispatch(opts, handler);
           };

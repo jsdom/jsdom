@@ -46,7 +46,7 @@ test(() => {
   const map = createMap();
   const receiver = {};
   const visited = [];
-  map.forEach(function (value, key, owner) {
+  map.forEach(function visitEntry(value, key, owner) {
     assert_equals(this, receiver);
     assert_equals(owner, map);
     assert_true(value instanceof Array);
