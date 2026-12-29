@@ -7,7 +7,7 @@
 // messages go to stderr so stdout stays parseable.
 
 const { parseArgs } = require("node:util");
-const { discoverSuites, filterSuites, runSuite } = require("./lib");
+const { discoverSuites, filterSuites, runSuite } = require("./lib.js");
 
 const { values } = parseArgs({
   options: {

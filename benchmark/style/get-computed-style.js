@@ -1,5 +1,5 @@
 "use strict";
-const documentBench = require("../document-bench");
+const documentBench = require("../document-bench.js");
 
 // Build the DOM once per task to measure repeated getComputedStyle() calls for
 // unchanged elements. These calls create computed-style objects without reading

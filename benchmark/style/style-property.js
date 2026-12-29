@@ -1,5 +1,5 @@
 "use strict";
-const documentBench = require("../document-bench");
+const documentBench = require("../document-bench.js");
 
 // Style benchmarks based on https://github.com/jsdom/jsdom/issues/3985
 

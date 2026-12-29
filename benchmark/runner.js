@@ -3,7 +3,7 @@
 /* eslint-disable no-console */
 
 const { parseArgs } = require("node:util");
-const { discoverSuites, filterSuites, runSuite, renderSuiteResults } = require("./lib");
+const { discoverSuites, filterSuites, runSuite, renderSuiteResults } = require("./lib.js");
 
 const { values } = parseArgs({
   options: {

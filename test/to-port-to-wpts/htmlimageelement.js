@@ -7,7 +7,7 @@ const { describe, specify } = require("mocha-sugar-free");
 
 const { JSDOM } = require("../..");
 const { Canvas } = require("../../lib/jsdom/utils.js");
-const toFileUrl = require("../util").toFileUrl(__dirname);
+const toFileUrl = require("../util.js").toFileUrl(__dirname);
 const { createServer, serverURL } = require("../api/helpers/servers.js");
 
 describe("htmlimageelement", () => {

@@ -1,5 +1,5 @@
 "use strict";
-const documentBench = require("../document-bench");
+const documentBench = require("../document-bench.js");
 
 // Rebuild the DOM before each iteration to measure getComputedStyle() with
 // invalidated element styles. These calls create computed-style objects without

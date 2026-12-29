@@ -2,7 +2,7 @@
 const assert = require("node:assert/strict");
 const { describe, specify } = require("mocha-sugar-free");
 
-const hc_staff = require("./html/files/hc_staff.html");
+const hc_staff = require("./html/files/hc_staff.html.js");
 
 describe("level1/html", () => {
 
@@ -18,7 +18,7 @@ describe("level1/html", () => {
    * @see http://www.w3.org/TR/1998/REC-DOM-Level-1-19981001/level-one-core#ID-B63ED1A31
    */
   specify("documentgetdoctypenodtd", () => {
-    let doc = require("./html/files/hc_nodtdstaff.html").hc_nodtdstaff();
+    let doc = require("./html/files/hc_nodtdstaff.html.js").hc_nodtdstaff();
     assert.equal(doc.doctype, null, "documentGetDocTypeNoDTDAssert");
   });
 

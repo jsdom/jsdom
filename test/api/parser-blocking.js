@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const { once } = require("node:events");
 const { describe, it } = require("mocha-sugar-free");
 const { JSDOM, VirtualConsole } = require("../..");
-const { createServer, serverURL } = require("./helpers/servers");
+const { createServer, serverURL } = require("./helpers/servers.js");
 
 describe("API: parser blocking", () => {
   for (const contentType of ["text/html", "application/xhtml+xml"]) {

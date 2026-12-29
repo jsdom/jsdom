@@ -10,7 +10,7 @@ const {
   compareSuites,
   renderComparisonTable,
   renderComparisonList,
-} = require("./lib");
+} = require("./lib.js");
 
 const { values, positionals } = parseArgs({
   options: {
