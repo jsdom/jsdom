@@ -5,7 +5,7 @@ const { pathToFileURL } = require("node:url");
 const { JSDOM } = require("..");
 
 exports.toFileUrl = (dirname) => {
-  return function (relativePath) {
+  return function toFileURL(relativePath) {
     return pathToFileURL(path.resolve(dirname, relativePath)).href;
   };
 };
@@ -13,7 +13,7 @@ exports.toFileUrl = (dirname) => {
 exports.load = (dirname) => {
   const fileCache = Object.create(null);
 
-  return function (name, options = {}) {
+  return function loadDocument(name, options = {}) {
     const file = path.resolve(dirname, "files/" + name + ".html");
 
     if (!options.url) {
