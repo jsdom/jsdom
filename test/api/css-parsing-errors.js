@@ -8,8 +8,8 @@ describe("CSS parsing errors", () => {
   for (const [description, sheetText] of [
     ["nested rules", "a {".repeat(1600) + "}".repeat(1600)],
     ["unclosed blocks", "{".repeat(20000)],
-    ["selector functions", ":not(".repeat(1600) + "a" + ")".repeat(1600) + " { color: red; }"],
-    ["value functions", "a { --value: " + "f(".repeat(1600) + "x" + ")".repeat(1600) + "; }"],
+    ["selector functions", `${":not(".repeat(1600)}a${")".repeat(1600)} { color: red; }`],
+    ["value functions", `a { --value: ${"f(".repeat(1600)}x${")".repeat(1600)}; }`],
   ]) {
     for (const insertion of ["document construction", "appendChild", "innerHTML"]) {
       it(`reports excessive ${description} during ${insertion} without aborting the DOM operation`, () => {

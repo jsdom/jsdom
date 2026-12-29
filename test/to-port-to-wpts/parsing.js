@@ -207,8 +207,8 @@ describe("jsdom/parsing", () => {
 
   specify("Missing <html> tags (GH-555)", () => {
     const doctype = '<!DOCTYPE html PUBLIC"-//W3C//DTD HTML 4.0//EN">';
-    const docA = new JSDOM(doctype + "<html><head><title></title></head><p>").window.document;
-    const docB = new JSDOM(doctype + "<head><title></title></head><p>").window.document;
+    const docA = new JSDOM(`${doctype}<html><head><title></title></head><p>`).window.document;
+    const docB = new JSDOM(`${doctype}<head><title></title></head><p>`).window.document;
 
     assert.equal(docA.querySelectorAll("p").length, 1);
     assert.equal(docB.querySelectorAll("p").length, 1);

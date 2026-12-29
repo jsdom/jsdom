@@ -113,7 +113,7 @@ module.exports = () => {
       beforeEach() {
         createSubtree();
         for (let i = 0; i < NODES; ++i) {
-          nodes[i].setAttribute("id", "named" + i);
+          nodes[i].setAttribute("id", `named${i}`);
         }
         document.body.appendChild(parent);
       },
@@ -127,7 +127,7 @@ module.exports = () => {
     "Window named access: Read single matches",
     () => {
       for (let i = 0; i < NODES; ++i) {
-        if (window["named" + i] !== nodes[i]) {
+        if (window[`named${i}`] !== nodes[i]) {
           throw new Error("Window named property unexpectedly missing");
         }
       }
@@ -136,7 +136,7 @@ module.exports = () => {
       beforeEach() {
         createSubtree();
         for (let i = 0; i < NODES; ++i) {
-          nodes[i].id = "named" + i;
+          nodes[i].id = `named${i}`;
         }
         document.body.appendChild(parent);
       },
@@ -148,7 +148,7 @@ module.exports = () => {
 
   bench.add("Window named access: Read misses without tracked names", () => {
     for (let i = 0; i < NODES; ++i) {
-      if (window["missingNamedProperty" + i] !== undefined) {
+      if (window[`missingNamedProperty${i}`] !== undefined) {
         throw new Error("Unexpected Window named property");
       }
     }

@@ -17,7 +17,7 @@ test(t => {
   }
   target.style.content = 'var(--value16, "fallback")';
   const computed = getComputedStyle(target);
-  assert_equals(computed.getPropertyValue("--value15"), "x ".repeat(32767) + "x");
+  assert_equals(computed.getPropertyValue("--value15"), `${"x ".repeat(32767)}x`);
   assert_equals(computed.getPropertyValue("--value16"), "");
   assert_equals(computed.content, '"fallback"');
 }, "Accepts a large expanded value and rejects the next doubling");

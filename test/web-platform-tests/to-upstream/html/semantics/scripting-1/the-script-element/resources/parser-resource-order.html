@@ -7,7 +7,7 @@ window.order = [];
 parent.documentReady();
 const blockingURL = new URLSearchParams(location.search).get("blocking").replaceAll("&", "&amp;");
 // eslint-disable-next-line no-useless-escape -- Keep the HTML parser from ending this script.
-document.write('<script src="' + blockingURL + '"><\/script>');
+document.write(`<script src="${blockingURL}"><\/script>`);
 </script>
 <iframe src="parser-resource-child.html"></iframe>
 <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkqAcAAIUAgUW0RjgAAAAASUVORK5CYII=">

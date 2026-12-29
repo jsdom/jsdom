@@ -42,8 +42,8 @@ promise_test(async t => {
   t.add_cleanup(() => frame.remove());
   const loadEvents = [];
   frame.addEventListener("load", () => loadEvents.push("iframe"));
-  frame.src = `resources/stop-pending-script.sub.html?stateKey=${stateKey}&attribute=` +
-    (mode === "blocking" ? "" : mode);
+  const attribute = mode === "blocking" ? "" : mode;
+  frame.src = `resources/stop-pending-script.sub.html?stateKey=${stateKey}&attribute=${attribute}`;
 
   // The response stays open until canceled, so there is no deadline for calling `stop()`.
   assert_equals(await nextRequestState(t, stateKey), "open", "The script request must have started");

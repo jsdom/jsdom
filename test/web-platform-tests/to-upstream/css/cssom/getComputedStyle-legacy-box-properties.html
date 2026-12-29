@@ -36,7 +36,7 @@ for (const [property, modern, initial, authored] of properties) {
     assert_equals(computed.getPropertyValue(property), authored);
     target.style.removeProperty(property);
     assert_equals(computed.getPropertyValue(property), initial);
-  }, property + " has its own initial and authored computed values");
+  }, `${property} has its own initial and authored computed values`);
 
   test(t => {
     const { parent, target } = fixture(t);
@@ -51,7 +51,7 @@ for (const [property, modern, initial, authored] of properties) {
     assert_equals(computed.getPropertyValue(property), initial);
     target.style.setProperty(property, "revert");
     assert_equals(computed.getPropertyValue(property), initial);
-  }, property + " follows CSS-wide defaulting independently of its parent");
+  }, `${property} follows CSS-wide defaulting independently of its parent`);
 
   test(t => {
     const { target } = fixture(t);
@@ -63,7 +63,7 @@ for (const [property, modern, initial, authored] of properties) {
     assert_equals(computed.getPropertyValue(property), authored);
     target.style.removeProperty(property);
     assert_equals(computed.getPropertyValue(property), initial);
-  }, property + " does not alias " + modern);
+  }, `${property} does not alias ${modern}`);
 }
 
 test(t => {

@@ -22,13 +22,14 @@ promise_test(async t => {
   t.add_cleanup(() => {
     delete window.parserStopped;
   });
-  frame.src = "/common/echo.py?content=" + encodeURIComponent(`<!doctype html><script>
+  const markup = `<!doctype html><script>
     window.events = [];
     window.addEventListener("load", () => events.push("load"));
     document.addEventListener("DOMContentLoaded", () => events.push("DOMContentLoaded"));
     window.stop();
     parent.parserStopped();
-  \x3C/script><p id="after"></p>`);
+  \x3C/script><p id="after"></p>`;
+  frame.src = `/common/echo.py?content=${encodeURIComponent(markup)}`;
   await stopped;
   const child = frame.contentWindow;
   assert_equals(child.document.readyState, "complete", "Aborting the parser completes document readiness");

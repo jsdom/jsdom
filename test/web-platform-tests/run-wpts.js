@@ -36,7 +36,7 @@ describe("web-platform-tests", () => {
         }
         runTestWithExpectations(testFilePath, expectationDataByTestFilePath, {
           runSingleWPT,
-          prefix: dir + "/",
+          prefix: `${dir}/`,
         });
       }
     });

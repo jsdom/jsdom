@@ -13,7 +13,7 @@ const activeServers = new Set();
 
 /** Returns the base URL (without trailing slash) for a running server. */
 function serverURL(server, { host = "127.0.0.1", scheme = "http" } = {}) {
-  return scheme + "://" + host + ":" + server.address().port;
+  return `${scheme}://${host}:${server.address().port}`;
 }
 
 /**
@@ -74,7 +74,7 @@ async function resourceServer(headers, body, { status = 200 } = {}) {
     server.destroy();
   });
 
-  return serverURL(server) + "/";
+  return `${serverURL(server)}/`;
 }
 
 /**
@@ -105,7 +105,7 @@ async function neverRequestedServer() {
     }
   }, 30);
 
-  return [serverURL(server) + "/", returnedPromise];
+  return [`${serverURL(server)}/`, returnedPromise];
 }
 
 /**
@@ -194,7 +194,7 @@ async function webSocketServer() {
     });
   });
 
-  return [server, serverURL(server, { scheme: "ws" }) + "/"];
+  return [server, `${serverURL(server, { scheme: "ws" })}/`];
 }
 
 /**
@@ -234,7 +234,7 @@ async function streamingServer() {
   });
 
   return [
-    serverURL(server) + "/",
+    `${serverURL(server)}/`,
     {
       headersReceived,
       aborted,
@@ -257,7 +257,7 @@ async function recordingServer(recorder) {
     server.destroy();
   });
 
-  return serverURL(server) + "/";
+  return `${serverURL(server)}/`;
 }
 
 /**
@@ -287,9 +287,9 @@ async function redirectServer(
     }
   });
 
-  const base = serverURL(server) + "/";
+  const base = `${serverURL(server)}/`;
 
-  return [base + "1", base + "2"];
+  return [`${base}1`, `${base}2`];
 }
 
 module.exports = {

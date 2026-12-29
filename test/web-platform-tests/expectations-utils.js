@@ -75,7 +75,7 @@ exports.checkToRunFile = (toRunFilename, possibleTestFilePaths) => {
     }
     lastDir = doc.DIR;
 
-    const prefix = doc.DIR + "/";
+    const prefix = `${doc.DIR}/`;
     const testFilePaths = possibleTestFilePaths.filter((testFilePath) =>
       testFilePath.startsWith(prefix),
     );
@@ -164,10 +164,7 @@ exports.prepareExpectations = (expectations, possibleTestFilePaths, { prefix = "
 
     if (pattern < lastPattern) {
       throw new Error(
-        "Bad lexicographical expectation pattern sorting in WPT expectations: " +
-          pattern +
-          " should come before " +
-          lastPattern,
+        `Bad lexicographical expectation pattern sorting in WPT expectations: ${pattern} should come before ${lastPattern}`,
       );
     }
     lastPattern = pattern;

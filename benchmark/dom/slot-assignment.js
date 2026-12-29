@@ -27,7 +27,7 @@ module.exports = () => {
 
   const host = document.createElement("div");
   const shadow = host.attachShadow({ mode: "open" });
-  shadow.innerHTML = "<slot></slot>" + "<span></span>".repeat(2000);
+  shadow.innerHTML = `<slot></slot>${"<span></span>".repeat(2000)}`;
   const slot = shadow.firstChild;
   const text = host.appendChild(document.createTextNode("text"));
 

@@ -45,7 +45,8 @@ promise_test(async t => {
     delete window.documentReady;
   });
   const loaded = new EventWatcher(t, frame, "load").wait_for("load");
-  frame.src = "resources/ordered-dynamic-scripts.html?" + new URLSearchParams({ first: first.url, second: second.url });
+  const params = new URLSearchParams({ first: first.url, second: second.url });
+  frame.src = `resources/ordered-dynamic-scripts.html?${params}`;
   document.body.append(frame);
   const child = await ready;
   assert_equals(child.document.readyState, "interactive");

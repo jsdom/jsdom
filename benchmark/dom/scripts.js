@@ -35,18 +35,14 @@ module.exports = () => {
   });
 
   bench.add("parse and execute 100 inline XML scripts", () => {
-    const dom = new JSDOM(
-      `<html xmlns="http://www.w3.org/1999/xhtml">` +
-        `<script>${source}</script>`.repeat(100) +
-        `</html>`,
-      {
-        contentType: "application/xhtml+xml",
-        runScripts: "dangerously",
-        beforeParse(scriptWindow) {
-          scriptWindow.scriptCount = 0;
-        },
+    const scripts = `<script>${source}</script>`.repeat(100);
+    const dom = new JSDOM(`<html xmlns="http://www.w3.org/1999/xhtml">${scripts}</html>`, {
+      contentType: "application/xhtml+xml",
+      runScripts: "dangerously",
+      beforeParse(scriptWindow) {
+        scriptWindow.scriptCount = 0;
       },
-    );
+    });
     dom.window.close();
   });
 

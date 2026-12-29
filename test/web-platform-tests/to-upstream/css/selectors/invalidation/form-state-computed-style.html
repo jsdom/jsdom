@@ -20,7 +20,7 @@ function createFixture(t, markup, pseudo) {
   `;
   const form = document.createElement("form");
   form.className = "container";
-  form.innerHTML = markup + '<span class="sibling"></span><span class="inherited"></span>';
+  form.innerHTML = `${markup}<span class="sibling"></span><span class="inherited"></span>`;
   const control = form.firstElementChild;
   control.className = "control";
   document.body.append(style, form);

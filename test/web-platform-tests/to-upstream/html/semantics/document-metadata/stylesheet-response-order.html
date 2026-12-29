@@ -22,7 +22,8 @@ promise_test(async t => {
     delete window.documentReady;
   });
   const loaded = new EventWatcher(t, frame, "load").wait_for("load");
-  frame.src = "resources/stylesheet-response-order.html?" + new URLSearchParams({ first: first.url });
+  const params = new URLSearchParams({ first: first.url });
+  frame.src = `resources/stylesheet-response-order.html?${params}`;
   document.body.append(frame);
   const child = await ready;
   assert_equals(child.document.readyState, "interactive");

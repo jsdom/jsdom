@@ -202,7 +202,7 @@ describe("API: JSDOM.fromURL()", () => {
           const dom = await JSDOM.fromURL(fullURL);
           assert.equal(dom.window.document.URL, fullURL);
           assert.equal(dom.window.location.href, fullURL);
-          assert.equal(dom.window.location.pathname, "/" + path);
+          assert.equal(dom.window.location.pathname, `/${path}`);
           assert.equal(dom.window.location.search, search);
           assert.equal(dom.window.location.hash, fragment);
         });
@@ -221,8 +221,8 @@ describe("API: JSDOM.fromURL()", () => {
             "Content-Type": "text/html",
           });
 
-          const dom = await JSDOM.fromURL(requestURL + "#fragment");
-          assert.equal(dom.window.document.URL, responseURL + "#fragment");
+          const dom = await JSDOM.fromURL(`${requestURL}#fragment`);
+          assert.equal(dom.window.document.URL, `${responseURL}#fragment`);
           assert.equal(dom.window.location.hash, "#fragment");
         });
       });

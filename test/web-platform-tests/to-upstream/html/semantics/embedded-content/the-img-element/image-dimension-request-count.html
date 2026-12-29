@@ -26,7 +26,7 @@ for (const [dimensions, timing, description] of [
     const frame = document.createElement("iframe");
     t.add_cleanup(() => frame.remove());
     const loaded = new EventWatcher(t, frame, "load").wait_for("load");
-    frame.src = "resources/image-dimension-request-count.py?" + parameters;
+    frame.src = `resources/image-dimension-request-count.py?${parameters}`;
     document.body.append(frame);
     await loaded;
 
@@ -35,7 +35,7 @@ for (const [dimensions, timing, description] of [
     assert_equals(image.naturalWidth, 1);
     assert_equals(image.naturalHeight, 1);
     parameters.set("action", "count");
-    const count = await requestResource("resources/image-dimension-request-count.py?" + parameters);
+    const count = await requestResource(`resources/image-dimension-request-count.py?${parameters}`);
     assert_equals(count, "1", "The server received one image request");
   }, `A parser-created image with ${description} is fetched once`);
 }
