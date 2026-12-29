@@ -133,11 +133,13 @@ describe("node-contains", () => {
         case "pointerBeforeReferenceNode":
         case "whatToShow":
         case "filter":
-        case "toString":
+        case "toString": {
           assert.ok(!Object.hasOwn(it, key), `${key} should not be an 'own' property`);
           break;
-        default:
+        }
+        default: {
           assert.ok(false, `${key} is not a valid NodeIterator property`);
+        }
       }
     }
   });

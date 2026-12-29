@@ -22,27 +22,32 @@ describe("API: HTTP/2 resource loading", () => {
     server.on("request", (req, res) => {
       requests.push({ path: req.url, version: req.httpVersion });
       switch (req.url) {
-        case "/document.html":
+        case "/document.html": {
           res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
           res.end("<p>Héllo</p>");
           break;
-        case "/page/index.html":
+        }
+        case "/page/index.html": {
           res.writeHead(200, { "Content-Type": "text/html" });
           res.end(
             `<!DOCTYPE html><link rel="stylesheet" href="style.css"><script src="script.js"></script>`,
           );
           break;
-        case "/page/style.css":
+        }
+        case "/page/style.css": {
           res.writeHead(200, { "Content-Type": "text/css" });
           res.end("body { color: rgb(1 2 3); }");
           break;
-        case "/page/script.js":
+        }
+        case "/page/script.js": {
           res.writeHead(200, { "Content-Type": "text/javascript" });
           res.end("window.scriptRan = true;");
           break;
-        default:
+        }
+        default: {
           res.writeHead(404);
           res.end();
+        }
       }
     });
     server.listen(0, "127.0.0.1");

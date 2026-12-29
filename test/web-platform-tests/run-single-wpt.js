@@ -86,16 +86,20 @@ function formatFailedTest(test, expectationsFilenameForErrorMessage) {
       return `Unexpected passing test: ${JSON.stringify(test.name)}${message}`;
     }
     case test.FAIL:
-    case test.PRECONDITION_FAILED:
+    case test.PRECONDITION_FAILED: {
       return `Failed in ${JSON.stringify(test.name)}:\n${test.message}\n\n${test.stack}`;
-    case test.TIMEOUT:
+    }
+    case test.TIMEOUT: {
       return `Timeout in ${JSON.stringify(test.name)}:\n${test.message}\n\n${test.stack}`;
-    case test.NOTRUN:
+    }
+    case test.NOTRUN: {
       return `Uncompleted test ${JSON.stringify(test.name)}:\n${test.message}\n\n${test.stack}`;
-    default:
+    }
+    default: {
       throw new RangeError(
         `Unexpected test status: ${test.status} (test: ${JSON.stringify(test.name)})`,
       );
+    }
   }
 }
 
