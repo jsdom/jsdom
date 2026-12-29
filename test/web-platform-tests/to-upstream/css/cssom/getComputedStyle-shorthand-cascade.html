@@ -211,8 +211,8 @@ test(t => {
     .target { margin: var(--missing); }
   `);
   const computed = getComputedStyle(element);
-  assert_equals(parseFloat(computed.marginTop), 0);
-  assert_equals(parseFloat(computed.marginLeft), 0);
+  assert_equals(Number.parseFloat(computed.marginTop), 0);
+  assert_equals(Number.parseFloat(computed.marginLeft), 0);
 }, "An unresolved shorthand overrides earlier longhand declarations");
 
 test(t => {
@@ -236,8 +236,8 @@ test(t => {
   const child = document.createElement("div");
   child.style.paddingLeft = "inherit";
   element.append(child);
-  assert_equals(parseFloat(getComputedStyle(child).paddingLeft), 0);
-  assert_equals(parseFloat(getComputedStyle(element).paddingLeft), 0);
+  assert_equals(Number.parseFloat(getComputedStyle(child).paddingLeft), 0);
+  assert_equals(Number.parseFloat(getComputedStyle(element).paddingLeft), 0);
 }, "An important unresolved shorthand also participates in on-demand inheritance");
 
 test(t => {
