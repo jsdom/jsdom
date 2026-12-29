@@ -5,8 +5,12 @@
   "server_host": null,
   "ports": {
     "h2": [10002],
-    "http": [10000, "auto"],
-    "https": [10443, "auto"],
+    "http": [10000, 10003],
+    "http-local": [10004],
+    "http-public": [10005],
+    "https": [10443, 10445],
+    "https-local": [10446],
+    "https-public": [10447],
     "ws": [10001],
     "wss": [10444]
   },
