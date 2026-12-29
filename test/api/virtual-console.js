@@ -206,6 +206,18 @@ describe("API: virtual consoles", () => {
         );
       });
 
+      it("should forward the error message when the reported value is null", () => {
+        const messages = [];
+        const virtualConsole = new VirtualConsole().forwardTo({
+          error: (message) => messages.push(message),
+        });
+        const { window } = new JSDOM("", { virtualConsole });
+
+        window.reportError(null);
+
+        assert.deepEqual(messages, ["Uncaught null"]);
+      });
+
       it('should not forward to the error method when set to "none"', () => {
         let called = false;
         const virtualConsole = new VirtualConsole().forwardTo(

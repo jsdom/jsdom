@@ -247,7 +247,7 @@ virtualConsole.forwardTo(console);
 
 There is also a special event, `"jsdomError"`, which will fire with error objects to report errors from jsdom itself. This is similar to how error messages often show up in web browser consoles, even if they are not initiated by `console.error`.
 
-As mentioned above, the default behavior for jsdom is to send these to the Node.js console. This done via `console.error(jsdomError.message)`, or in the case of `"unhandled-exception"`-type jsdom errors that occur from scripts running in the jsdom, via `console.error(jsdomError.cause.stack)`. Using `forwardTo()` will give the same behavior. If you want a non-default behavior, you can customize it in the following ways:
+As mentioned above, the default behavior for jsdom is to send these to the Node.js console. This done via `console.error(jsdomError.message)`, or in the case of `"unhandled-exception"`-type jsdom errors that occur from scripts running in the jsdom, via `console.error(jsdomError.cause.stack)` if the thrown value has a readable stack. Using `forwardTo()` will give the same behavior. If you want a non-default behavior, you can customize it in the following ways:
 
 ```js
 // Do not send any jsdom errors to the Node.js console:
@@ -283,7 +283,7 @@ The details for each type of jsdom error, listed by their `type` property, are:
   - `cause` property: the exception object from the internal Node.js network calls jsdom made when retrieving the resource, or from the developer's custom resource loader
   - `url` property: the URL of the resource that was attempted to be fetched
 - `"unhandled-exception"`: a [script execution](#executing-scripts) error that was not handled by a `Window` `"error"` event listener
-  - `cause` property: contains the original exception object
+  - `cause` property: contains the original exception
 - `"xml-parsing"`: an XML syntax error encountered after document parsing resumed asynchronously
   - `cause` property: the `SyntaxError` exception that would have been thrown during synchronous construction
 
