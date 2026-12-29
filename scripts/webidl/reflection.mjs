@@ -102,20 +102,21 @@ export default (transformer, idl, implObj) => {
   }
 
   // For all these cases, we'll process them later, but we do the checks now.
-  if (reflectAttr.name === "ReflectNonNegative") {
-    if (!isSimpleIDLType(idl.idlType, "long")) {
-      throw new Error("[ReflectNonNegative] specified on non-long IDL attribute");
-    }
+  if (reflectAttr.name === "ReflectNonNegative" && !isSimpleIDLType(idl.idlType, "long")) {
+    throw new Error("[ReflectNonNegative] specified on non-long IDL attribute");
   }
-  if (reflectAttr.name === "ReflectPositive") {
-    if (!isSimpleIDLType(idl.idlType, "unsigned long") && !isSimpleIDLType(idl.idlType, "double")) {
-      throw new Error("[ReflectPositive] specified on non-unsigned long, non-double IDL attribute");
-    }
+  if (
+    reflectAttr.name === "ReflectPositive" &&
+    !isSimpleIDLType(idl.idlType, "unsigned long") &&
+    !isSimpleIDLType(idl.idlType, "double")
+  ) {
+    throw new Error("[ReflectPositive] specified on non-unsigned long, non-double IDL attribute");
   }
-  if (reflectAttr.name === "ReflectPositiveWithFallback") {
-    if (!isSimpleIDLType(idl.idlType, "unsigned long")) {
-      throw new Error("[ReflectPositiveWithFallback] specified on non-unsigned long IDL attribute");
-    }
+  if (
+    reflectAttr.name === "ReflectPositiveWithFallback" &&
+    !isSimpleIDLType(idl.idlType, "unsigned long")
+  ) {
+    throw new Error("[ReflectPositiveWithFallback] specified on non-unsigned long IDL attribute");
   }
 
   if (isSimpleIDLType(idl.idlType, "DOMString") || isSimpleIDLType(idl.idlType, "USVString")) {
