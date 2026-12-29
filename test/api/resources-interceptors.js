@@ -151,11 +151,13 @@ describe("API: resources interceptors option", () => {
               (dispatch) => (options, handler) => {
                 if (options.origin === targetOrigin) {
                   // Abort the completed cached response before the target supplies its controller.
-                  redirectCompleted.promise.then((controller) => {
-                    controller.abort(firstReason);
-                    controller.abort(new Error("second abort"));
-                    dispatch(options, handler);
-                  });
+                  redirectCompleted.promise
+                    .then((controller) => {
+                      controller.abort(firstReason);
+                      controller.abort(new Error("second abort"));
+                      dispatch(options, handler);
+                    })
+                    .catch((error) => handler.onResponseError(null, error));
                   return true;
                 }
                 return dispatch(options, {
@@ -996,10 +998,7 @@ describe("API: resources interceptors option", () => {
     it("should maintain script execution order regardless of interceptor timing", async () => {
       // Script1 uses async delay, script2 returns immediately
       // Script1 should execute before script2 even though script2's response is ready first
-      let script1Resolve;
-      const script1Promise = new Promise((resolve) => {
-        script1Resolve = resolve;
-      });
+      const script1 = Promise.withResolvers();
       const allDone = Promise.withResolvers();
 
       const dom = new JSDOM(
@@ -1012,7 +1011,7 @@ describe("API: resources interceptors option", () => {
               requestInterceptor(async (request) => {
                 if (request.url.endsWith("/script1.js")) {
                   // Wait for signal before returning - simulates async file read
-                  await script1Promise;
+                  await script1.promise;
                   return new Response("window.order = (window.order || '') + '1';", {
                     headers: { "Content-Type": "application/javascript" },
                   });
@@ -1037,7 +1036,7 @@ describe("API: resources interceptors option", () => {
       dom.window.allDone = allDone.resolve;
 
       // Release script1's interceptor after a microtask, so script2's response is "ready" first
-      Promise.resolve().then(() => script1Resolve());
+      queueMicrotask(script1.resolve);
 
       await allDone.promise;
       assert.equal(dom.window.order, "12", "Scripts must run in document order (1 before 2)");

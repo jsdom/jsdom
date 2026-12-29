@@ -101,7 +101,7 @@ function formatFailedTest(test, expectationsFilenameForErrorMessage) {
   }
 }
 
-function createJSDOM(urlPrefix, testPath, expectFail, expectationsFilenameForErrorMessage) {
+async function createJSDOM(urlPrefix, testPath, expectFail, expectationsFilenameForErrorMessage) {
   const unhandledExceptions = [];
 
   let allowUnhandledExceptions = false;
@@ -120,7 +120,7 @@ function createJSDOM(urlPrefix, testPath, expectFail, expectationsFilenameForErr
     }
   });
 
-  return JSDOM.fromURL(urlPrefix + testPath, {
+  const { window } = await JSDOM.fromURL(urlPrefix + testPath, {
     runScripts: "dangerously",
     virtualConsole,
     resources: {
@@ -129,162 +129,158 @@ function createJSDOM(urlPrefix, testPath, expectFail, expectationsFilenameForErr
     },
     pretendToBeVisual: true,
     storageQuota: 100000, // Filling the default quota takes about a minute between two WPTs
-  }).then((dom) => {
-    const { window } = dom;
+  });
 
-    return new Promise((resolve, reject) => {
-      const errors = [];
+  return new Promise((resolve, reject) => {
+    const errors = [];
 
-      window.shimTest = () => {
-        // Results are reported through callbacks, so do not build a report in each test document.
-        window.setup({ output: false });
+    window.shimTest = () => {
+      // Results are reported through callbacks, so do not build a report in each test document.
+      window.setup({ output: false });
 
-        const oldSetup = window.setup;
-        window.setup = (options) => {
-          if (options.allow_uncaught_exception) {
-            allowUnhandledExceptions = true;
+      const oldSetup = window.setup;
+      window.setup = (options) => {
+        if (options.allow_uncaught_exception) {
+          allowUnhandledExceptions = true;
+        }
+        oldSetup(options);
+      };
+
+      // Overriding assert_throws_js and friends in order to allow us to throw exceptions from another realm. See
+      // https://github.com/jsdom/jsdom/issues/2727 for more information.
+
+      function assertThrowsJSImpl(constructor, func, description, assertionType) {
+        try {
+          func.call(this);
+          window.assert_true(false, `${assertionType}: ${description}: ${func} did not throw`);
+        } catch (e) {
+          if (e instanceof window.AssertionError) {
+            throw e;
           }
-          oldSetup(options);
-        };
 
-        // Overriding assert_throws_js and friends in order to allow us to throw exceptions from another realm. See
-        // https://github.com/jsdom/jsdom/issues/2727 for more information.
+          // Basic sanity-checks on the thrown exception.
+          window.assert_true(
+            typeof e === "object",
+            `${assertionType}: ${description}: ${func} threw ${e} with type ${typeof e}, not an object`,
+          );
 
-        function assertThrowsJSImpl(constructor, func, description, assertionType) {
-          try {
-            func.call(this);
-            window.assert_true(false, `${assertionType}: ${description}: ${func} did not throw`);
-          } catch (e) {
-            if (e instanceof window.AssertionError) {
-              throw e;
+          window.assert_true(
+            e !== null,
+            `${assertionType}: ${description}: ${func} threw null, not an object`,
+          );
+
+          // Basic sanity-check on the passed-in constructor
+          window.assert_true(
+            typeof constructor === "function",
+            `${assertionType}: ${description}: ${constructor} is not a constructor`,
+          );
+          let obj = constructor;
+          while (obj) {
+            if (typeof obj === "function" && obj.name === "Error") {
+              break;
             }
-
-            // Basic sanity-checks on the thrown exception.
-            window.assert_true(
-              typeof e === "object",
-              `${assertionType}: ${description}: ${func} threw ${e} with type ${typeof e}, not an object`,
-            );
-
-            window.assert_true(
-              e !== null,
-              `${assertionType}: ${description}: ${func} threw null, not an object`,
-            );
-
-            // Basic sanity-check on the passed-in constructor
-            window.assert_true(
-              typeof constructor === "function",
-              `${assertionType}: ${description}: ${constructor} is not a constructor`,
-            );
-            let obj = constructor;
-            while (obj) {
-              if (typeof obj === "function" && obj.name === "Error") {
-                break;
-              }
-              obj = Object.getPrototypeOf(obj);
-            }
-            window.assert_true(
-              obj !== null && obj !== undefined,
-              `${assertionType}: ${description}: ${constructor} is not an Error subtype`,
-            );
-
-            // And checking that our exception is reasonable
-            window.assert_equals(
-              e.name,
-              constructor.name,
-              `${assertionType}: ${description}: ${func} threw ${e} (${e.name}) ` +
-                `expected instance of ${constructor.name}`,
-            );
+            obj = Object.getPrototypeOf(obj);
           }
+          window.assert_true(
+            obj !== null && obj !== undefined,
+            `${assertionType}: ${description}: ${constructor} is not an Error subtype`,
+          );
+
+          // And checking that our exception is reasonable
+          window.assert_equals(
+            e.name,
+            constructor.name,
+            `${assertionType}: ${description}: ${func} threw ${e} (${e.name}) ` +
+              `expected instance of ${constructor.name}`,
+          );
+        }
+      }
+
+      // eslint-disable-next-line camelcase
+      window.assert_throws_js = (constructor, func, description) => {
+        assertThrowsJSImpl(constructor, func, description, "assert_throws_js");
+      };
+      // eslint-disable-next-line camelcase
+      window.promise_rejects_js = (test, expected, promise, description) => {
+        return promise
+          .then(test.unreached_func("Should have rejected: " + description))
+          .catch((e) => {
+            assertThrowsJSImpl(
+              expected,
+              () => {
+                throw e;
+              },
+              description,
+              "promise_reject_js",
+            );
+          });
+      };
+
+      window.add_result_callback((test) => {
+        if (
+          test.status === test.FAIL ||
+          test.status === test.TIMEOUT ||
+          test.status === test.NOTRUN
+        ) {
+          errors.push(formatFailedTest(test, expectationsFilenameForErrorMessage));
+        }
+      });
+
+      window.add_completion_callback((tests, harnessStatus) => {
+        // This needs to be delayed since some tests do things even after calling done().
+        process.nextTick(() => {
+          window.close();
+        });
+
+        let harnessFail = false;
+        if (harnessStatus.status === harnessStatus.ERROR) {
+          harnessFail = true;
+          errors.push(
+            new Error(`test harness should not error: ${testPath}\n${harnessStatus.message}`),
+          );
+        } else if (harnessStatus.status === harnessStatus.TIMEOUT) {
+          harnessFail = true;
+          errors.push(new Error(`test harness should not timeout: ${testPath}`));
         }
 
-        // eslint-disable-next-line camelcase
-        window.assert_throws_js = (constructor, func, description) => {
-          assertThrowsJSImpl(constructor, func, description, "assert_throws_js");
-        };
-        // eslint-disable-next-line camelcase
-        window.promise_rejects_js = (test, expected, promise, description) => {
-          return promise
-            .then(test.unreached_func("Should have rejected: " + description))
-            .catch((e) => {
-              assertThrowsJSImpl(
-                expected,
-                () => {
-                  throw e;
-                },
-                description,
-                "promise_reject_js",
-              );
-            });
-        };
+        errors.push(...unhandledExceptions);
 
-        window.add_result_callback((test) => {
-          if (
-            test.status === test.FAIL ||
-            test.status === test.TIMEOUT ||
-            test.status === test.NOTRUN
-          ) {
-            errors.push(formatFailedTest(test, expectationsFilenameForErrorMessage));
-          }
-        });
+        if (typeof expectFail === "object" && (harnessFail || unhandledExceptions.length)) {
+          expectFail = false;
+        }
 
-        window.add_completion_callback((tests, harnessStatus) => {
-          // This needs to be delayed since some tests do things even after calling done().
-          process.nextTick(() => {
-            window.close();
-          });
-
-          let harnessFail = false;
-          if (harnessStatus.status === harnessStatus.ERROR) {
-            harnessFail = true;
-            errors.push(
-              new Error(`test harness should not error: ${testPath}\n${harnessStatus.message}`),
-            );
-          } else if (harnessStatus.status === harnessStatus.TIMEOUT) {
-            harnessFail = true;
-            errors.push(new Error(`test harness should not timeout: ${testPath}`));
+        if (errors.length === 0 && expectFail) {
+          reject(new Error(unexpectedPassingTestMessage(expectationsFilenameForErrorMessage)));
+        } else if (errors.length === 1 && (tests.length === 1 || harnessFail) && !expectFail) {
+          reject(new Error(errors[0]));
+        } else if (errors.length && !expectFail) {
+          reject(
+            new Error(`${errors.length}/${tests.length} errors in test:\n\n${errors.join("\n\n")}`),
+          );
+        } else if (typeof expectFail !== "object") {
+          resolve();
+        } else {
+          const unexpectedErrors = [];
+          for (const test of tests) {
+            const innerExpectFail = expectFail[test.name] === "expect-fail";
+            if (innerExpectFail ? test.status === test.PASS : test.status !== test.PASS) {
+              unexpectedErrors.push(formatFailedTest(test, expectationsFilenameForErrorMessage));
+            }
           }
 
-          errors.push(...unhandledExceptions);
-
-          if (typeof expectFail === "object" && (harnessFail || unhandledExceptions.length)) {
-            expectFail = false;
-          }
-
-          if (errors.length === 0 && expectFail) {
-            reject(new Error(unexpectedPassingTestMessage(expectationsFilenameForErrorMessage)));
-          } else if (errors.length === 1 && (tests.length === 1 || harnessFail) && !expectFail) {
-            reject(new Error(errors[0]));
-          } else if (errors.length && !expectFail) {
+          if (unexpectedErrors.length) {
             reject(
               new Error(
-                `${errors.length}/${tests.length} errors in test:\n\n${errors.join("\n\n")}`,
+                `${unexpectedErrors.length}/${tests.length} errors in test:\n\n${unexpectedErrors.join(
+                  "\n\n",
+                )}`,
               ),
             );
-          } else if (typeof expectFail !== "object") {
-            resolve();
           } else {
-            const unexpectedErrors = [];
-            for (const test of tests) {
-              const innerExpectFail = expectFail[test.name] === "expect-fail";
-              if (innerExpectFail ? test.status === test.PASS : test.status !== test.PASS) {
-                unexpectedErrors.push(formatFailedTest(test, expectationsFilenameForErrorMessage));
-              }
-            }
-
-            if (unexpectedErrors.length) {
-              reject(
-                new Error(
-                  `${unexpectedErrors.length}/${tests.length} errors in test:\n\n${unexpectedErrors.join(
-                    "\n\n",
-                  )}`,
-                ),
-              );
-            } else {
-              resolve();
-            }
+            resolve();
           }
-        });
-      };
-    });
+        }
+      });
+    };
   });
 }
