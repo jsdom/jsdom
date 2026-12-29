@@ -3501,6 +3501,7 @@ protocol.https.html: [fail, registerProtocolHandler() is not implemented]
 ---
 DIR: html/webappapis/timers
 
+negative-settimeout.any.html: [skip-flaky, https://github.com/web-platform-tests/wpt/pull/66570]
 setinterval-cross-realm-callback-report-exception.html:
   [fail, No relevant realm support for callbacks in webidl2js]
 settimeout-cross-realm-callback-report-exception.html:
