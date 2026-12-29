@@ -6,6 +6,7 @@ const { regenerateManifest, getPossibleTestFilePaths } = require("./wpt-manifest
 const wptServer = require("./wpt-server.js");
 const { getURLPrefix, killSubprocess, spawnSyncFiltered } = require("./utils.js");
 const { checkToUpstreamExpectations, runTestWithExpectations } = require("./expectations-utils.js");
+const createWPTRunner = require("./run-single-wpt.js");
 
 const wptPath = path.resolve(__dirname, "tests");
 const testsPath = path.resolve(__dirname, "to-upstream");
@@ -33,7 +34,7 @@ const expectationDataByTestFilePath = checkToUpstreamExpectations(
 );
 
 let wptServerURLs, serverProcess;
-const runSingleWPT = require("./run-single-wpt.js")(
+const runSingleWPT = createWPTRunner(
   (testPath) => getURLPrefix(wptServerURLs, testPath),
   expectationsFilename,
 );
