@@ -5,6 +5,7 @@ const { readManifest, getPossibleTestFilePaths } = require("./wpt-manifest-utils
 const wptServer = require("./wpt-server.js");
 const { getURLPrefix, killSubprocess } = require("./utils.js");
 const { checkToRunFile, runTestWithExpectations } = require("./expectations-utils.js");
+const createWPTRunner = require("./run-single-wpt.js");
 
 const manifestFilename = path.resolve(__dirname, "wpt-manifest.json");
 const manifest = readManifest(manifestFilename);
@@ -14,7 +15,7 @@ const toRunFilename = "to-run.yaml";
 const testGroups = checkToRunFile(path.resolve(__dirname, toRunFilename), possibleTestFilePaths);
 
 let wptServerURLs, serverProcess;
-const runSingleWPT = require("./run-single-wpt.js")(
+const runSingleWPT = createWPTRunner(
   (testPath) => getURLPrefix(wptServerURLs, testPath),
   toRunFilename,
 );
