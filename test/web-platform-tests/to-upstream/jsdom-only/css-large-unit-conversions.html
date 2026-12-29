@@ -22,7 +22,7 @@ for (const [value, equivalent] of [
   test(() => {
     const target = document.getElementById("target");
     target.style.cssText = `flex-grow: calc(${value} / ${equivalent})`;
-    assert_approx_equals(parseFloat(getComputedStyle(target).flexGrow), 1, 1e-6);
+    assert_approx_equals(Number.parseFloat(getComputedStyle(target).flexGrow), 1, 1e-6);
   }, `${value} converts to ${equivalent}`);
 }
 </script>
