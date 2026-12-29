@@ -49,7 +49,7 @@ export function generateCSSModule(syntax, source) {
     if (Reflect.ownKeys(value).some((key) => typeof key === "symbol")) {
       throw new Error("CSS syntax contains unexpected symbol properties");
     }
-    if (properties.length !== 0) {
+    if (properties.length > 0) {
       const entries = properties
         .map(([key, entry]) => `${JSON.stringify(key)}:${emit(entry)}`)
         .join(",");

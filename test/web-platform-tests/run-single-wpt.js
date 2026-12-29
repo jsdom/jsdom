@@ -243,7 +243,7 @@ async function createJSDOM(urlPrefix, testPath, expectFail, expectationsFilename
 
         errors.push(...unhandledExceptions);
 
-        if (typeof expectFail === "object" && (harnessFail || unhandledExceptions.length)) {
+        if (typeof expectFail === "object" && (harnessFail || unhandledExceptions.length > 0)) {
           expectFail = false;
         }
 
@@ -251,7 +251,7 @@ async function createJSDOM(urlPrefix, testPath, expectFail, expectationsFilename
           reject(new Error(unexpectedPassingTestMessage(expectationsFilenameForErrorMessage)));
         } else if (errors.length === 1 && (tests.length === 1 || harnessFail) && !expectFail) {
           reject(new Error(errors[0]));
-        } else if (errors.length && !expectFail) {
+        } else if (errors.length > 0 && !expectFail) {
           reject(
             new Error(`${errors.length}/${tests.length} errors in test:\n\n${errors.join("\n\n")}`),
           );
@@ -266,7 +266,7 @@ async function createJSDOM(urlPrefix, testPath, expectFail, expectationsFilename
             }
           }
 
-          if (unexpectedErrors.length) {
+          if (unexpectedErrors.length > 0) {
             reject(
               new Error(
                 `${unexpectedErrors.length}/${tests.length} errors in test:\n\n${unexpectedErrors.join(
