@@ -18,8 +18,8 @@ await fs.mkdir(outputDirectory, { recursive: true });
 function patchedSyntaxes(base, patches) {
   const result = { ...base };
   for (const [name, syntax] of Object.entries(patches)) {
-    if (/^\s*\|/.test(syntax)) {
-      const extension = syntax.replace(/^\s*\|\s*/, "");
+    if (/^\s*\|/v.test(syntax)) {
+      const extension = syntax.replace(/^\s*\|\s*/v, "");
       result[name] = result[name] ? `${result[name]} | ${extension}` : extension;
     } else {
       result[name] = syntax;
@@ -30,7 +30,7 @@ function patchedSyntaxes(base, patches) {
 
 function normalizeSyntax(syntax) {
   // The definition reader consumes single spaces and adjacent empty parentheses.
-  return syntax.replace(/\s+/g, " ").replace(/\( \)/g, "()").trim();
+  return syntax.replace(/\s+/gv, " ").replace(/\( \)/gv, "()").trim();
 }
 
 function definition(entry, syntax = entry.syntax, property = false) {
@@ -41,6 +41,8 @@ function definition(entry, syntax = entry.syntax, property = false) {
   if (
     entry.initial &&
     (!property || !entry.longhands) &&
+    // Unicode case folding would also match `ſee individual properties`.
+    // eslint-disable-next-line require-unicode-regexp
     !/^n\/a(?:\b|$)|^see individual properties$/i.test(entry.initial)
   ) {
     result.initial = entry.initial === "the guaranteed-invalid value" ? null : entry.initial;
@@ -181,7 +183,7 @@ for (const name of [
   "sepia",
 ]) {
   const type = `<${name}()>`;
-  values[type] = values[type].replace(/<(length|number|percentage)>/g, "<$1 [0,∞]>");
+  values[type] = values[type].replace(/<(length|number|percentage)>/gv, "<$1 [0,∞]>");
 }
 
 // CSS Text defines `normal` as the initial value but omits it from the production.

@@ -91,7 +91,7 @@ describe("browser/index", () => {
     const img = doc.createElement("img");
     p.appendChild(img);
     const out = p.outerHTML;
-    assert.equal(out.match(/<\/img>/), null, "end tag not included in output");
+    assert.equal(out.match(/<\/img>/v), null, "end tag not included in output");
   });
 
   specify("render_specialchars", () => {

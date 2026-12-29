@@ -364,6 +364,6 @@ function setupServer() {
 }
 
 function assertCookies(actualCookieStr, expectedCookies) {
-  const actualCookies = actualCookieStr === "" ? [] : actualCookieStr.split(/;\s*/);
+  const actualCookies = actualCookieStr === "" ? [] : actualCookieStr.split(/;\s*/v);
   assert.deepEqual(actualCookies, expectedCookies);
 }

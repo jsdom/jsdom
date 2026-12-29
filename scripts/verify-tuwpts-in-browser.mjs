@@ -476,9 +476,9 @@ async function main() {
     const args = [];
     const browserName = basename(browser)
       .toLowerCase()
-      .replace(/\.exe$/, "");
+      .replace(/\.exe$/v, "");
     const isChromium =
-      /^(?:chrome|chromium(?:-browser)?|google[- ]chrome(?:-(?:stable|beta|unstable|canary))?)$/.test(
+      /^(?:chrome|chromium(?:-browser)?|google[\- ]chrome(?:-(?:stable|beta|unstable|canary))?)$/v.test(
         browserName,
       );
     if (isChromium) {

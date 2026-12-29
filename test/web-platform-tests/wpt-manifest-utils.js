@@ -22,7 +22,7 @@ exports.getPossibleTestFilePaths = (manifest) => {
           const testPath = curPath === null ? fallbackPath : curPath;
 
           // Globally disable worker tests
-          if (/\.(?:shared|service)?worker\.html(?:\?.*)?$/.test(testPath)) {
+          if (/\.(?:shared|service)?worker\.html(?:\?.*)?$/v.test(testPath)) {
             continue;
           }
           // Globally disable testdriver tests
@@ -30,7 +30,7 @@ exports.getPossibleTestFilePaths = (manifest) => {
             continue;
           }
           // Globally disable shadowrealm tests
-          if (/[a-z\d.-]+\.any\.shadowrealm-in-[a-z]+/.test(testPath)) {
+          if (/[a-z\d.\-]+\.any\.shadowrealm-in-[a-z]+/v.test(testPath)) {
             continue;
           }
 

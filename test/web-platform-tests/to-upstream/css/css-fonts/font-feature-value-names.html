@@ -16,10 +16,10 @@ function createRule(declarations) {
 function checkName(name) {
   const rule = createRule(`${CSS.escape(name)}: 1 2;`);
   const expected = `@font-feature-values Example { @styleset { ${CSS.escape(name)}: 1 2; } }`;
-  assert_equals(rule.cssText.replace(/\s+/g, " "), expected);
+  assert_equals(rule.cssText.replace(/\s+/gv, " "), expected);
   const copy = new CSSStyleSheet();
   copy.replaceSync(rule.cssText);
-  assert_equals(copy.cssRules[0].cssText.replace(/\s+/g, " "), expected);
+  assert_equals(copy.cssRules[0].cssText.replace(/\s+/gv, " "), expected);
 }
 
 test(() => {
@@ -65,7 +65,7 @@ test(() => {
 test(() => {
   const rule = createRule("constructor: -1; valid: 2; constructor: 1 2;");
   assert_equals(
-    rule.cssText.replace(/\s+/g, " "),
+    rule.cssText.replace(/\s+/gv, " "),
     "@font-feature-values Example { @styleset { valid: 2; constructor: 1 2; } }"
   );
 }, "Invalid feature values do not discard following valid declarations");
@@ -73,7 +73,7 @@ test(() => {
 test(() => {
   const rule = createRule("--feature: -1; valid: 2;");
   assert_equals(
-    rule.cssText.replace(/\s+/g, " "),
+    rule.cssText.replace(/\s+/gv, " "),
     "@font-feature-values Example { @styleset { valid: 2; } }"
   );
 }, "A dashed feature name still requires nonnegative integers");
@@ -81,7 +81,7 @@ test(() => {
 test(() => {
   const rule = createRule("--feature: 1 {}; valid: 2;");
   assert_equals(
-    rule.cssText.replace(/\s+/g, " "),
+    rule.cssText.replace(/\s+/gv, " "),
     "@font-feature-values Example { @styleset { valid: 2; } }"
   );
 }, "A dashed feature name does not accept a custom property block value");

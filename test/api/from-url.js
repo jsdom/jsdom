@@ -73,7 +73,7 @@ describe("API: JSDOM.fromURL()", () => {
     it("should give an appropriate error for invalid redirect URLs (GH-3804)", async () => {
       const url = await resourceServer({ Location: "https://" }, undefined, { status: 301 });
 
-      return assert.rejects(JSDOM.fromURL(url), /Invalid redirect URL/);
+      return assert.rejects(JSDOM.fromURL(url), /Invalid redirect URL/v);
     });
 
     it("should be able to handle gzipped bodies", async () => {

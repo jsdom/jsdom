@@ -33,11 +33,11 @@ export function generateCSSModule(syntax, source) {
     if (isList(value)) {
       expression = `list([${value.map(emit).join(",")}],${emit(value.separator)},${emit(value.types)})`;
       properties = properties.filter(
-        ([key]) => key !== "types" && key !== "separator" && !/^\d+$/.test(key),
+        ([key]) => key !== "types" && key !== "separator" && !/^\d+$/v.test(key),
       );
     } else if (Array.isArray(value)) {
       expression = `[${value.map(emit).join(",")}]`;
-      properties = properties.filter(([key]) => !/^\d+$/.test(key));
+      properties = properties.filter(([key]) => !/^\d+$/v.test(key));
     } else if (value instanceof Map) {
       expression = `new Map([${[...value].map(([key, entry]) => `[${emit(key)},${emit(entry)}]`).join(",")}])`;
     } else if (Object.getPrototypeOf(value) === Object.prototype) {

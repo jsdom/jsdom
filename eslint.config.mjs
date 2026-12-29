@@ -55,7 +55,7 @@ export default [
       "no-await-in-loop": "off",
       "no-implied-eval": "off",
       "no-invalid-this": "off",
-      "require-unicode-regexp": "off",
+      "require-unicode-regexp": ["error", { requireFlag: "v" }],
       "prefer-template": "off",
       "new-cap": ["error", { capIsNewExceptions: ["ByteString", "USVString", "DOMString"] }],
 
