@@ -17,11 +17,7 @@ for (const [name, { initial }] of Object.entries(definitions)) {
     initialValues[name] = null;
     continue;
   }
-  const value = parser.parseDeclarationValue(
-    initial,
-    name,
-    context.createVirtualContext({}, "@style"),
-  );
+  const value = parser.parseDeclarationValue(initial, name, context.createVirtualContext("@style"));
   if (values.isFailure(value)) {
     throw new Error(`Invalid initial value for ${name}: ${initial}`, {
       cause: values.isParseErrorInfo(value) ? new SyntaxError(value.message) : value,
