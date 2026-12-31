@@ -2,28 +2,18 @@
 /* eslint-disable no-console */
 const childProcess = require("node:child_process");
 const dns = require("node:dns").promises;
+const { readFile } = require("node:fs/promises");
 const path = require("node:path");
 const delay = require("node:timers/promises").setTimeout;
 const { killSubprocess, doHeadRequestWithNoCertChecking, isQuietReporter } = require("./utils.js");
 
 const wptDir = path.resolve(__dirname, "tests");
 
-const configPaths = {
-  default: path.resolve(__dirname, "wpt-config.json"),
-  toUpstream: path.resolve(__dirname, "tuwpt-config.json"),
-};
-
-const configs = {
-  default: require(configPaths.default),
-  toUpstream: require(configPaths.toUpstream),
-};
-
 let subprocess;
 
 exports.start = async ({ toUpstream = false } = {}) => {
-  const configType = toUpstream ? "toUpstream" : "default";
-  const configPath = configPaths[configType];
-  const config = configs[configType];
+  const configPath = path.resolve(__dirname, toUpstream ? "tuwpt-config.json" : "wpt-config.json");
+  const config = JSON.parse(await readFile(configPath, "utf8"));
 
   try {
     await dns.lookup("web-platform.test");
@@ -33,7 +23,7 @@ exports.start = async ({ toUpstream = false } = {}) => {
     );
   }
 
-  const configArg = path.relative(path.resolve(wptDir), configPath);
+  const configArg = path.relative(wptDir, configPath);
   const args = ["./wpt.py", "serve", "--config", configArg];
   subprocess = childProcess.spawn("python", args, {
     cwd: wptDir,
