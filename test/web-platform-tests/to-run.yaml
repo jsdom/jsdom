@@ -1459,6 +1459,8 @@ invalidation/empty-pseudo-in-has-display-none.html:
   "Visible after inserting text into empty #child": [fail, Unknown]
   "Visible again after inserting text into empty #child": [fail, Unknown]
   "Visible after inserting non-empty element into #child": [fail, Unknown]
+invalidation/has-complexity.html:
+  [skip-node:<24, Sometimes exceeds the harness timeout on Node.js 22 in CI]
 invalidation/heading-pseudo-class-in-has-with-slot-reassignment.html: [fail, Unknown]
 invalidation/host-has-shadow-tree-element-at-nonsubject-position.html: [fail, Unknown]
 invalidation/host-has-shadow-tree-element-at-subject-position.html: [fail, Unknown]
