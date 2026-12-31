@@ -61,6 +61,7 @@
     "prepare": {
       "dependencies": [
         "prepare:convert-idl",
+        "prepare:generate-dom-data",
         "prepare:generate-event-sets",
         "prepare:generate-js-globals",
         "prepare:generate-default-stylesheet"
@@ -78,7 +79,7 @@
     "prepare:generate-css-style-properties": {
       "command": "node ./scripts/generate-css-style-properties.mjs",
       "dependencies": [
-        "prepare:generate-css-data"
+        "prepare:generate-css-initial-values"
       ]
     },
     "prepare:generate-js-globals": {
@@ -93,8 +94,7 @@
     "prepare:generate-css-initial-values": {
       "command": "node ./scripts/generate-css-initial-values.mjs",
       "dependencies": [
-        "prepare:convert-idl",
-        "prepare:generate-dom-data"
+        "prepare:generate-css-data"
       ]
     },
     "prepare:generate-dom-data": {

@@ -66,6 +66,8 @@ export function generateCSSModule(syntax, source) {
     '"use strict";\n\n' +
     `// Generated from ${source}.\n` +
     'const { list, omitted } = require("../jsdom/living/css/values/value.js");\n' +
-    `${statements.join("\n")}\nmodule.exports = ${root};\n`
+    "let data;\n\n" +
+    "module.exports = function getData() {\n  return data ??= createData();\n};\n\n" +
+    `function createData() {\n  ${statements.join("\n  ")}\n  return ${root};\n}\n`
   );
 }
