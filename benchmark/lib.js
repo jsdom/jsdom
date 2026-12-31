@@ -32,7 +32,7 @@ function filterSuites(suites, filters) {
 }
 
 async function runSuite(suiteName) {
-  const factory = require(path.join(benchmarkDir, `${suiteName}.js`));
+  const factory = (await import(`./${suiteName}.js`)).default;
   const bench = factory();
   await bench.run();
   for (const task of bench.tasks) {
