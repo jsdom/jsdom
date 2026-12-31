@@ -1,7 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
-import parser from "../lib/jsdom/living/css/parse/parser.js";
+import declarationBlock from "../lib/jsdom/living/css/parse/declaration-block.js";
+import parser from "../lib/jsdom/living/css/parse/stylesheet.js";
 import values from "../lib/jsdom/living/css/values/value.js";
 import { generateCSSModule } from "./generate-css-module.mjs";
 
@@ -10,7 +11,7 @@ const source = await fs.readFile(
   path.join(projectRoot, "lib/jsdom/browser/default-stylesheet.css"),
   "utf8",
 );
-const syntax = parser.parseStyleSheetSyntax(source, (error) => {
+const syntax = parser.parseStyleSheet(source, (error) => {
   throw new Error("The default stylesheet could not be parsed", { cause: error });
 });
 const rules = [];
@@ -36,7 +37,7 @@ function collectRules(cssRules, conditions = []) {
       rules.push({
         selectors: rule.prelude,
         declarations: new Map(
-          parser
+          declarationBlock
             .resolveDeclarations(rule.block[0] ?? [], rule.definition.value.shorthands)
             .map((declaration) => [declaration.name, declaration]),
         ),
