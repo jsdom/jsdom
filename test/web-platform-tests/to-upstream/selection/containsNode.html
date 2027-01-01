@@ -1,0 +1,82 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Selection.containsNode partial containment</title>
+<link rel="help" href="https://w3c.github.io/selection-api/#dom-selection-containsnode">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<body>
+<p id="p1">first</p>
+<p id="p2">second</p>
+<p id="p3">third</p>
+<script>
+"use strict";
+
+function select(startNode, startOffset, endNode, endOffset) {
+  const selection = document.getSelection();
+  selection.removeAllRanges();
+  selection.setBaseAndExtent(startNode, startOffset, endNode, endOffset);
+  return selection;
+}
+
+test(() => {
+  const p1 = document.getElementById("p1");
+  const p2 = document.getElementById("p2");
+  const p3 = document.getElementById("p3");
+  const selection = select(p1.firstChild, 0, p1.firstChild, 2);
+
+  assert_true(selection.containsNode(p1, true), "partially selected node");
+  assert_false(selection.containsNode(p2, true), "node after the selection");
+  assert_false(selection.containsNode(p3, true), "later node after the selection");
+
+  assert_false(selection.containsNode(p1, false), "partially selected node is not fully contained");
+  assert_false(selection.containsNode(p2, false));
+  assert_false(selection.containsNode(p3, false));
+}, "allowPartialContainment does not match nodes after the selection");
+
+test(() => {
+  const p1 = document.getElementById("p1");
+  const p2 = document.getElementById("p2");
+  const p3 = document.getElementById("p3");
+  const selection = select(p3.firstChild, 2, p3.firstChild, 5);
+
+  assert_false(selection.containsNode(p1, true), "node before the selection");
+  assert_false(selection.containsNode(p2, true), "later node before the selection");
+  assert_true(selection.containsNode(p3, true), "partially selected node");
+  assert_false(selection.containsNode(p3, false), "partially selected node is not fully contained");
+}, "allowPartialContainment does not match nodes before the selection");
+
+test(() => {
+  const p1 = document.getElementById("p1");
+  const p2 = document.getElementById("p2");
+  const p3 = document.getElementById("p3");
+  const selection = select(p1.firstChild, 2, p2.firstChild, 3);
+
+  assert_true(selection.containsNode(p1, true), "selection starts inside the node");
+  assert_true(selection.containsNode(p2, true), "selection ends inside the node");
+  assert_false(selection.containsNode(p3, true), "node after the selection");
+
+  assert_false(selection.containsNode(p1, false));
+  assert_false(selection.containsNode(p2, false));
+  assert_false(selection.containsNode(p3, false));
+}, "allowPartialContainment matches nodes overlapped at either selection boundary");
+
+test(() => {
+  const p1 = document.getElementById("p1");
+  const p2 = document.getElementById("p2");
+  const p3 = document.getElementById("p3");
+  const selection = select(p1.firstChild, 0, p3.firstChild, 0);
+
+  assert_true(selection.containsNode(p2, false), "node fully enclosed by the selection");
+  assert_true(selection.containsNode(p2, true), "node fully enclosed by the selection");
+  assert_false(selection.containsNode(p3, false), "partially selected node");
+  assert_true(selection.containsNode(p3, true), "partially selected node");
+}, "full containment still requires the node to be within the selection");
+
+test(() => {
+  const p1 = document.getElementById("p1");
+  const selection = document.getSelection();
+  selection.removeAllRanges();
+  assert_false(selection.containsNode(p1, true));
+  assert_false(selection.containsNode(p1, false));
+}, "an empty selection contains no node");
+</script>
